@@ -13,13 +13,13 @@
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'genetos-2026-11-29-e';
+const VERSION = 'genetfarms-2026-11-30-a';
 
 const CACHE = 'genetos-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy
 const NET_WAIT = 4000;        // longest wait for the internet before using the saved copy
 const LAST_WAIT = 20000;      // when there is no saved copy at all, wait this long for the internet, then show a help page
-const APP_FILES = ['./', './index.html', './config.js', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+const APP_FILES = ['./', './index.html', './config.js', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 const scope = () => self.registration.scope;                       // e.g. https://you.github.io/genetos/
 const here = (p) => new URL(p, scope()).href;

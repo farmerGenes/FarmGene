@@ -60,9 +60,9 @@
 <title>Genet Farms</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=20">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=20">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2450,7 +2450,7 @@ start();
     el.setAttribute('role', 'dialog');
     el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:45;max-width:520px;margin:0 auto;background:var(--card,#1b211d);color:var(--ink,#e6ede8);border:1px solid var(--line,#2b332e);border-radius:18px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.35);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
     var btn = 'border:0;border-radius:12px;padding:12px 14px;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit;';
-    el.innerHTML = '<div style="display:flex;gap:12px;align-items:center"><img src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:11px"><b style="font-size:1.05rem">Put the app on your home screen</b></div>' +
+    el.innerHTML = '<div style="display:flex;gap:12px;align-items:center"><img src="icon-192.png?v=20" alt="" width="44" height="44" style="border-radius:11px"><b style="font-size:1.05rem">Put the app on your home screen</b></div>' +
       (isIos()
         ? '<ol style="margin:10px 0 12px;padding-left:20px"><li>Tap the <b>Share</b> button <span aria-hidden="true">(square with an arrow)</span></li><li>Tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol>'
         : '<p style="margin:10px 0 12px">It opens like an app, straight to the farm records.</p>') +
