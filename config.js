@@ -2,6 +2,6 @@
    EXEC_URL: your Apps Script web app link (Deploy → Manage deployments → copy the "Web app" URL that ends in /exec).
    It stays the same when you deploy a new version of the code, so you normally set it once. */
 window.APP_CONFIG = {
-  EXEC_URL: 'https://script.google.com/macros/s/AKfycbxnYkL2WivpRfrjqkAF-yGX9LbIJAjAmUrB26iW0UjeRhdhiRlwhqnOtUurB31UOTfg/exec',
+  EXEC_URL: 'https://script.google.com/a/macros/connectcyi.org/s/AKfycbxnYkL2WivpRfrjqkAF-yGX9LbIJAjAmUrB26iW0UjeRhdhiRlwhqnOtUurB31UOTfg/exec',
   CALL_TIMEOUT_MS: 60000        // every call to Apps Script gives up after 60 seconds with a clear message
 };
