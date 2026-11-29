@@ -1,4 +1,4 @@
-/* Genetos Poultry: the phone's helper (service worker).
+/* Genet Farms: the phone's helper (service worker).
  *
  * What it does, in plain words:
  *  - The page itself (index.html) and config.js: asks the internet FIRST, so you always get the newest
@@ -13,7 +13,7 @@
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'genetos-2026-11-29-b';
+const VERSION = 'genetos-2026-11-29-e';
 
 const CACHE = 'genetos-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy
@@ -38,7 +38,7 @@ function fromStore(key) {
   return limit(caches.open(CACHE).then(c => c.match(key, { ignoreSearch: true })), STORE_WAIT).catch(() => undefined);
 }
 function helpPage() {
-  return new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genetos Poultry</title>
+  return new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genet Farms</title>
 <body style="margin:0;background:#121714;color:#e6ede8;font:16px -apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box">
 <div style="max-width:360px;text-align:center"><h2 style="margin:0 0 8px">Can't reach the internet</h2>
 <p style="color:#9aa9a0">The app has not been saved on this phone yet, so it needs the internet the first time.</p>
