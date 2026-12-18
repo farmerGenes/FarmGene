@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- GENET FARMS ONE FILE · 17 Dec 2026 · the same file goes to GitHub (index.html) AND Apps Script (Index.html). -->
+<script>
+/* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
+   connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
+   on its own even when GitHub is down. On GitHub, everything runs as before. */
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-18 ALERTS';
+window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
+if (window.__IN_GAS) document.write('<base target="_top">');
+</script>
 <meta name="theme-color" content="#121714">
 <style id="rescue-css">html,body{background:#121714;color:#e6ede8}
 #rescue{position:fixed;inset:0;z-index:2147483647;background:#121714;color:#e6ede8;display:grid;place-items:center;padding:24px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
@@ -18,6 +27,7 @@
    3. "Repair the app" (and the link ...?reset) removes the phone's saved copy of the app and its helper (service worker),
       then opens the app fresh from the internet. Nothing in the Google Sheet is touched. */
 (function () {
+  if (window.__IN_GAS) return;              // Apps Script backup: Google shows its own page if it fails
   var started = Date.now();
   function wait(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]); }
   function cleanUrl() { return location.pathname; }
@@ -339,7 +349,7 @@ th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.
 <div id="root"><div class="loading">Loading the farm…</div></div>
 <div id="modal"></div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="config.js"></script>
+<script>if (!window.__IN_GAS) document.write('<script src="config.js"><\/script>');</script>
 <script>
 /* SHIM. Inside Apps Script, the app talks to the server with google.script.run. On GitHub that does not exist,
    so this small piece pretends to be it: each call is sent to your Apps Script link (in config.js) as a POST,
@@ -347,6 +357,7 @@ th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.
    Supports withSuccessHandler, withFailureHandler, withUserObject and google.script.url.getLocation.
    Every call stops after 60 seconds with a clear message, so nothing waits for ever. */
 (function () {
+  if (window.__IN_GAS && window.google && google.script && google.script.run) return;   // Apps Script: use Google's own connection
   var C = window.APP_CONFIG || {};
   var LIMIT = C.CALL_TIMEOUT_MS || 60000;
   function fail(cb, msg, uo, extra) { var e = new Error(msg); if (extra) for (var k in extra) e[k] = extra[k]; if (cb) cb(e, uo); }
@@ -1456,10 +1467,11 @@ VIEWS.dash = function (m) {
       h += '<div class="sec">Last 12 months</div><div class="card">' + spark(B.monthly) + '<div class="small muted">Bars: sales (gold) and true cost (brown) per month.</div></div>';
     }
     if (B.debtors.length) h += '<div class="sec">Who owes the farm</div><div class="card list">' + B.debtors.slice(0, 6).map(function (x) { return '<div class="li"><div class="t"><b>' + esc(x.name) + '</b><div class="small muted">Last sale ' + esc(x.last || '—') + '</div></div><b class="num ' + (x.balance < 0 ? 't-warn' : '') + '">' + money(x.balance) + '</b></div>'; }).join('') + '</div>';
+    if (B.debtors.some(function (x) { return x.balance > 0.005; }) && can('money')) h += '<button class="linkbtn" id="goowes">Follow up who owes ›</button>';
     var low = B.stock.filter(function (x) { return x.status === 'REORDER' || x.status === 'NEGATIVE'; });
     if (low.length) h += '<div class="sec">Stock to watch</div><div class="card list">' + low.map(function (x) { return '<div class="li"><div class="t"><b>' + esc(x.item) + '</b></div><span class="pill ' + (x.status === 'NEGATIVE' ? 'p-bad' : 'p-warn') + '">' + qty(x.qty) + ' ' + esc(x.unit) + '</span></div>'; }).join('') + '</div>';
     el.innerHTML = h;
-    var gc = $('#gochk'); if (gc) gc.onclick = function () { go('checks', true); };
+    var gc = $('#gochk'); if (gc) gc.onclick = function () { go('checks', true); }; var go2 = $('#goowes'); if (go2) go2.onclick = function () { go('owes', true); };
     bindJobs(el, B.reminders || []); bindGs(el);
   });
 };
@@ -1523,12 +1535,14 @@ VIEWS.money = function (m) {
     var h = '<div class="card totalcard"><span class="small muted">Cash the farm has now (all accounts)</span><span class="big' + (B.cashTotal < 0 ? ' t-bad' : '') + '">' + money(B.cashTotal) + '</span></div>';
     h += '<div class="sec">By account</div><div class="card dlist">' + (B.cash.length ? B.cash.map(function (c) { return '<div class="mrow"><span>' + esc(c.method) + '</span><b class="' + (c.balance < 0 ? 't-bad' : '') + '">' + money(c.balance) + '</b><span class="sub">In ' + money(c.in) + ' · Out ' + money(c.out) + '</span></div>'; }).join('') : '<div class="mrow"><span class="muted">No money recorded yet.</span></div>') + '</div>';
     h += '<div class="sec">Customers who owe the farm</div><div class="card dlist">' + (B.debtors.length ? B.debtors.map(function (d) { return '<div class="mrow"><span>' + esc(d.name) + '</span><b>' + money(d.balance) + '</b>' + (d.last ? '<span class="sub">Last sale ' + esc(d.last) + '</span>' : '') + '</div>'; }).join('') : '<div class="mrow"><span class="muted">Nobody owes the farm.</span></div>') + '</div>';
+    if (B.debtors.some(function (d) { return d.balance > 0.005; })) h += '<button class="btn" style="margin-top:10px" id="owes">Follow up who owes</button>';
     h += '<div class="sec">What the farm owes</div><div class="card dlist">' + (B.creditors.length ? B.creditors.map(function (d) { return '<div class="mrow"><span>' + esc(d.name) + '</span><b>' + money(d.balance) + '</b></div>'; }).join('') : '<div class="mrow"><span class="muted">The farm owes nobody.</span></div>') + '</div>';
     h += '<button class="btn ghost" style="margin-top:12px" id="pay">Record a debt payment</button>';
     var months = B.monthly.slice().reverse().filter(function (r) { return r.sales || r.trueCost || r.cashIn || r.cashOut; });
     h += '<div class="sec">Month by month</div><div class="card dlist">' + (months.length ? months.map(function (r) { return '<div class="mrow"><span>' + mon(r.month) + '</span><b class="' + (r.profit < 0 ? 't-bad' : 't-ok') + '">' + money(r.profit) + '</b><span class="sub">Sales ' + money(r.sales) + ' · True cost ' + money(r.trueCost) + '<br>Cash in ' + money(r.cashIn) + ' · Cash out ' + money(r.cashOut) + '</span></div>'; }).join('') : '<div class="mrow"><span class="muted">No months with records yet.</span></div>') + '</div>';
     h += '<p class="small muted">Profit = sales minus true cost. True cost counts feed, medicine and stock when they are used, not when they are bought.</p>';
     m.innerHTML = h; $('#pay', m).onclick = function () { openForm('PAY'); };
+    var ow = $('#owes', m); if (ow) ow.onclick = function () { go('owes', true); };
   });
 };
 
@@ -2473,8 +2487,245 @@ function editQuestion(i) {
 start();
 </script>
 <script>
+// ===================== WHO OWES: DEBTORS FOLLOW-UP (F03) · 17 Dec 2026 =====================
+// Money › Follow up who owes. One card per customer who owes: how much, since when, the last follow-up,
+// WhatsApp / Call, and Called / Texted / Paid. Server part: debtors, debtorMark, debtorPhone (debtors block in Code.gs).
+NEED.owes = 'money';
+TITLES.owes = 'Who owes';
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.owe{display:grid;gap:6px}.owe .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}' +
+    '.owe .top b.num{font-size:1.08rem}.owe .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}' +
+    '.owe .acts .btn,.owe .acts a.btn{width:auto;text-decoration:none}.owe .last{font-size:.84rem}' +
+    '.owe .old{color:var(--bad,#b3261e);font-weight:700}';
+  document.head.appendChild(st);
+})();
+function owePhoneIntl(p, cc) {
+  var s = String(p || '').trim(), d = s.replace(/\D/g, '');
+  if (!d) return '';
+  if (s.charAt(0) === '+') return d;
+  if (d.slice(0, 2) === '00') return d.slice(2);
+  if (d.charAt(0) === '0') return cc + d.slice(1);
+  if (d.length <= 9) return cc + d;
+  return d;
+}
+function oweAgo(ms) {
+  var days = Math.floor((Date.now() - ms) / 864e5);
+  return days <= 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
+}
+function oweMsg(d, farm) {
+  var first = String(d.name).split(/\s+/)[0];
+  return 'Hello ' + first + ', this is ' + farm + '. A kind reminder that ' + money(d.balance) + ' is still due on your account' +
+    (d.since ? ' since ' + niceDate(d.since) : '') + '. Thank you.';
+}
+VIEWS.owes = function (m) {
+  var R = ST.owes;
+  var draw = function () {
+    if (!document.body.contains(m)) return;
+    R = ST.owes;
+    if (!R) { m.innerHTML = '<div class="loading">Finding who owes…</div>'; return; }
+    var L = R.list, h = '';
+    var oldest = L.length ? L[0].days : null;
+    h += '<div class="card totalcard"><span class="small muted">Customers owe the farm</span><span class="big">' + money(R.total) + '</span>' +
+      '<span class="small muted">' + (L.length ? L.length + ' customer' + (L.length > 1 ? 's' : '') + (oldest ? ' · oldest ' + oldest + ' day' + (oldest > 1 ? 's' : '') : '') : 'Nobody owes the farm.') + '</span></div>';
+    if (L.length) h += '<p class="small muted">Oldest debt first. WhatsApp opens a reminder you can change before you send it. Tap Called or Texted after, so everyone sees it was done.</p>';
+    h += L.map(function (d, i) {
+      var intl = owePhoneIntl(d.phone, R.countryCode), lm = d.marks[0];
+      var lastTxt = lm ? esc(lm.action) + ' by ' + esc(lm.by) + ', ' + oweAgo(lm.at) + (lm.notes ? ' · ' + esc(lm.notes) : '') : 'Not followed up yet';
+      var sinceTxt = d.since ? 'Owing since ' + esc(niceDate(d.since)) + ' · <span class="' + (d.days >= 14 ? 'old' : '') + '">' + (d.days === 0 ? 'today' : d.days + ' day' + (d.days > 1 ? 's' : '')) + '</span>' : (d.last ? 'Last sale ' + esc(niceDate(d.last)) : '');
+      return '<div class="card owe" style="margin-top:10px"><div class="top"><b>' + esc(d.name) + '</b><b class="num">' + money(d.balance) + '</b></div>' +
+        '<div class="small muted">' + sinceTxt + '</div>' +
+        '<div class="last ' + (lm ? '' : 'muted') + '">' + (lm ? '✓ ' : '') + lastTxt + '</div>' +
+        '<div class="acts">' +
+          (intl ? '<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/' + intl + '?text=' + encodeURIComponent(oweMsg(d, R.farm)) + '">WhatsApp</a>' +
+                  '<a class="btn small ghost" target="_top" href="tel:' + esc(String(d.phone).replace(/[^\d+]/g, '')) + '">Call</a>'
+                : (R.canPhone && d.known ? '<button class="btn small ghost" data-ph="' + i + '">Add phone</button>' : '<span class="small muted">No phone saved</span>')) +
+        '</div><div class="acts">' +
+          '<button class="btn small ghost" data-mk="' + i + '|Called">Called</button>' +
+          '<button class="btn small ghost" data-mk="' + i + '|Texted">Texted</button>' +
+          '<button class="btn small ghost" data-more="' + i + '">More…</button>' +
+          (formDef('PAY') ? '<button class="btn small" data-paid="' + i + '">Paid</button>' : '') +
+        '</div></div>';
+    }).join('');
+    m.innerHTML = h;
+    $$('[data-mk]', m).forEach(function (el) { el.onclick = function () { var p = el.getAttribute('data-mk').split('|'); mark(L[+p[0]], p[1], '', el); }; });
+    $$('[data-more]', m).forEach(function (el) {
+      el.onclick = function () {
+        var d = L[+el.getAttribute('data-more')];
+        sheet('<h3>' + esc(d.name) + '</h3><div class="small muted">Owes ' + money(d.balance) + '</div>' +
+          '<div><label class="q" for="fua">What happened?</label><select class="in" id="fua"><option>Called</option><option>Texted</option><option>Promised to pay</option><option>No answer</option></select></div>' +
+          '<div><label class="q" for="fun">Note (optional)</label><input class="in" id="fun" maxlength="300" placeholder="For example: will pay on Friday"></div>' +
+          (d.marks.length ? '<div class="small"><b>Earlier</b><br>' + d.marks.map(function (x) { return esc(x.action) + ' by ' + esc(x.by) + ', ' + oweAgo(x.at) + (x.notes ? ' · ' + esc(x.notes) : ''); }).join('<br>') + '</div>' : '') +
+          '<button class="btn" id="fusave">Save</button><button class="btn ghost" data-close>Close</button>');
+        $('#fusave').onclick = function () { mark(d, $('#fua').value, $('#fun').value, $('#fusave'), true); };
+      };
+    });
+    $$('[data-paid]', m).forEach(function (el) { el.onclick = function () { var d = L[+el.getAttribute('data-paid')]; ST.owes = null; openForm('PAY', { Direction: 'Customer paid us', Customer: d.name, Amount: String(d.balance) }); }; });
+    $$('[data-ph]', m).forEach(function (el) {
+      el.onclick = function () {
+        var d = L[+el.getAttribute('data-ph')];
+        sheet('<h3>Phone for ' + esc(d.name) + '</h3><div><label class="q" for="fph">Phone number</label><input class="in" id="fph" type="tel" inputmode="tel" placeholder="024 123 4567"></div>' +
+          '<div class="small muted">Saved in the CUSTOMERS tab, so the next sale fills it in too.</div><div id="fpherr"></div><button class="btn" id="fphsave">Save phone</button><button class="btn ghost" data-close>Close</button>');
+        $('#fphsave').onclick = function () {
+          var b = $('#fphsave'); b.disabled = true; b.textContent = 'Saving…';
+          api('debtorPhone', ST.token, d.name, $('#fph').value).then(function (r) { d.phone = r.phone; closeSheet(); toast('Phone saved'); draw(); })
+            .catch(function (e) { $('#fpherr').innerHTML = '<div class="msg bad">' + esc(e.message || e) + '</div>'; b.disabled = false; b.textContent = 'Save phone'; });
+        };
+      };
+    });
+  };
+  var mark = function (d, action, note, btn, fromSheet) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+    api('debtorMark', ST.token, d.name, action, note).then(function (r) {
+      d.marks.unshift(r.mark); if (fromSheet) closeSheet(); toast(action + ': saved'); draw();
+    }).catch(function (e) { toast(e.message || String(e)); if (btn) { btn.disabled = false; btn.textContent = fromSheet ? 'Save' : action; } });
+  };
+  draw();
+  api('debtors', ST.token).then(function (r) { ST.owes = r; draw(); })
+    .catch(function (e) { if (!document.body.contains(m)) return; if (!ST.owes) m.innerHTML = '<div class="msg bad">' + esc(e.message || e) + '</div>'; else toast('Could not refresh: ' + (e.message || e)); });
+};
+</script>
+<script>
+// ===================== PHONE ALERTS · 18 Dec 2026 =====================
+// The "Phone alerts" box at the top of the Alerts screen (Turn on, Send a test, Turn off), a one-time
+// invite on the first screen, and opening the right screen when an alert is tapped (?go=owes and so on).
+// Works in the GitHub app (it has the phone's helper, sw.js); on iPhone only from the Home Screen icon.
+// Server part: pushConfig, pushSave, pushOn, pushTest (PHONE ALERTS in Code.gs).
+var PUSHC = null, PUSH_K = { on: 'gfPush', tok: 'gfPushTok', who: 'gfPushWho', later: 'gfPushLater' };
+function pushIOS() { var u = navigator.userAgent || ''; return /iphone|ipad|ipod/i.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
+function pushHome() { return window.navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches); }
+function pushCan() { return !window.__IN_GAS && 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window; }
+function pushOnHere() { return store(PUSH_K.on) === 'on' && !!store(PUSH_K.tok) && !!ST.boot && store(PUSH_K.who) === ST.boot.user.name && window.Notification && Notification.permission === 'granted'; }
+function pushDevice() { var u = navigator.userAgent || ''; return (pushIOS() ? 'iPhone' : /android/i.test(u) ? 'Android' : 'Computer') + ' · ' + new Date().toDateString().slice(4); }
+function pushScript(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { no(new Error('Could not load the alerts part. Check your signal.')); }; document.head.appendChild(s); }); }
+function pushLoad() {
+  if (!ST.token || ST.quick) return Promise.reject(new Error('Sign in first.'));
+  return api('pushConfig', ST.token).then(function (c) { PUSHC = c; return c; });
+}
+function pushTurnOn(btn) {
+  var label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Turning on…'; }
+  var fail = function (e) { if (btn) { btn.disabled = false; btn.textContent = label; } toast((e && e.message) || String(e || 'Alerts could not be turned on. Try again.')); };
+  if (!pushCan()) return fail(new Error(pushIOS() && !pushHome() ? 'Open the app from your Home Screen icon first.' : 'This browser cannot show alerts.'));
+  var cfg;
+  pushLoad().then(function (c) {
+    cfg = c; if (!c.ready) throw new Error('Phone alerts are not set up yet.');
+    return Notification.requestPermission();
+  }).then(function (p) {
+    if (p !== 'granted') throw new Error('Alerts were not allowed. You can allow them later in your phone’s settings.');
+    var V = 'https://www.gstatic.com/firebasejs/10.12.5/';
+    return pushScript(V + 'firebase-app-compat.js').then(function () { return pushScript(V + 'firebase-messaging-compat.js'); });
+  }).then(function () {
+    if (!firebase.apps.length) firebase.initializeApp(cfg.config);
+    return navigator.serviceWorker.getRegistration().then(function (reg) { return reg || navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); });
+  }).then(function (reg) {
+    return navigator.serviceWorker.ready.then(function () { return firebase.messaging().getToken({ vapidKey: cfg.vapid, serviceWorkerRegistration: reg }); });
+  }).then(function (tok) {
+    if (!tok) throw new Error('The phone gave no address for alerts. Try again.');
+    return api('pushSave', ST.token, tok, pushDevice()).then(function () { store(PUSH_K.on, 'on'); store(PUSH_K.tok, tok); store(PUSH_K.who, ST.boot.user.name); });
+  }).then(function () { toast('Phone alerts are on'); pushRedraw(); }).catch(fail);
+}
+function pushTurnOff(btn) {
+  if (btn) { btn.disabled = true; btn.textContent = 'Turning off…'; }
+  api('pushOn', ST.token, store(PUSH_K.tok), false).catch(function () { }).then(function () { store(PUSH_K.on, 'off'); toast('Phone alerts are off on this phone'); pushRedraw(); });
+}
+function pushSendTest(btn) {
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+  api('pushTest', ST.token, store(PUSH_K.tok)).then(function () { toast('Sent. It should arrive in a few seconds.'); })
+    .catch(function (e) { toast(e.message || String(e)); if (/turn (them|alerts) on/i.test(e.message || '')) { store(PUSH_K.on, 'off'); pushRedraw(); } })
+    .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'Send a test'; } });
+}
+function pushKindsHtml(c) { return c && c.kinds && c.kinds.length ? '<ul class="small" style="margin:6px 0 0;padding-left:18px">' + c.kinds.map(function (k) { return '<li>' + esc(k.text) + ' <span class="muted">· ' + esc(k.at) + '</span></li>'; }).join('') + '</ul>' : ''; }
+function pushBoxHtml() {
+  var c = PUSHC, t = '<b>🔔 Phone alerts</b>';
+  if (window.__IN_GAS) return '<div class="card small muted">🔔 Phone alerts work in the app on your home screen (the GitHub link), not in this backup link.</div>';
+  if (pushIOS() && !pushHome()) return '<div class="card">' + t + '<div class="small">On iPhone, alerts work once the app is on your Home Screen: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open it from there.</div></div>';
+  if (!pushCan()) return '<div class="card">' + t + '<div class="small">This browser cannot show alerts. Use Chrome on Android, or the Home Screen app on iPhone.</div></div>';
+  if (!c) return '<div class="card">' + t + '<div class="small muted">Checking…</div></div>';
+  if (!c.ready) return '<div class="card">' + t + '<div class="small">' + (isAdmin() ? 'Not set up yet. Run setupPhoneAlerts in the Apps Script editor, as in the steps.' : 'Not set up yet. Ask the admin.') + '</div></div>';
+  if (!c.on) return '<div class="card">' + t + '<div class="small">Switched off for the farm (SETTINGS › PhoneAlerts = No).</div></div>';
+  if (Notification.permission === 'denied') return '<div class="card">' + t + '<div class="small">Alerts are blocked for this app in the phone’s settings. Allow notifications for it there, then come back here.</div></div>';
+  if (pushOnHere()) return '<div class="card"><b>🔔 Phone alerts are on for this phone</b>' + pushKindsHtml(c) +
+    '<div class="acts" style="margin-top:10px"><button class="btn small" id="pushTest">Send a test</button><button class="linkbtn" id="pushOff">Turn off</button></div></div>';
+  return '<div class="card"><b>🔔 Turn on phone alerts</b><div class="small">Free, and only when something needs doing. You would get:</div>' + pushKindsHtml(c) +
+    '<div class="acts" style="margin-top:10px"><button class="btn small" id="pushOn">Turn on</button></div></div>';
+}
+function pushBind(el) {
+  var b;
+  if ((b = $('#pushOn', el))) b.onclick = function () { pushTurnOn(b); };
+  if ((b = $('#pushOff', el))) b.onclick = function () { pushTurnOff(b); };
+  if ((b = $('#pushTest', el))) b.onclick = function () { pushSendTest(b); };
+  if ((b = $('#pushLater', el))) b.onclick = function () { store(PUSH_K.later, String(Date.now() + 14 * 864e5)); var x = $('#pushInvite'); if (x) x.remove(); };
+}
+function pushRedraw() {
+  var el = $('#pushBox'); if (el) { el.innerHTML = pushBoxHtml(); pushBind(el); }
+  var inv = $('#pushInvite'); if (inv && (pushOnHere() || !PUSHC || !PUSHC.ready)) inv.remove();
+}
+// The Alerts screen: the phone-alerts box on top.
+(function () {
+  var view = VIEWS.alerts;
+  VIEWS.alerts = function (m) {
+    view(m);
+    var p = document.createElement('div'); p.id = 'pushBox'; p.style.marginBottom = '12px';
+    p.innerHTML = pushBoxHtml(); m.insertBefore(p, m.firstChild); pushBind(p);
+    if (!PUSHC && !window.__IN_GAS && !ST.quick) pushLoad().then(pushRedraw).catch(function () { });
+  };
+})();
+// A one-time invite on the first screen (GitHub app, alerts set up, this phone not on yet). "Not now" waits 14 days.
+function pushInviteHtml() {
+  return '<div class="card" id="pushInvite" style="margin-bottom:12px"><b>🔔 Turn on phone alerts</b><div class="small">A reminder when a vaccine is due or today’s eggs are not recorded' +
+    (PUSHC && PUSHC.kinds && PUSHC.kinds.length > 2 ? ', and more' : '') + '. Free, and you can switch it off any time.</div>' +
+    '<div class="acts" style="margin-top:10px"><button class="btn small" id="pushOn">Turn on</button><button class="linkbtn" id="pushLater">Not now</button></div></div>';
+}
+function pushInviteWanted() {
+  return PUSHC && PUSHC.ready && PUSHC.on && pushCan() && !(pushIOS() && !pushHome()) && !pushOnHere() && Notification.permission !== 'denied' && Date.now() > Number(store(PUSH_K.later) || 0);
+}
+function pushInvite() {
+  if (!pushInviteWanted() || (ST.view !== 'home' && ST.view !== 'dash') || $('#pushInvite') || $('.sheet')) return;
+  var body = $('#vbody'); if (!body) return;
+  var w = document.createElement('div'); w.innerHTML = pushInviteHtml(); var card = w.firstChild;
+  body.insertBefore(card, body.firstChild); pushBind(card);
+}
+['home', 'dash'].forEach(function (v) { var f = VIEWS[v]; VIEWS[v] = function (m) { f(m); setTimeout(pushInvite, 0); }; });
+
+// Opening the right screen when an alert is tapped: ?go=owes in the address, or a message from sw.js
+// when the app was already open. Also clears the number on the app icon.
+function pushGo(url) {
+  var g = (String(url || '').match(/[?&]go=([a-z]+)/) || [])[1];
+  if (!g || !ST.boot || ST.quick || !VIEWS[g] || !allowedView(g)) return false;
+  closeSheet(); if (ST.view !== g) go(g); return true;
+}
+function pushClearBadge() {
+  try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () { }); } catch (e) { }
+  try { if (window.caches) caches.open('genetfarms-badge').then(function (c) { return c.delete('/__gf_badge'); }).catch(function () { }); } catch (e) { }
+}
+(function () {
+  if (window.__IN_GAS) return;
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'gf-go') { pushClearBadge(); pushGo(e.data.url); } });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pushClearBadge(); });
+  pushClearBadge();
+  var want = /[?&]go=[a-z]+/.test(location.search) ? location.search : '', tries = 0;
+  var t = setInterval(function () {
+    tries++;
+    if (ST.boot && ST.token && !ST.quick) {
+      clearInterval(t);
+      if (want) {
+        pushGo(want);
+        // Tidy the address so a reload does not jump again. Never on iPhone (see the note at the top of the page).
+        if (!pushIOS() && history.replaceState) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { } }
+      }
+      pushLoad().then(function () { pushRedraw(); pushInvite(); }).catch(function () { });
+    } else if (tries > 120 || (!ST.token && tries > 6)) { clearInterval(t); }   // not signed in: nothing to do
+  }, 500);
+  // After a sign-in later on, load the alert settings once.
+  var shown = false;
+  setInterval(function () { if (!ST.token) { PUSHC = null; shown = false; return; } if (!shown && ST.boot && ST.token && !ST.quick && !PUSHC) { shown = true; pushLoad().then(function () { pushRedraw(); pushInvite(); }).catch(function () { shown = false; }); } }, 3000);
+})();
+</script>
+<script>
 /* GITHUB EXTRAS: the phone's helper (service worker) and the one-time "Add to Home Screen" card. */
 (function () {
+  if (window.__IN_GAS) return;              // GitHub only
   // ---------- the helper: register, and look for a newer version on every open
   if (location.protocol === 'https:' || location.hostname === 'localhost') {
     window.addEventListener('load', function () {
