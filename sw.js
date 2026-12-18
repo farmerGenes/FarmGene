@@ -10,10 +10,13 @@
  *  - Every wait has a time limit: 2 seconds for the phone's storage, 4 seconds for the internet.
  *    If anything goes wrong, it simply asks the internet. Nothing can leave the page waiting for ever.
  *
+ *  - Phone alerts (18 Dec 2026): shows each alert the farm sends, adds 1 to the number on the app icon,
+ *    and opens the right screen when the alert is tapped.
+ *
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'genetfarms-2026-11-29-draft';
+const VERSION = 'genetfarms-2026-12-18-alerts';
 
 const CACHE = 'genetos-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy
@@ -105,4 +108,33 @@ self.addEventListener('fetch', (event) => {
   else return;                                                   // anything else: the browser handles it normally
   // Last line of defence: if anything above fails, just ask the internet.
   event.respondWith(answer.catch(() => fetch(req)));
+});
+
+// ---------- phone alerts (18 Dec 2026)
+// Each alert carries a title, a text, the screen to open and its own tag, so several alerts stay as several alerts.
+const BADGE = 'genetfarms-badge';     // not removed when a new version arrives
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { const j = event.data ? event.data.json() : {}; d = j.data || (j.notification ? { title: j.notification.title, body: j.notification.body } : j) || {}; }
+  catch (e) { d = { body: event.data ? event.data.text() : '' }; }
+  event.waitUntil(Promise.all([
+    self.registration.showNotification(d.title || 'Genet Farms', { body: d.body || '', icon: './icon-192.png', badge: './icon-192.png', data: { url: d.url || './' }, tag: d.tag || ('gf-' + Date.now()) }),
+    countBadge()
+  ]).catch(() => {}));
+});
+// One more on the app icon for each alert, until the app is opened (the app clears it).
+function countBadge() {
+  if (!self.navigator || !self.navigator.setAppBadge) return Promise.resolve();
+  return caches.open(BADGE).then(c => c.match('/__gf_badge').then(r => r ? r.json() : {}).catch(() => ({})).then(b => {
+    const n = (Number(b.n) || 0) + 1;
+    return c.put('/__gf_badge', new Response(JSON.stringify({ n }), { headers: { 'Content-Type': 'application/json' } })).then(() => self.navigator.setAppBadge(n));
+  })).catch(() => {});
+}
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = here((event.notification.data && event.notification.data.url) || './');
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if (c.url.startsWith(scope()) && 'focus' in c) { c.postMessage({ type: 'gf-go', url }); return c.focus(); } }
+    return self.clients.openWindow ? self.clients.openWindow(url) : null;
+  }));
 });
