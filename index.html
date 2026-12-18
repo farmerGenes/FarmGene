@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="farm" data-look="amber">
 <head>
 <meta charset="utf-8">
-<!-- GENET FARMS ONE FILE · 17 Dec 2026 · the same file goes to GitHub (index.html) AND Apps Script (Index.html). -->
+<!-- GENET FARMS ONE FILE · 18 Dec 2026 (amber kit v2, vaccine calendar) · the same file goes to GitHub (index.html) AND Apps Script (Index.html). -->
 <script>
 /* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
    connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
    on its own even when GitHub is down. On GitHub, everything runs as before. */
-window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-18 ALERTS';
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-18 AMBER';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 if (window.__IN_GAS) document.write('<base target="_top">');
 </script>
-<meta name="theme-color" content="#121714">
-<style id="rescue-css">html,body{background:#121714;color:#e6ede8}
-#rescue{position:fixed;inset:0;z-index:2147483647;background:#121714;color:#e6ede8;display:grid;place-items:center;padding:24px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
+<meta name="theme-color" content="#15110B">
+<style id="rescue-css">html,body{background:#15110B;color:#F4EEE3}
+#rescue{position:fixed;inset:0;z-index:2147483647;background:#15110B;color:#F4EEE3;display:grid;place-items:center;padding:24px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}
 #rescue .box{max-width:360px;display:grid;gap:12px}
 #rescue b{font-size:1.25rem}
-#rescue p{margin:0;color:#9aa9a0}
+#rescue p{margin:0;color:#B9AC95}
 #rescue button{border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:1rem;font-family:inherit;cursor:pointer}
-#rescue .go{background:#7cc79b;color:#0d1a12}
-#rescue .fix{background:transparent;color:#7cc79b;border:2px solid #7cc79b}</style>
+#rescue .go{background:#E9A23B;color:#1A1205}
+#rescue .fix{background:transparent;color:#E9A23B;border:2px solid #E9A23B}</style>
 <script>
 /* RESCUE. This small script runs before everything else on the page, so it still works if the rest of the app fails.
    1. The background is dark straight away (never a white screen).
@@ -77,9 +77,12 @@ if (window.__IN_GAS) document.write('<base target="_top">');
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Genet Farms">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Five looks (data-look on <html>), each with a light and a dark set. The phone's own font for a modern app feel. */
-:root{--head-bg:var(--brown);--head-ink:var(--brown-ink);--bg:#f4ead0;--bg2:#efe2bf;--card:#fffaf0;--ink:#3a2814;--muted:#7b664a;--line:#e3d2a6;--brown:#6b4423;--brown-ink:#fffaf0;--hay:#d4a22b;--hay-soft:#f6e4b0;--comb:#b8342b;--comb-soft:#f7ddd6;--warn:#9a5d00;--warn-soft:#fbe9c6;--ok:#3f7a2a;--ok-soft:#e3efd9;--shadow:0 1px 2px rgba(20,20,20,.06),0 8px 24px rgba(20,20,20,.06);--f-head:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+/* Looks (data-look on <html>), each with a light and a dark set. AMBER is the farm's look from the shared kit v2 (18 Dec) and the default.
+   The others stay as choices in Settings. Font: Plus Jakarta Sans, the same as Ahavah and Personal Evaluation. */
+:root{--head-bg:var(--brown);--head-ink:var(--brown-ink);--bg:#f4ead0;--bg2:#efe2bf;--card:#fffaf0;--ink:#3a2814;--muted:#7b664a;--line:#e3d2a6;--brown:#6b4423;--brown-ink:#fffaf0;--hay:#d4a22b;--hay-soft:#f6e4b0;--comb:#b8342b;--comb-soft:#f7ddd6;--warn:#9a5d00;--warn-soft:#fbe9c6;--ok:#3f7a2a;--ok-soft:#e3efd9;--shadow:0 1px 2px rgba(20,20,20,.06),0 8px 24px rgba(20,20,20,.06);--f-head:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--f-body:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
 html[data-look="hay"]{--bg:#f4ead0;--bg2:#efe2bf;--card:#fffaf0;--ink:#3a2814;--muted:#7b664a;--line:#e3d2a6;--brown:#6b4423;--brown-ink:#fffaf0;--hay:#d4a22b;--hay-soft:#f6e4b0;--comb:#b8342b;--comb-soft:#f7ddd6;--warn:#9a5d00;--warn-soft:#fbe9c6;--ok:#3f7a2a;--ok-soft:#e3efd9;--shadow:0 1px 2px rgba(20,20,20,.06),0 8px 24px rgba(20,20,20,.06);color-scheme:light}
 @media (prefers-color-scheme:dark){html[data-look="hay"]:not([data-theme="light"]){--bg:#1c160e;--bg2:#231b11;--card:#2a2116;--ink:#f3e7cf;--muted:#bca989;--line:#3d3020;--brown:#e3b04b;--brown-ink:#1c160e;--hay:#e3b04b;--hay-soft:#3a2d17;--comb:#ff8a7a;--comb-soft:#41201b;--warn:#f2b632;--warn-soft:#3b2c12;--ok:#9ccf7a;--ok-soft:#22301b;--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);color-scheme:dark}}
 html[data-look="hay"][data-theme="dark"]{--bg:#1c160e;--bg2:#231b11;--card:#2a2116;--ink:#f3e7cf;--muted:#bca989;--line:#3d3020;--brown:#e3b04b;--brown-ink:#1c160e;--hay:#e3b04b;--hay-soft:#3a2d17;--comb:#ff8a7a;--comb-soft:#41201b;--warn:#f2b632;--warn-soft:#3b2c12;--ok:#9ccf7a;--ok-soft:#22301b;--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);color-scheme:dark}
@@ -98,6 +101,11 @@ html[data-look="sky"][data-theme="dark"]{--bg:#0f151b;--bg2:#131b23;--card:#1720
 html[data-look="mint"]{--bg:#121714;--bg2:#171d19;--card:#1b211d;--ink:#e6ede8;--muted:#9aa9a0;--line:#2b332e;--brown:#7cc79b;--brown-ink:#0d1a12;--hay:#f2b93b;--hay-soft:#3a2f14;--comb:#ff8a7a;--comb-soft:#3a1f1b;--warn:#f2b632;--warn-soft:#3b2c12;--ok:#7cc79b;--ok-soft:#1f3328;--shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);--head-bg:#7cc79b;--head-ink:#0d1a12;color-scheme:dark}
 html[data-look="mint"][data-theme="light"]{--bg:#f2f6f3;--bg2:#e6eee8;--card:#ffffff;--ink:#16211a;--muted:#5d6e63;--line:#d8e3dc;--brown:#2e7d52;--brown-ink:#ffffff;--hay:#d99a16;--hay-soft:#fbefd2;--comb:#c0392b;--comb-soft:#fbe3df;--warn:#b7791f;--warn-soft:#fdf1d8;--ok:#2e7d52;--ok-soft:#dcefe3;--shadow:0 1px 2px rgba(20,40,28,.06),0 6px 18px rgba(20,40,28,.07);--head-bg:#7cc79b;--head-ink:#0d1a12;color-scheme:light}
 @media (prefers-color-scheme:light){html[data-look="mint"]:not([data-theme="dark"]){--bg:#f2f6f3;--bg2:#e6eee8;--card:#ffffff;--ink:#16211a;--muted:#5d6e63;--line:#d8e3dc;--brown:#2e7d52;--brown-ink:#ffffff;--hay:#d99a16;--hay-soft:#fbefd2;--comb:#c0392b;--comb-soft:#fbe3df;--warn:#b7791f;--warn-soft:#fdf1d8;--ok:#2e7d52;--ok-soft:#dcefe3;--shadow:0 1px 2px rgba(20,40,28,.06),0 6px 18px rgba(20,40,28,.07);--head-bg:#7cc79b;--head-ink:#0d1a12;color-scheme:light}}
+/* KIT V2 (FARM) START. The farm colours from /shared/look-kit/kit.css, put onto the farm's own colour names. */
+html[data-look="amber"]{--bg:#F7F2E9;--bg2:#F0E8DA;--card:#FFFFFF;--ink:#2A1F10;--muted:#7A6A50;--line:#E2D6C2;--brown:#94600F;--brown-ink:#FFFFFF;--hay:#94600F;--hay-soft:#F6E6C8;--comb:#C2502F;--comb-soft:#FBE4DC;--warn:#8A5A00;--warn-soft:#FBEFD6;--ok:#3F7A2A;--ok-soft:#E3EFD9;--shadow:0 1px 2px rgba(42,31,16,.06),0 8px 24px rgba(42,31,16,.10);--head-bg:#94600F;--head-ink:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme:dark){html[data-look="amber"]:not([data-theme="light"]){--bg:#15110B;--bg2:#2B2317;--card:#221B12;--ink:#F4EEE3;--muted:#B9AC95;--line:#3A2F20;--brown:#E9A23B;--brown-ink:#1A1205;--hay:#E9A23B;--hay-soft:#3A2A10;--comb:#F07A5A;--comb-soft:#3D1F1B;--warn:#F2B861;--warn-soft:#3A2E14;--ok:#9CCF7A;--ok-soft:#22301B;--shadow:0 1px 2px rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45);--head-bg:#E9A23B;--head-ink:#1A1205;color-scheme:dark}}
+html[data-look="amber"][data-theme="dark"]{--bg:#15110B;--bg2:#2B2317;--card:#221B12;--ink:#F4EEE3;--muted:#B9AC95;--line:#3A2F20;--brown:#E9A23B;--brown-ink:#1A1205;--hay:#E9A23B;--hay-soft:#3A2A10;--comb:#F07A5A;--comb-soft:#3D1F1B;--warn:#F2B861;--warn-soft:#3A2E14;--ok:#9CCF7A;--ok-soft:#22301B;--shadow:0 1px 2px rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45);--head-bg:#E9A23B;--head-ink:#1A1205;color-scheme:dark}
+/* KIT V2 (FARM) END */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
@@ -343,6 +351,23 @@ th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.
 .dinp{display:grid;grid-template-columns:1fr 130px;gap:6px 10px;align-items:center;padding:5px 0}.dinp label{font-size:.9rem;line-height:1.3}.dinp label small{display:block;color:var(--muted);font-size:.76rem}.dinp input{padding:9px 10px;text-align:right}
 .dinp.chg input{border-color:var(--brown);box-shadow:inset 0 0 0 1px var(--brown)}
 .draftbar{background:var(--hay-soft,rgba(215,180,90,.14));border:1.5px dashed var(--hay,#d7b45a);border-radius:14px;padding:12px 14px;margin-bottom:12px}.draftbar b{display:block}
+
+/* KIT V2 (FARM) SHAPES. The sizes Ahavah uses (shared kit v2): card corners 18, buttons 44 high with round ends,
+   fields 48 high, chips 44 high, sheet corners 24, the red bubble. Layout and widths are unchanged. */
+.card{border-radius:18px;padding:14px 16px}
+.tile{border-radius:20px;padding:16px}
+.btn{min-height:44px;border-radius:22px;padding:0 18px;font-size:14.5px}
+.btn:not(.small){min-height:50px;border-radius:25px;font-size:15.5px}
+.btn.ghost{border-width:1.5px}
+input.in,select.in,textarea.in{min-height:48px;border-radius:14px;padding:10px 14px}
+textarea.in{min-height:96px}
+.chip{min-height:44px;border-radius:22px;font-size:14px;font-weight:600;display:inline-flex;align-items:center}
+.chip.on{font-weight:800}
+.sheet{border-radius:24px 24px 0 0;padding-top:22px}
+.toast{border-radius:16px;min-height:52px;display:flex;align-items:center;justify-content:center}
+.nbadge{background:#C8323A;height:18px;min-width:18px;line-height:18px;font-size:11px}
+.badge{background:#C8323A}
+h1,h2,h3{font-weight:800}
 </style>
 </head>
 <body>
@@ -703,12 +728,16 @@ function cur() { return (ST.boot && ST.boot.D.settings.Currency) || ''; }
 function money(n) { if (n == null || n === '') return '—'; var x = Number(n); return (x < 0 ? '−' : '') + cur() + ' ' + Math.abs(x).toLocaleString('en-GH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function qty(n) { if (n == null || n === '') return '—'; return Number(n).toLocaleString('en-GH', { maximumFractionDigits: 3 }); }
 function toast(t) { var el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { el.hidden = true; }, 2800); }
-var LOOK = { theme: 'mint', mode: 'dark', icons: 'colour', home: 'main', form: 'page', dash: 'headline' };
-try { var lk0 = JSON.parse(store('look') || '{}') || {}; Object.keys(lk0).forEach(function (k) { if (lk0[k]) LOOK[k] = lk0[k]; }); } catch (e) { }
+var LOOK = { theme: 'amber', mode: 'auto', icons: 'colour', home: 'main', form: 'page', dash: 'headline', kit: 2 };
+/* KIT V2 (18 Dec). A look saved before the shared kit (no kit:2 inside) still had the old mint/dark default, which is why the
+   farm showed green. It moves once to amber, following the phone. The other choices in it (icons, record screen, form, dashboard)
+   are kept. Any colour picked AFTER this update is saved with kit:2, so your own later choice always stays. */
+function kitLook(o) { if (!o || typeof o !== 'object') return o; if (o.kit !== 2) { o = Object.assign({}, o); delete o.theme; delete o.mode; o.kit = 2; } return o; }
+try { var lk0 = kitLook(JSON.parse(store('look') || '{}') || {}); Object.keys(lk0).forEach(function (k) { if (lk0[k]) LOOK[k] = lk0[k]; }); } catch (e) { }
 function applyTheme() { var r = document.documentElement; r.setAttribute('data-look', LOOK.theme); r.setAttribute('data-icons', LOOK.icons || 'line'); if (LOOK.mode === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', LOOK.mode); }
 function saveLook() { store('look', JSON.stringify(LOOK)); applyTheme(); }
 applyTheme();
-var THEMES = [['mint', 'Mint', '#1b211d', '#7cc79b'], ['hay', 'Hay barn', '#6b4423', '#d4a22b'], ['green', 'Farm green', '#1f5a3a', '#e8a317'], ['eggshell', 'Eggshell', '#e39a12', '#fff1cc'], ['comb', 'Comb red', '#a52a22', '#f3e1dc'], ['sky', 'Sky blue', '#1f5f99', '#e3eef8']];
+var THEMES = [['amber', 'Amber (farm)', '#15110B', '#E9A23B'], ['mint', 'Mint', '#1b211d', '#7cc79b'], ['hay', 'Hay barn', '#6b4423', '#d4a22b'], ['green', 'Farm green', '#1f5a3a', '#e8a317'], ['eggshell', 'Eggshell', '#e39a12', '#fff1cc'], ['comb', 'Comb red', '#a52a22', '#f3e1dc'], ['sky', 'Sky blue', '#1f5f99', '#e3eef8']];
 function lookHtml(admin) {
   var chips = function (k, opts) { return '<div class="chips">' + opts.map(function (o) { return '<button class="chip' + (LOOK[k] === o[0] ? ' on' : '') + '" data-lk="' + k + '" data-lv="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
   return '<div class="card stack"><b>Colours</b><div class="swatches">' + THEMES.map(function (t) { return '<button class="swatch' + (LOOK.theme === t[0] ? ' on' : '') + '" data-lk="theme" data-lv="' + t[0] + '"><i style="background:linear-gradient(135deg,' + t[2] + ' 55%,' + t[3] + ' 55%)"></i>' + t[1] + '</button>'; }).join('') + '</div>' +
@@ -719,11 +748,11 @@ function lookHtml(admin) {
     (admin ? '<b>Dashboard</b>' + chips('dash', [['headline', 'Headline first'], ['cards', 'Number cards'], ['list', 'One list']]) : '') +
     (admin ? '<div class="small muted">This is the look for everyone on the farm. Staff cannot change it unless you switch on "Choose their own look" for them.</div>' : '<div class="small muted">Only on your phone.</div><button class="btn small ghost" id="lkreset">Use the farm\'s look</button>') + '</div>';
 }
-function farmLook() { try { return JSON.parse((ST.boot && ST.boot.D.settings.AppLook) || store('farmLook') || '{}') || {}; } catch (e) { return {}; } }
-function ownLook() { try { return JSON.parse(store('ownLook') || 'null'); } catch (e) { return null; } }
+function farmLook() { try { return kitLook(JSON.parse((ST.boot && ST.boot.D.settings.AppLook) || store('farmLook') || '{}') || {}); } catch (e) { return {}; } }
+function ownLook() { try { return kitLook(JSON.parse(store('ownLook') || 'null')); } catch (e) { return null; } }
 function resolveLook() { // the admin's look applies to everyone; a staff member with "Choose their own look" may override it on their phone
   var f = farmLook(), o = !isAdmin() && can('look') ? ownLook() : null;
-  LOOK = Object.assign({ theme: 'mint', mode: 'dark', icons: 'colour', home: 'main', form: 'page', dash: 'headline' }, f, o || {});
+  LOOK = Object.assign({ theme: 'amber', mode: 'auto', icons: 'colour', home: 'main', form: 'page', dash: 'headline', kit: 2 }, f, o || {});
   if (ST.boot) store('farmLook', ST.boot.D.settings.AppLook || '');
   store('look', JSON.stringify(LOOK)); applyTheme();
 }
@@ -731,10 +760,10 @@ function bindLook(m) {
   $$('[data-lk]', m).forEach(function (el) { el.onclick = function () {
     var k = el.getAttribute('data-lk'), v = el.getAttribute('data-lv');
     if (isAdmin()) {
-      var f = Object.assign({}, LOOK); f[k] = v; var txt = JSON.stringify({ theme: f.theme, mode: f.mode, icons: f.icons, home: f.home, form: f.form, dash: f.dash });
+      var f = Object.assign({}, LOOK); f[k] = v; var txt = JSON.stringify({ theme: f.theme, mode: f.mode, icons: f.icons, home: f.home, form: f.form, dash: f.dash, kit: 2 });
       ST.boot.D.settings.AppLook = txt; resolveLook(); render();
       api('adminSaveSetting', ST.token, 'AppLook', txt).then(function () { toast('Saved. Everyone sees this look.'); }).catch(function (e) { toast(e.message || e); });
-    } else { var o = ownLook() || Object.assign({}, LOOK); o[k] = v; store('ownLook', JSON.stringify(o)); resolveLook(); render(); }
+    } else { var o = ownLook() || Object.assign({}, LOOK); o[k] = v; o.kit = 2; store('ownLook', JSON.stringify(o)); resolveLook(); render(); }
   }; });
   var r = $('#lkreset', m); if (r) r.onclick = function () { store('ownLook', null); resolveLook(); render(); toast("Back to the farm's look"); };
 }
@@ -1781,7 +1810,7 @@ function tenResult(r) {
 var PDFLIB = ['https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js'];
 function pdfLoadScript(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { no(new Error('Could not load the PDF maker. It needs the internet.')); }; document.head.appendChild(s); }); }
 function pdfLib() { if (window.pdfMake && window.pdfMake.vfs) return Promise.resolve(); return pdfLoadScript(PDFLIB[0]).then(function () { return pdfLoadScript(PDFLIB[1]); }); }
-var PDFC = { deep: '#1f5a3a', mint: '#7cc79b', soft: '#eef5f0', ink: '#1b231e', muted: '#5d6e63', line: '#d8e3dc', red: '#b3261e', amber: '#b7791f', amberSoft: '#fdf1d8', redSoft: '#fbe3df' };
+var PDFC = { deep: '#8A5A00', mint: '#E9A23B', soft: '#FBF3E4', ink: '#2A1F10', muted: '#7A6A50', line: '#E2D6C2', red: '#b3261e', amber: '#b7791f', amberSoft: '#fdf1d8', redSoft: '#fbe3df' };
 function pdfCur() { var c = cur() || ''; return /₵/.test(c) ? 'GHS' : c; }            // the PDF font has no ₵, so write GHS
 function pdfMoney(n, dp) { if (n === '' || n == null || isNaN(Number(n))) return '-'; var x = Number(n), d = dp == null ? (Math.abs(x) < 100 && x % 1 ? 2 : 0) : dp; return (x < 0 ? '-' : '') + pdfCur() + ' ' + Math.abs(x).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 function pdfQty(n) { if (n === '' || n == null || isNaN(Number(n))) return '-'; return Math.round(Number(n)).toLocaleString('en-GB'); }
@@ -1800,7 +1829,7 @@ function pdfFmt(label, v) { // same rules as the screen, in PDF-safe text
   return pdfMoney(v, 0);
 }
 function pdfTitle(title, sub) {
-  var mark = '<svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 100 100"><g fill="none" stroke="#7cc79b" stroke-linecap="round" stroke-linejoin="round">' + LOGO_PATHS + '</g></svg>';
+  var mark = '<svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 100 100"><g fill="none" stroke="#E9A23B" stroke-linecap="round" stroke-linejoin="round">' + LOGO_PATHS + '</g></svg>';
   return { table: { widths: ['*', 60], body: [[{ stack: [{ text: (ST.boot.D.settings.FarmName || 'Farm').toUpperCase(), color: PDFC.mint, fontSize: 9, bold: true, characterSpacing: 1.2 }, { text: title, color: '#ffffff', fontSize: 22, bold: true, margin: [0, 2, 0, 4] }, { text: sub, color: '#dceee3', fontSize: 10 }], fillColor: PDFC.deep, margin: [16, 14, 0, 14] }, { svg: mark, width: 46, fillColor: PDFC.deep, margin: [0, 14, 12, 10] }]] }, layout: 'noBorders', margin: [0, 0, 0, 14] };
 }
 function pdfBoxes(items) { // [[label, value, colour]]
@@ -1866,7 +1895,7 @@ function pdfDoc(title, content) {
     content: content };
 }
 // ----- picture helpers for the PDF (plain SVG, PDF-safe colours)
-var PDFPAL = ['#1f5a3a', '#7cc79b', '#d99a16', '#c9b58a', '#5b7f95', '#c0634f', '#8a7aa8', '#9aa63c', '#6d6d6d', '#3f8f8f'];
+var PDFPAL = ['#8A5A00', '#E9A23B', '#d99a16', '#c9b58a', '#5b7f95', '#c0634f', '#8a7aa8', '#9aa63c', '#6d6d6d', '#3f8f8f'];
 function pdfSvg(w, h, body) { return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' + body + '</svg>'; }
 function pdfEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 // One bar that shows the parts of a whole, with a legend underneath (name, share, amount).
@@ -2687,6 +2716,97 @@ function pushInvite() {
   body.insertBefore(card, body.firstChild); pushBind(card);
 }
 ['home', 'dash'].forEach(function (v) { var f = VIEWS[v]; VIEWS[v] = function (m) { f(m); setTimeout(pushInvite, 0); }; });
+
+// ---------------- VACCINE CALENDAR (18 Dec 2026, board F05) ----------------
+// Every dose for every active batch, from the breed's vaccine list. Reminders come 30, 21 and 14 days before, then every
+// day in the last week, then every day while late; the phone alerts follow the same countdown.
+TITLES.vaccines = 'Vaccine calendar'; TITLES.appinfo = 'This app';
+VIEWS.vaccines = function (m) {
+  var draw = function (R) {
+    if (!document.body.contains(m)) return;
+    var when = function (x) { return x.days === 0 ? 'Today' : x.days === 1 ? 'Tomorrow' : x.days > 1 ? 'In ' + x.days + ' days' : (-x.days) + ' day' + (x.days === -1 ? '' : 's') + ' late'; };
+    var tone = function (x) { return x.done ? 'p-ok' : x.days < 0 ? 'p-bad' : x.days <= 7 ? 'p-warn' : 'p-mute'; };
+    var row = function (x, rec) {
+      return '<div class="li"><div class="t"><b>' + esc(x.vaccine) + '</b><div class="small muted">' + esc(x.batch) + ' · week ' + x.week + ' · ' + niceDate(x.due) +
+        (x.perThousand ? ' · ' + esc(x.perThousand) + ' ' + esc(x.unit) + ' per 1,000 birds' : '') + (x.asNeeded ? ' · as needed' : '') + (x.done ? ' · given ' + esc(x.doneOn) : '') + '</div></div>' +
+        '<span class="pill ' + tone(x) + '">' + (x.done ? 'Given' : when(x)) + '</span>' +
+        (rec ? '<button class="btn small" style="width:auto;margin-left:8px" data-vrec="' + esc(x.batch) + '" data-vpen="' + esc(x.pen || '') + '">Record</button>' : '') + '</div>';
+    };
+    var months = {}, order = [];
+    R.coming.forEach(function (x) { var k = x.due.slice(0, 7); if (!months[k]) { months[k] = []; order.push(k); } months[k].push(x); });
+    var h = '';
+    if (R.late.length) h += '<div class="sec">Late, not recorded</div><div class="card list">' + R.late.map(function (x) { return row(x, true); }).join('') + '</div>';
+    if (order.length) h += order.map(function (k) {
+      var nm = new Date(k + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      return '<div class="sec">' + nm + '</div><div class="card list">' + months[k].map(function (x) { return row(x, x.days <= 7 && !x.asNeeded); }).join('') + '</div>';
+    }).join('');
+    else if (!R.late.length) h += '<div class="card stack" style="text-align:center"><b>No vaccines in the next 4 months.</b><span class="small muted">Doses come from each batch\'s breed in the breed vaccine list.</span></div>';
+    if (R.given.length) h += '<div class="sec">Given recently</div><div class="card list">' + R.given.map(function (x) { return row(x, false); }).join('') + '</div>';
+    m.innerHTML = h;
+    $$('[data-vrec]', m).forEach(function (el) { el.onclick = function () {
+      openForm('HEALTH', { BatchID: el.getAttribute('data-vrec'), HousePen: el.getAttribute('data-vpen'), HealthEventType: 'Routine Vaccination', Condition: 'Routine prevention' });
+    }; });
+  };
+  if (ST.vac && ST.vac.today === ST.boot.D.today) draw(ST.vac); else m.innerHTML = '<div class="loading">Finding the vaccine dates…</div>';
+  api('vaccineCalendar', ST.token).then(function (R) { ST.vac = R; draw(R); }).catch(function (e) { if (!ST.vac) m.innerHTML = '<div class="card">' + esc((e && e.message) || String(e)) + '</div>'; });
+};
+// A way in from "Needs attention" (everyone) and from More (admin).
+(function () {
+  var fa = VIEWS.alerts; VIEWS.alerts = function (m) {
+    fa(m);
+    m.insertAdjacentHTML('afterbegin', '<button class="li card" id="govac" style="display:flex;width:100%;margin-bottom:12px"><span class="lic">' + icon('syringe') + '</span><div class="t"><b>Vaccine calendar</b><div class="small muted">Every dose, with how many days are left</div></div><span class="chev">›</span></button>');
+    var b = $('#govac', m); if (b) b.onclick = function () { go('vaccines', true); };
+  };
+  var fm = VIEWS.more; VIEWS.more = function (m) {
+    fm(m);
+    var box = $('[data-findhide] .card.list', m); if (!box) return;
+    box.insertAdjacentHTML('beforeend', '<button class="li" data-go2="vaccines"><span class="lic">' + icon('syringe') + '</span><div class="t"><b>Vaccine calendar</b><div class="small muted">Every dose for every batch</div></div><span class="chev">›</span></button>' +
+      '<button class="li" data-go2="appinfo"><span class="lic">' + icon('list') + '</span><div class="t"><b>This app</b><div class="small muted">Which GitHub, link and version this is</div></div><span class="chev">›</span></button>');
+    $$('[data-go2]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go2'), true); }; });
+  };
+})();
+
+// ---------------- THIS APP (18 Dec 2026, board T01) ----------------
+// One small line at the bottom of the admin's first screen, and a full card under More → This app, so the three apps
+// (Genet Farms, Ahavah, Personal Evaluation) can never be mixed up. Only the last 8 characters of the /exec link show.
+NEED.appinfo = '!';
+function swVersionNow() {
+  if (window.__IN_GAS || !window.fetch) return Promise.resolve('');
+  return fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { return (t.match(/VERSION\s*=\s*'([^']+)'/) || [])[1] || ''; }).catch(function () { return ''; });
+}
+function configFirstLine() {
+  if (window.__IN_GAS || !window.fetch) return Promise.resolve('');
+  return fetch('config.js?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { return (t.split('\n')[0] || '').trim(); }).catch(function () { return ''; });
+}
+VIEWS.appinfo = function (m) {
+  m.innerHTML = '<div class="loading">Reading…</div>';
+  Promise.all([api('appInfo', ST.token), swVersionNow(), configFirstLine()]).then(function (a) {
+    if (!document.body.contains(m)) return;
+    var I = a[0], sw = a[1], cfg = a[2], gh = !window.__IN_GAS && /\.github\.io$/.test(location.hostname);
+    var r = function (l, v, bad) { return '<div class="li"><div class="t"><div class="small muted">' + l + '</div><b' + (bad ? ' style="color:var(--comb)"' : '') + '>' + esc(v || '—') + '</b></div></div>'; };
+    m.innerHTML = '<div class="card list">' +
+      r('App', I.app) +
+      r('Opened from', window.__IN_GAS ? 'Apps Script (the backup copy)' : location.host + location.pathname) +
+      (gh ? r('GitHub account', location.hostname.split('.')[0]) + r('GitHub repository', (location.pathname.split('/')[1] || '(main site)')) : '') +
+      r('Pages link (saved in SETTINGS)', I.pagesUrl || 'not saved yet') +
+      r('/exec link ends with', I.execEnd ? '…' + I.execEnd : '') +
+      r('Phone copy version (sw.js)', window.__IN_GAS ? 'not used in Apps Script' : sw) +
+      r('config.js first line', window.__IN_GAS ? 'not used in Apps Script' : cfg, !window.__IN_GAS && !/GENET FARMS/i.test(cfg)) +
+      r('Page build', window.__ONE_FILE, window.__ONE_FILE !== I.build) +
+      r('Server build', I.build) +
+      r('Apps Script project', I.project) +
+      r('Google Sheet', I.sheet) +
+      r('Last pre-deploy check', I.lastCheck || 'not run yet') + '</div>';
+  }).catch(function (e) { m.innerHTML = '<div class="card">' + esc((e && e.message) || String(e)) + '</div>'; });
+};
+(function () {
+  var fd = VIEWS.dash; VIEWS.dash = function (m) {
+    fd(m);
+    if (!isAdmin()) return;
+    m.insertAdjacentHTML('beforeend', '<button class="li card" id="goinfo" style="display:flex;width:100%;margin-top:18px"><div class="t"><div class="small muted">This app</div><b>Genet Farms · ' + esc(String(window.__ONE_FILE || '').replace('GENET FARMS ONE FILE ', '')) + '</b></div><span class="chev">›</span></button>');
+    var b = $('#goinfo', m); if (b) b.onclick = function () { go('appinfo', true); };
+  };
+})();
 
 // Opening the right screen when an alert is tapped: ?go=owes in the address, or a message from sw.js
 // when the app was already open. Also clears the number on the app icon.
