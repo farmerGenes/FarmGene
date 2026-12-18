@@ -10,13 +10,14 @@
  *  - Every wait has a time limit: 2 seconds for the phone's storage, 4 seconds for the internet.
  *    If anything goes wrong, it simply asks the internet. Nothing can leave the page waiting for ever.
  *
+ *  - 18 Dec 2026 (amber): new VERSION so phones take the amber look and the vaccine calendar; help page in amber.
  *  - Phone alerts (18 Dec 2026): shows each alert the farm sends, adds 1 to the number on the app icon,
  *    and opens the right screen when the alert is tapped.
  *
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'genetfarms-2026-12-18-alerts';
+const VERSION = 'genetfarms-2026-12-18-amber';
 
 const CACHE = 'genetos-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy
@@ -42,11 +43,11 @@ function fromStore(key) {
 }
 function helpPage() {
   return new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genet Farms</title>
-<body style="margin:0;background:#121714;color:#e6ede8;font:16px -apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box">
+<body style="margin:0;background:#15110B;color:#F4EEE3;font:16px -apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box">
 <div style="max-width:360px;text-align:center"><h2 style="margin:0 0 8px">Can't reach the internet</h2>
-<p style="color:#9aa9a0">The app has not been saved on this phone yet, so it needs the internet the first time.</p>
-<p><a href="./" style="display:inline-block;background:#7cc79b;color:#0d1a12;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none">Try again</a></p>
-<p><a href="./?reset" style="color:#7cc79b">Repair the app</a></p></div></body>`, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+<p style="color:#B9AC95">The app has not been saved on this phone yet, so it needs the internet the first time.</p>
+<p><a href="./" style="display:inline-block;background:#E9A23B;color:#1A1205;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none">Try again</a></p>
+<p><a href="./?reset" style="color:#E9A23B">Repair the app</a></p></div></body>`, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 
 // ---------- install: save the app's own files (never fails, so it can never block an update)
