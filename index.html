@@ -2,12 +2,12 @@
 <html lang="en" data-app="farm" data-look="amber">
 <head>
 <meta charset="utf-8">
-<!-- GENET FARMS ONE FILE · 18 Dec 2026 (amber kit v2, vaccine calendar) · the same file goes to GitHub (index.html) AND Apps Script (Index.html). -->
+<!-- GENET FARMS ONE FILE · 19 Dec 2026 (Home in Ahavah's pattern, views by role, batch review, monthly and yearly PDF) · the same file goes to GitHub (index.html) AND Apps Script (Index.html). -->
 <script>
 /* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
    connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
    on its own even when GitHub is down. On GitHub, everything runs as before. */
-window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-18 AMBER';
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-19 HOME';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 if (window.__IN_GAS) document.write('<base target="_top">');
 </script>
@@ -369,6 +369,163 @@ textarea.in{min-height:96px}
 .badge{background:#C8323A}
 h1,h2,h3{font-weight:800}
 </style>
+<style id="farm19-css">
+/* =====================================================================
+   FARM 19 DEC 2026 · Home in Ahavah's pattern, phone first, laptop from 900px.
+   Every new piece is named gx-… so nothing older changes by accident.
+   PHONE rules come first and are the default. LAPTOP rules live ONLY inside the
+   @media (min-width:900px) block at the end, so they can never reach a phone.
+   ===================================================================== */
+:root{--gx-raised:var(--bg2);--gx-raised2:var(--line);--gx-text2:color-mix(in srgb,var(--ink) 78%,var(--muted));--gx-tint:var(--hay-soft);--gx-warn:var(--comb);--gx-warnbg:var(--comb-soft);--gx-r:18px}
+body{background-image:radial-gradient(600px 240px at 50% -120px,color-mix(in srgb,var(--brown) 12%,transparent),transparent 70%);background-repeat:no-repeat}
+/* screen titles like Ahavah's: big words, no coloured band */
+.phead{background:transparent;color:var(--ink);border-radius:0;min-height:56px;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:4px;margin-bottom:8px}
+.phead h1{font-size:1.85rem;font-weight:800;letter-spacing:-.015em}
+.phead .ctx{font-size:.86rem;color:var(--muted);opacity:1;font-weight:700}
+.phead .back{background:var(--gx-raised);width:40px;height:40px;margin-left:0;font-size:1.3rem}
+.phead .back:focus-visible{outline-color:var(--brown)}
+@media (min-width:700px) and (max-width:899px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gx{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+.gx button{font-family:inherit;cursor:pointer}
+.gx-you{color:var(--brown);font-weight:800;white-space:nowrap}
+.gx-tb{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.gx-lg{flex:none;width:52px;height:52px;border-radius:14px;border:0;padding:0;background:var(--gx-tint);color:var(--brown);display:grid;place-items:center}
+.gx-lg .logo{display:block}
+.gx-tsw{margin-left:auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;min-width:0;max-width:62vw}
+.gx-tsw button{border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:800;font-size:.9rem;min-height:40px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-tsw button[aria-pressed=true]{background:var(--brown);color:var(--brown-ink)}
+.gx-bchip{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:.85rem;margin-left:auto;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-tsw+.gx-bchip{margin-left:0}
+.gx-ab{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 12px;border-radius:14px;border:0;background:var(--gx-warnbg);color:var(--gx-warn);font-size:.85rem;font-weight:700;margin:0 0 10px}
+.gx-ab svg{width:18px;height:18px;flex:none}
+.gx-hello{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+.gx-hello h2{flex:1;margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.gx-rchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 12px}
+.gx-rchips span{background:color-mix(in srgb,var(--brown) 14%,transparent);color:var(--brown);font-weight:700;font-size:.78rem;padding:5px 10px;border-radius:999px}
+.gx-h2{font-size:1.9rem;font-weight:800;margin:6px 2px 10px;letter-spacing:-.01em;line-height:1.15}
+.gx-cols{display:flex;flex-direction:column}
+.gx-cols>.gx-c1,.gx-cols>.gx-c2{display:contents}
+.gx-card{background:var(--card);border-radius:var(--gx-r);padding:14px 15px;margin:0 0 10px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:var(--shadow)}
+.gx-nh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.gx-nh b{font-size:1rem}
+.gx-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:800;white-space:nowrap;background:var(--gx-tint);color:var(--brown)}
+.gx-pill.w{background:var(--gx-warnbg);color:var(--gx-warn)}.gx-pill.r{background:#E5484D;color:#fff}.gx-pill.n{background:var(--gx-raised);color:var(--muted)}
+.gx-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:27px;border:0;background:var(--brown);color:var(--brown-ink);font-size:1rem;font-weight:800;margin:0 0 10px;box-shadow:var(--shadow)}
+.gx-cta svg{width:20px;height:20px}
+.gx-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.gx-rtile{display:flex;align-items:center;gap:10px;min-height:72px;padding:12px;border-radius:20px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink);text-align:left;box-shadow:var(--shadow)}
+.gx-rtile .ic{width:38px;height:38px;border-radius:12px;background:var(--gx-tint);color:var(--brown);display:grid;place-items:center;flex:0 0 38px}
+.gx-rtile .ic svg{width:20px;height:20px}
+.gx-rtile b{font-size:.92rem;display:block;line-height:1.2}.gx-rtile small{display:block;font-size:.74rem;color:var(--muted)}
+.gx-rtile.due{outline:2px solid var(--brown);outline-offset:-2px}
+.gx-hs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 10px;padding:0 max(16px,env(safe-area-inset-left,0px)) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gx-hs::-webkit-scrollbar{display:none}
+.gx-hs>*{flex:0 0 auto;scroll-snap-align:start}
+.gx-hs:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.gx-hcard{width:136px;min-height:92px;padding:12px;border-radius:18px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);display:flex;flex-direction:column;gap:3px;color:var(--ink);text-align:left}
+.gx-hcard .l{font-size:.74rem;color:var(--muted);font-weight:700}.gx-hcard .v{font-size:1.35rem;font-weight:800;line-height:1.1}.gx-hcard .v.g{color:var(--brown)}.gx-hcard .v.w{color:var(--gx-warn)}
+.gx-hcard small{font-size:.72rem;color:var(--muted)}
+.gx-hint{font-size:.72rem;color:var(--muted);margin:-4px 4px 12px}
+.gx-sect{font-size:.75rem;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:16px 4px 8px}
+.gx-caps{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 2px 6px}
+.gx-xgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.gx-xt{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 14px 11px;min-height:118px;color:var(--ink);width:100%}
+.gx-xt small{display:block;color:var(--muted);font-size:.75rem}.gx-xt b{display:block;font-size:.97rem;margin:2px 0 4px;line-height:1.2}
+.gx-xt .bg{display:block;font-size:1.5rem;font-weight:900;color:var(--brown);line-height:1.15;overflow-wrap:anywhere}.gx-xt .bg.w{color:var(--gx-warn)}.gx-xt .bg.n{color:var(--muted)}
+.gx-xt .tp{display:block;margin-top:6px;font-size:.75rem;font-weight:800;color:var(--brown)}
+.gx-bx{flex:0 0 140px;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;min-height:118px;text-align:left;color:var(--ink)}
+.gx-bx i{font-style:normal;width:36px;height:36px;border-radius:11px;background:var(--gx-raised);display:grid;place-items:center;font-size:18px;color:var(--brown)}
+.gx-bx i svg{width:19px;height:19px}
+.gx-bx b{font-size:.92rem;line-height:1.2}.gx-bx small{color:var(--muted);font-size:.75rem;line-height:1.3}
+.gx-bx .tg{align-self:flex-start;font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--gx-tint);color:var(--brown)}
+.gx-bx .tg.w{background:var(--gx-warnbg);color:var(--gx-warn)}
+.gx-hero{border-radius:22px;padding:16px;margin:0 0 12px;color:#FFF6E6;background:linear-gradient(160deg,#5A3E12,#3A280C 55%,#261A08);border:0;width:100%;text-align:left;display:block}
+.gx-hero small{font-size:.82rem;opacity:.85}
+.gx-n3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:10px}
+.gx-n3 b{display:block;font-size:1.7rem;font-weight:900}.gx-n3 span{font-size:.75rem;opacity:.85}
+.gx-gold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid rgba(240,200,110,.6);color:#FFF3D6;border-radius:var(--gx-r);padding:14px 15px;margin:0 0 10px;background:linear-gradient(135deg,#251c08 0%,#3d2f0c 38%,#5a4512 52%,#3d2f0c 66%,#251c08 100%)}
+.gx-gold .t{flex:1;min-width:0}.gx-gold .k{font-size:.78rem;color:rgba(255,236,196,.8)}.gx-gold b{display:block;font-size:1.05rem;color:#F8D97F;margin:1px 0}.gx-gold small{display:block;font-size:.78rem;color:rgba(255,236,196,.8)}
+.gx-yr{flex:none;width:62px;height:62px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#1b1206;background:linear-gradient(115deg,#4e2c06 0%,#9a5e16 16%,#f7d894 30%,#b77a26 42%,#6e420c 54%,#e9b868 68%,#fff0c8 74%,#9a5e16 86%,#4e2c06 100%)}
+.gx-task{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.gx-li:first-child .gx-task,.gx-card>.gx-task:first-of-type,.gx-card>.gx-nh+.gx-task,.gx-lst>.gx-li:first-child>*{border-top:0}
+.gx-box{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:2px solid var(--muted);display:inline-grid;place-items:center;font-size:12px;font-weight:900;margin-top:1px}
+.gx-box.on{background:var(--brown);border-color:var(--brown);color:var(--brown-ink)}
+.gx-box.r{border-color:var(--gx-warn)}
+.gx-task .t{flex:1;min-width:0}.gx-task b{font-size:.92rem;font-weight:700;display:block;line-height:1.3}.gx-task.done b{text-decoration:line-through;color:var(--muted)}
+.gx-task small{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.gx-act{margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:var(--gx-raised);color:var(--ink);font-weight:700;font-size:.78rem;white-space:nowrap;flex:none;text-decoration:none;display:inline-flex;align-items:center}
+.gx-act.p{background:var(--brown);color:var(--brown-ink)}
+.gx-li.gx-x{display:none}.gx-lst.gx-all>.gx-li.gx-x{display:block}
+.gx-more{display:block;width:100%;min-height:42px;border:0;background:transparent;color:var(--brown);font-weight:700;font-size:.85rem;text-align:center}
+.gx-isg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--gx-raised);border-radius:999px;padding:4px;margin:0 0 12px}
+.gx-isg button{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--gx-text2);font-weight:700;font-size:.85rem}
+.gx-isg button[aria-pressed=true]{background:var(--brown);color:var(--brown-ink)}
+.gx-qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
+.gx-card>.gx-qrow:first-of-type,.gx-nh+.gx-qrow,.gx-mini+.gx-qrow{border-top:0}
+.gx-qrow b{font-size:.9rem}.gx-qrow small{grid-column:1/-1;color:var(--muted);font-size:.78rem}
+.gx-st{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;align-self:center}
+.gx-st.ok{background:var(--gx-tint);color:var(--brown)}.gx-st.w{background:var(--gx-warnbg);color:var(--gx-warn)}.gx-st.n{background:var(--gx-raised);color:var(--muted)}
+.gx-bar{height:8px;background:var(--gx-raised2);border-radius:999px;overflow:hidden;margin:8px 0 2px}.gx-bar i{display:block;height:8px;border-radius:999px;background:var(--brown)}
+.gx-mini{font-size:.78rem;color:var(--muted);margin:2px 0 0}
+.gx-row{display:flex;gap:10px;align-items:center;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font-size:.9rem;line-height:1.4}
+.gx-card>.gx-row:first-of-type,.gx-nh+.gx-row{border-top:0}
+.gx-row .dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:var(--gx-warn)}.gx-row .dot.g{background:var(--brown)}.gx-row .dot.n{background:var(--muted)}
+.gx-row .t{flex:1;min-width:0}.gx-row small{color:var(--muted)}.gx-row .chev{color:var(--muted);flex:0 0 auto}
+.gx-prow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
+.gx-li:first-child .gx-prow,.gx-card>.gx-prow:first-of-type,.gx-nh+.gx-prow{border-top:0}
+.gx-prow .t{flex:1;min-width:0}.gx-prow .t b{display:block;font-size:.92rem}.gx-prow .t small{color:var(--muted);font-size:.76rem}
+.gx-prow .v{font-weight:800;white-space:nowrap}
+.gx-mrow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);text-align:left}
+.gx-card>.gx-mrow:first-child{border-top:0}
+.gx-mrow .mi{width:36px;height:36px;border-radius:12px;background:var(--gx-tint);color:var(--brown);display:grid;place-items:center;flex:0 0 36px}
+.gx-mrow .mi svg{width:19px;height:19px}
+.gx-mrow .t{flex:1;min-width:0}.gx-mrow b{display:block;font-size:.92rem}.gx-mrow small{display:block;font-size:.76rem;color:var(--muted)}
+.gx-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:86px;padding:13px;border-radius:20px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink);text-align:left}
+.gx-tile .l{font-size:.78rem;color:var(--muted);font-weight:600}.gx-tile .v{font-size:1.45rem;font-weight:800;line-height:1.15;overflow-wrap:anywhere}.gx-tile .v.g{color:var(--brown)}.gx-tile .v.w{color:var(--gx-warn)}
+.gx-tile small{font-size:.72rem;color:var(--muted)}
+.gx-note{border-radius:14px;padding:12px 13px;margin:0 0 10px;background:var(--card);border:1px solid var(--line)}
+.gx-note.urgent{background:var(--gx-warnbg);border-color:transparent}.gx-note.warn{background:color-mix(in srgb,var(--hay-soft) 70%,var(--card));border-color:transparent}
+.gx-note b{display:block;font-size:.95rem;color:var(--ink)}.gx-note.urgent b{color:var(--gx-warn)}
+.gx-note small{display:block;color:var(--gx-text2);font-size:.82rem;margin:2px 0 0;line-height:1.45}
+.gx-note ul{margin:6px 0 0;padding-left:18px;font-size:.8rem;color:var(--muted)}
+.gx-note .gx-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.gx-note .gx-acts .btn{width:auto;padding:8px 14px;font-size:.82rem;border-radius:999px}
+.gx-note .gx-acts .linkbtn{font-size:.82rem}
+.gx-quiet{text-align:center;padding:22px 16px}
+.gx-quiet b{display:block;font-size:1rem;margin:6px 0 2px}
+.gx-notebox{font-size:.82rem;color:var(--gx-text2);background:var(--gx-raised);border-radius:12px;padding:9px 11px;margin-top:8px;line-height:1.45}
+.gx-ql{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.gx-ql button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.82rem}
+.gx-ql button[aria-pressed=true]{background:var(--brown);color:var(--brown-ink);border-color:var(--brown)}
+.gx-in{display:block;width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:1rem}
+.gx-lap-only{display:none}
+@media (prefers-reduced-motion:reduce){.gx *{transition:none!important;animation:none!important}}
+
+/* ===== LAPTOP ONLY (900px and wider). Nothing below reaches a phone. ===== */
+@media (min-width:900px){
+  .nav{left:22px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;justify-content:flex-start;width:96px;max-width:none;margin:0;border-radius:26px;padding:8px;gap:6px}
+  .nav button{min-height:66px;min-width:0;width:100%;border-radius:20px}
+  .nav.many button{font-size:.7rem}
+  .wrap{max-width:1180px;padding-left:136px;padding-right:32px;padding-bottom:48px}
+  .phead{margin-left:0;margin-right:0;padding-left:2px;padding-right:2px}
+  .phead h1{font-size:2.1rem}
+  .gx-cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+  .gx-cols>.gx-c1,.gx-cols>.gx-c2{display:block}
+  .gx-xgrid,.gx-tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gx-xt{min-height:132px}
+  .gx-h2{font-size:2.2rem}
+  .gx-hello h2{font-size:2rem}
+  .gx-lc2{columns:2;column-gap:18px}
+  .gx-lc2>*{break-inside:avoid}
+  .gx-agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .gx-agrid>section{min-width:0}
+  .gx-hs{flex-wrap:wrap;overflow:visible;margin:0 0 10px;padding:0}
+  .gx-ph-only{display:none}
+  .gx-lap-only{display:block}
+  .gx-tsw{max-width:none}
+  .gx-bchip{max-width:none}
+}
+</style>
 </head>
 <body>
 <div id="root"><div class="loading">Loading the farm…</div></div>
@@ -721,6 +878,9 @@ var LOGO_PATHS = '<path d="M80 30C75 17 64 7 52 7 31 7 15 38 15 62c0 19 15 32 37
 function logoSvg(size) { return '<svg class="logo" width="' + size + '" height="' + size + '" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' + LOGO_PATHS + '</g></svg>'; }
 function icon(n, cls) { if (LOOK.icons === 'colour' && EMOJI[n]) return '<span class="emo ' + (cls || '') + '" aria-hidden="true">' + EMOJI[n] + '</span>'; return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.egg) + '</svg>'; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+// "(you)" beside the signed-in person's own name on shared lists (19 Dec). Read from the sign-in, never a fixed name.
+function isMe(n) { return !!(ST && ST.boot && ST.boot.user && n && S_eq(String(n).replace(/\s*\(.*\)\s*$/, ''), ST.boot.user.name)); }
+function nameYou(n) { return esc(n) + (isMe(n) ? ' <span class="gx-you">(you)</span>' : ''); }
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -847,13 +1007,13 @@ function start() {
   var snap = loadSnap();
   if (snap) {                                                // last screen first, then refresh quietly
     ST.boot = snap.boot; ST.booksBy = snap.books || {}; ST.notes = snap.notes; resolveLook();
-    ST.view = isAdmin() ? 'dash' : 'home'; ST.stack = []; render(); ST.stale = true;
+    ST.view = 'start'; ST.stack = []; render(); ST.stale = true;
   }
   api('boot', ST.token).then(function (b) {
     var first = !ST.boot; ST.stale = false;
     ST.boot = b; resolveLook(); saveSnap();
-    if (first) { ST.view = isAdmin() ? 'dash' : 'home'; ST.stack = []; render(); }
-    else if (['dash', 'home', 'alerts', 'more', 'account', 'batches', 'money', 'stock', 'plan'].indexOf(ST.view) >= 0 && !$('.sheet') && (!snap || snap.boot.ver !== b.ver)) render();
+    if (first) { ST.view = 'start'; ST.stack = []; render(); }
+    else if (['start', 'dash', 'home', 'alerts', 'more', 'account', 'batches', 'money', 'stock', 'plan'].indexOf(ST.view) >= 0 && !$('.sheet') && (!snap || snap.boot.ver !== b.ver)) render();
     flushPending(); loadNotices();
   }).catch(function (e) {
     if (ST.boot) { toast(isNetErr(e) ? 'No connection. Showing the last saved screen.' : (e.message || String(e))); return; }
@@ -902,7 +1062,7 @@ function navHtml() {
   }).join('') + '</nav>';
 }
 function go(view, keep) { if (keep) ST.stack.push(ST.view); else ST.stack = []; ST.view = view; window.scrollTo(0, 0); render(); }
-function back() { ST.view = ST.stack.pop() || (isAdmin() ? 'dash' : 'home'); if (ST.view === 'form' && ST.form) ST.form.who = null; render(); }
+function back() { ST.view = ST.stack.pop() || (ST.quick ? 'home' : 'start'); if (ST.view === 'form' && ST.form) ST.form.who = null; render(); }
 
 var TITLES = { alerts: 'Needs attention', staff: 'Staff & access', look: 'How the app looks', plan: 'Plan', planbatch: 'Plan a batch', planten: '10-year plan', account: 'You', dash: 'Farm today', home: 'Record', batches: 'Batches', money: 'Money', more: 'More', entries: 'Entries', stock: 'Stock', checks: 'Checks', forms: 'Forms', formedit: 'Edit form', lists: 'Lists', table: 'Setup', settings: 'Settings', batch: 'Batch', pending: 'Waiting to send' };
 function niceDate(ymd) { var d = new Date(ymd + 'T12:00:00'); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
@@ -911,7 +1071,7 @@ function headCtx(v, first, title) { // title and the small text on the right of 
   var today = niceDate(ST.boot.D.today);
   if (first && ST.quick) return ['Record something', today];
   if (first) return [hi, today];
-  if (v === 'batch') { var b = ((ST.books && ST.books.batches) || []).filter(function (x) { return x.id === ST.batchId; })[0]; return [ST.batchId || title, b ? [b.stage, b.ageWeeks != null ? 'week ' + b.ageWeeks : ''].filter(Boolean).join(' · ') : '']; }
+  if (v === 'batch') { var b = ((ST.books && ST.books.batches) || []).filter(function (x) { return x.id === ST.batchId; })[0]; return [ST.batchId || title, b ? [b.stage, b.ageWeeks != null ? 'week ' + (b.ageWeeks + 1) : ''].filter(Boolean).join(' · ') : '']; }
   if (v === 'form' && ST.form && LOOK.form === 'steps') return [title, ''];
   if (v === 'alerts') { var n = visibleNotes().length; return [title, n ? n + ' waiting' : '']; }
   if (v === 'home' || v === 'dash') return [title, today];
@@ -927,7 +1087,7 @@ function render() {
   $('#root').innerHTML = h;
   var m = $('#main');
   var hc = headCtx(v, first, title);
-  var head = '<div class="phead">' + (root ? '' : '<button class="back" data-act="back" aria-label="Back">←</button>') + '<h1>' + esc(hc[0]) + '</h1>' + (hc[1] ? '<span class="ctx">' + esc(hc[1]) + '</span>' : '') + '</div>';
+  var head = v === 'start' ? '' : '<div class="phead">' + (root ? '' : '<button class="back" data-act="back" aria-label="Back">←</button>') + '<h1>' + esc(hc[0]) + '</h1>' + (hc[1] ? '<span class="ctx">' + esc(hc[1]) + '</span>' : '') + '</div>';
   var body = document.createElement('div'); body.id = 'vbody'; m.innerHTML = head; m.appendChild(body);
   (VIEWS[v] || VIEWS.home)(body);
 }
@@ -1380,15 +1540,15 @@ VIEWS.entries = function (m) {
   api('listEntries', ST.token, { tab: tab, days: days }).then(function (rows) {
     ST.entries = rows; var el = $('#elist'); if (!el) return;
     if (!rows.length) { el.innerHTML = '<span class="muted">No entries in this period.</span>'; return; }
-    el.innerHTML = '<div class="list">' + rows.map(function (r, i) {
-      return '<button class="li" data-en="' + i + '"><div class="t"><div><b>' + esc(r.text) + '</b></div><div class="small muted">' + esc(r.id) + ' · ' + esc(r.date) + ' · ' + esc(r.by) + '</div></div>' + (r.status === 'Void' ? '<span class="pill p-mute">Cancelled</span>' : '') + '</button>';
-    }).join('') + '</div>';
+    el.innerHTML = '<div class="list">' + gxList(rows.map(function (r, i) {
+      return '<button class="li" data-en="' + i + '"><div class="t"><div><b>' + esc(r.text) + '</b></div><div class="small muted">' + esc(r.id) + ' · ' + esc(r.date) + ' · ' + nameYou(r.by) + '</div></div>' + (r.status === 'Void' ? '<span class="pill p-mute">Cancelled</span>' : '') + '</button>';
+    }), 25, 'entries') + '</div>';
     $$('[data-en]', el).forEach(function (b) { b.onclick = function () { entryMenu(ST.entries[+b.getAttribute('data-en')]); }; });
   });
 };
 function entryMenu(r) {
   if (r.status === 'Void') { sheet('<h3>' + esc(r.id) + '</h3><p>' + esc(r.text) + '</p><div class="msg warn">Cancelled: ' + esc(r.voidReason) + '</div><button class="btn ghost" data-close>Close</button>'); return; }
-  sheet('<h3>' + esc(r.id) + '</h3><p>' + esc(r.text) + '<br><span class="small muted">' + esc(r.date) + ' · entered by ' + esc(r.by) + ' at ' + esc(r.at) + '</span></p>' +
+  sheet('<h3>' + esc(r.id) + '</h3><p>' + esc(r.text) + '<br><span class="small muted">' + esc(r.date) + ' · entered by ' + nameYou(r.by) + ' at ' + esc(r.at) + '</span></p>' +
     '<div class="stack"><button class="btn" id="fixit">Correct it</button><div><label class="q" for="vr">Or cancel it. Why?</label><input class="in" id="vr" placeholder="For example: entered twice"></div><button class="btn danger" id="voidit">Cancel this entry</button><button class="btn ghost" data-close>Close</button></div>');
   $('#fixit').onclick = function () {
     api('getEntry', ST.token, r.tab, r.id).then(function (e) {
@@ -1547,7 +1707,7 @@ VIEWS.batch = function (m) {
   var b = (ST.books.batches || []).filter(function (x) { return x.id === ST.batchId; })[0]; if (!b) { back(); return; }
   var r = function (l, v) { return '<div class="row"><span class="muted">' + l + '</span><b class="num">' + v + '</b></div>'; };
   m.innerHTML = '<div class="stack"><div class="card stack"><h2>' + esc(b.id) + '</h2><div class="small muted">' + esc(b.breed) + ' · ' + esc(b.stage || 'stage not set') + ' · ' + esc(b.pen) + '</div>' +
-    r('Started', esc(b.start || '—') + (b.ageWeeks != null ? ' · week ' + b.ageWeeks : '')) + '</div>' +
+    r('Started', esc(b.start || '—') + (b.ageWeeks != null ? ' · week ' + (b.ageWeeks + 1) : '')) + '</div>' +
     '<div class="kpis"><div class="kpi"><small>Birds on farm</small><b>' + qty(b.onFarm) + '</b></div><div class="kpi"><small>Active (not in cull holding)</small><b>' + qty(b.active) + '</b></div><div class="kpi"><small>Lay rate, 7 days</small><b>' + (b.layRate7 == null ? '—' : b.layRate7 + '%') + '</b></div><div class="kpi"><small>Feed per bird per day</small><b>' + (b.feedGPerBird7 == null ? '—' : qty(b.feedGPerBird7) + ' g') + '</b></div></div>' +
     '<div class="card stack small">' + r('Started with', qty(b.startBirds)) + r('Deaths', qty(b.deaths) + (b.mortalityPct != null ? ' (' + b.mortalityPct + '%)' : '')) + r('Theft / missing', qty(b.losses)) + r('Sold', qty(b.sold)) + r('In cull holding', qty(b.holding)) +
     r('Eggs collected', qty(b.eggs)) + r('Good eggs', qty(b.goodEggs)) + r('Feed used', qty(b.feedKg) + ' kg') + r('Feed cost', money(b.feedCost)) + r('Health cost', money(b.healthCost)) + r('Other expenses', money(b.expenses)) + r('Sales', money(b.sales)) + r('Last production record', esc(b.lastProduction || '—')) + '</div>' +
@@ -2149,11 +2309,11 @@ VIEWS.staff = function (m) {
   m.innerHTML = '<div class="loading">Loading staff…</div>';
   api('adminTable', ST.token, 'STAFF').then(function (d) {
     if (!document.body.contains(m)) return;
-    var sf = staffForms(), list = d.rows.filter(function (r) { return r.Name; });
+    var sf = staffForms(), list = d.rows.filter(function (r) { return r.Name; }); ST.staffDuty = d.headers.indexOf('Duty') >= 0;
     var rows = list.map(function (r, i) {
       var adm = S_eq(r.Role, 'Admin'), acc = String(r.Access || '').split(',').filter(Boolean), fm = String(r.Forms || '').split(',').filter(Boolean);
-      var sub = adm ? 'Administrator · has everything' : (S_eq(r.Active, 'No') ? 'Switched off · ' : '') + (acc.length ? acc.length + ' extra' + (acc.length > 1 ? 's' : '') : 'Records only') + ' · ' + (fm.length ? fm.length + ' of ' + sf.length + ' forms' : 'all forms') + (r.HasPassword === 'Yes' ? '' : ' · no password yet');
-      return '<button class="li" data-st="' + i + '"><span class="lic" style="font-weight:800;font-size:.8rem">' + esc(initialsOf(r.Name)) + '</span><div class="t"><b>' + esc(r.Name) + '</b><div class="small muted">' + esc(sub) + '</div></div><span class="chev">›</span></button>';
+      var sub = (r.Duty ? r.Duty + ' · ' : '') + (adm ? 'Owner · sees the whole farm' : (S_eq(r.Active, 'No') ? 'Switched off · ' : '') + (acc.length ? acc.length + ' extra' + (acc.length > 1 ? 's' : '') : 'Records only') + ' · ' + (fm.length ? fm.length + ' of ' + sf.length + ' forms' : 'all forms') + (r.HasPassword === 'Yes' ? '' : ' · no password yet'));
+      return '<button class="li" data-st="' + i + '"><span class="lic" style="font-weight:800;font-size:.8rem">' + esc(initialsOf(r.Name)) + '</span><div class="t"><b>' + nameYou(r.Name) + '</b><div class="small muted">' + esc(sub) + '</div></div><span class="chev">›</span></button>';
     });
     m.innerHTML = '<p class="small muted" style="margin-top:0">You are the only administrator. Everyone else is staff: they can record, plus whatever you switch on for them here.</p><div class="card list">' + rows.join('') + '</div><button class="btn" id="stadd" style="margin-top:14px">Add a staff member</button>';
     $$('[data-st]', m).forEach(function (el) { el.onclick = function () { editStaff(list[+el.getAttribute('data-st')]); }; });
@@ -2173,6 +2333,7 @@ function editStaff(r) {
     h += '<div class="sec">What they can see and do</div><div class="small muted">Recording is always on. Switch on only what they need.</div><div>' + A.map(function (a) { return sw('ac_' + a[0], acc.indexOf(a[0]) >= 0, a[1], a[2]); }).join('') + '</div>';
     h += '<div class="sec">Forms they can use</div><div>' + sw('fmAll', allForms, 'All staff forms', 'Switch off to pick forms one by one') + '<div id="fmList"' + (allForms ? ' hidden' : '') + '>' + sf.map(function (f) { return sw('fm_' + f.FormID, allForms || fm.indexOf(f.FormID) >= 0, f.Title, f.Subtitle); }).join('') + '</div></div>';
   }
+  h += '<div class="sec">Duty (views by role)</div>' + (ST.staffDuty ? '<div><label class="q" for="stD">What they look after, in your words</label><input class="in" id="stD" autocomplete="off" value="' + esc(r.Duty || '') + '" placeholder="For example: Finance head, Store keeper"><div class="small muted">Home then shows their view: money, store, health, sales or production. Two duties, separated by a comma, give them a switch. ' + (adm ? 'You always see the whole business; a duty adds a switch: Business | your duty.' : '') + '</div></div>' : '<div class="small muted">To give someone a view by role (for example Finance head), add a column called Duty to the STAFF tab in the Sheet, after Access. Then it shows here.</div>');
   h += '<div class="sec">Password</div><div><label class="q" for="stP">' + (r.HasPassword === 'Yes' ? 'New password (leave empty to keep the old one)' : 'Password') + '</label><input class="in" id="stP" type="text" autocomplete="off" placeholder="At least 4 characters"></div>';
   h += '<div class="btns"><button class="btn" id="stok">Save</button></div><button class="btn ghost" data-close>Cancel</button>';
   sheet(h);
@@ -2181,7 +2342,7 @@ function editStaff(r) {
     var b = this, name = isNew ? $('#stN').value.trim() : r.Name, pw = $('#stP').value;
     if (!name) { toast('Type a name'); return; }
     if (pw && pw.length < 4) { toast('The password needs at least 4 characters'); return; }
-    var obj = { Name: name, Notes: r.Notes || '' };
+    var obj = { Name: name, Notes: r.Notes || '' }, dIn = $('#stD'); if (dIn) obj.Duty = dIn.value.trim();
     if (!adm) {
       obj.Active = $('#stA').checked ? 'Yes' : 'No';
       obj.Access = A.filter(function (a) { return $('#ac_' + a[0]).checked; }).map(function (a) { return a[0]; }).join(',');
@@ -2513,7 +2674,7 @@ function editQuestion(i) {
   var qd = $('#qdel'); if (qd) qd.onclick = function () { E.fields.splice(i, 1); closeSheet(); render(); };
 }
 
-start();
+// start() now runs at the very end of the page (FARM 19 DEC block), once every screen is defined.
 </script>
 <script>
 // ===================== WHO OWES: DEBTORS FOLLOW-UP (F03) · 17 Dec 2026 =====================
@@ -2560,7 +2721,7 @@ VIEWS.owes = function (m) {
     if (L.length) h += '<p class="small muted">Oldest debt first. WhatsApp opens a reminder you can change before you send it. Tap Called or Texted after, so everyone sees it was done.</p>';
     h += L.map(function (d, i) {
       var intl = owePhoneIntl(d.phone, R.countryCode), lm = d.marks[0];
-      var lastTxt = lm ? esc(lm.action) + ' by ' + esc(lm.by) + ', ' + oweAgo(lm.at) + (lm.notes ? ' · ' + esc(lm.notes) : '') : 'Not followed up yet';
+      var lastTxt = lm ? esc(lm.action) + ' by ' + nameYou(lm.by) + ', ' + oweAgo(lm.at) + (lm.notes ? ' · ' + esc(lm.notes) : '') : 'Not followed up yet';
       var sinceTxt = d.since ? 'Owing since ' + esc(niceDate(d.since)) + ' · <span class="' + (d.days >= 14 ? 'old' : '') + '">' + (d.days === 0 ? 'today' : d.days + ' day' + (d.days > 1 ? 's' : '')) + '</span>' : (d.last ? 'Last sale ' + esc(niceDate(d.last)) : '');
       return '<div class="card owe" style="margin-top:10px"><div class="top"><b>' + esc(d.name) + '</b><b class="num">' + money(d.balance) + '</b></div>' +
         '<div class="small muted">' + sinceTxt + '</div>' +
@@ -2584,7 +2745,7 @@ VIEWS.owes = function (m) {
         sheet('<h3>' + esc(d.name) + '</h3><div class="small muted">Owes ' + money(d.balance) + '</div>' +
           '<div><label class="q" for="fua">What happened?</label><select class="in" id="fua"><option>Called</option><option>Texted</option><option>Promised to pay</option><option>No answer</option></select></div>' +
           '<div><label class="q" for="fun">Note (optional)</label><input class="in" id="fun" maxlength="300" placeholder="For example: will pay on Friday"></div>' +
-          (d.marks.length ? '<div class="small"><b>Earlier</b><br>' + d.marks.map(function (x) { return esc(x.action) + ' by ' + esc(x.by) + ', ' + oweAgo(x.at) + (x.notes ? ' · ' + esc(x.notes) : ''); }).join('<br>') + '</div>' : '') +
+          (d.marks.length ? '<div class="small"><b>Earlier</b><br>' + d.marks.map(function (x) { return esc(x.action) + ' by ' + nameYou(x.by) + ', ' + oweAgo(x.at) + (x.notes ? ' · ' + esc(x.notes) : ''); }).join('<br>') + '</div>' : '') +
           '<button class="btn" id="fusave">Save</button><button class="btn ghost" data-close>Close</button>');
         $('#fusave').onclick = function () { mark(d, $('#fua').value, $('#fun').value, $('#fusave'), true); };
       };
@@ -3004,6 +3165,534 @@ function pushClearBadge() {
     }
   });
 })();
+</script>
+<script>
+/* =====================================================================
+   FARM 19 DEC 2026 · HOME IN AHAVAH'S PATTERN, VIEWS BY ROLE, BATCH REVIEW, REPORTS
+   ---------------------------------------------------------------------
+   · Bottom bar for the owner: Home, Batches, Money, Alerts, More (Plan and Record moved into Home and More).
+   · Home shows what the signed-in person's ROLE needs. The owner (Admin) sees the whole business at once.
+     Someone with a duty as well (STAFF column Duty, e.g. "Finance head") gets a switch: Business | their duty.
+     Someone with one role sees just that view. Nothing is hard-coded to a name.
+   · "(you)" beside your own name on shared lists. No streaks: the farm is a business and people are paid.
+   · Batch review: is the batch following the plan? Quarters are 13-week blocks from each batch's own start,
+     with a monthly check too. The plan is an estimate, so lines read On plan / A little under / A little above.
+   · Monthly and yearly PDF of everything done (the yearly one includes the review).
+   · Long lists show a few, then "Show all". Rows that scroll sideways where it helps.
+   · Phone first. The laptop layout (rail on the left, two columns) starts at 900px and lives only in farm19-css.
+   ===================================================================== */
+TITLES.start = 'Home'; TITLES.alerts = 'Alerts'; TITLES.review = 'Batch review'; TITLES.reports = 'Monthly and yearly report';
+NEED.review = 'batches'; NEED.reports = 'dash';
+
+// ---------- small pieces ----------
+function gxFirst() { return String(ST.boot.user.name || '').trim().split(/\s+/)[0] || ''; }
+function gxHi() { var hr = new Date().getHours(); return (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + ', ' + gxFirst(); }
+function gxSvg(n, s) { return '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.note) + '</svg>'; }
+function gxList(items, n, word) {
+  if (items.length <= n) return items.join('');
+  return '<div class="gx-lst">' + items.map(function (h, i) { return '<div class="gx-li' + (i >= n ? ' gx-x' : '') + '">' + h + '</div>'; }).join('') +
+    '<button type="button" class="gx-more" data-gxmore="' + items.length + '" data-w="' + esc(word) + '">Show all ' + items.length + ' ' + esc(word) + '</button></div>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-gxmore]'); if (!b) return;
+  var box = b.parentNode, open = box.classList.toggle('gx-all');
+  b.textContent = open ? 'Show fewer' : 'Show all ' + b.getAttribute('data-gxmore') + ' ' + b.getAttribute('data-w');
+});
+function gxHs(items, label) { return items.length ? '<div class="gx-hs" tabindex="0" aria-label="' + esc(label) + ', slide sideways">' + items.join('') + '</div>' + (items.length > 2 ? '<div class="gx-hint gx-ph-only">← slide for more</div>' : '') : ''; }
+function gxXt(attr, sm, t, big, tone, sub) { return '<button type="button" class="gx-xt" ' + attr + '><small>' + esc(sm) + '</small><b>' + esc(t) + '</b><span class="bg ' + (tone || '') + '">' + big + '</span>' + (sub ? '<small>' + esc(sub) + '</small>' : '<span class="tp">Tap to open ›</span>') + '</button>'; }
+function gxBx(attr, ic, t, s, tg, tgTone) { return '<button type="button" class="gx-bx" ' + attr + '><i>' + gxSvg(ic, 19) + '</i><b>' + esc(t) + '</b><small>' + esc(s || '') + '</small>' + (tg ? '<span class="tg ' + (tgTone || '') + '">' + esc(tg) + '</span>' : '') + '</button>'; }
+function gxHcard(attr, l, v, tone, s) { return '<button type="button" class="gx-hcard" ' + attr + '><span class="l">' + esc(l) + '</span><span class="v ' + (tone || '') + '">' + v + '</span>' + (s ? '<small>' + esc(s) + '</small>' : '') + '</button>'; }
+function gxTile(l, v, tone, s, attr) { return '<button type="button" class="gx-tile" ' + (attr || '') + '><span class="l">' + esc(l) + '</span><span class="v ' + (tone || '') + '">' + v + '</span>' + (s ? '<small>' + esc(s) + '</small>' : '') + '</button>'; }
+function gxMrow(attr, ic, t, s, tag) { return '<button type="button" class="gx-mrow" ' + attr + '><span class="mi">' + gxSvg(ic, 19) + '</span><span class="t"><b>' + esc(t) + (tag ? ' <span class="gx-pill" style="font-size:.66rem;padding:2px 7px">' + esc(tag) + '</span>' : '') + '</b>' + (s ? '<small>' + esc(s) + '</small>' : '') + '</span><span class="chev" style="color:var(--muted)">›</span></button>'; }
+function gxIsg(labels, on, key) { return '<div class="gx-isg" role="group">' + labels.map(function (l, i) { return '<button type="button" data-' + key + '="' + i + '" aria-pressed="' + (i === on) + '">' + esc(l) + '</button>'; }).join('') + '</div>'; }
+function gxCount(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+function gxDays(d) { return d == null ? '' : d < 0 ? (-d === 1 ? '1 day late' : -d + ' days late') : d === 0 ? 'today' : d === 1 ? 'tomorrow' : 'in ' + d + ' days'; }
+function gxMonthName(ym) { return new Date(ym + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); }
+function gxWa(phone) { var cc = String((ST.boot.D.settings || {}).PhoneCountryCode || '233').replace(/\D/g, '') || '233'; return typeof owePhoneIntl === 'function' ? owePhoneIntl(phone, cc) : String(phone || '').replace(/\D/g, ''); }
+
+// ---------- views by role ----------
+// The duty words come from the optional STAFF column Duty. Nothing is tied to a person's name.
+var GX_DUTY = [['money', 'Money', /financ|money|account|cash|treasur|bursar|book ?keep/i], ['store', 'Store', /store|stock|feed|warehouse|inventor/i],
+  ['health', 'Health', /health|vet|vaccin|medic|nurse/i], ['sales', 'Sales', /sale|market|customer|deliver|sell/i],
+  ['prod', 'Production', /produc|egg|pen|farm ?hand|attendant|caretaker|layer|broiler|bird|poultry|manager|supervis/i]];
+function gxDuties() {
+  var raw = String((ST.boot && ST.boot.user && ST.boot.user.duty) || ''), out = [], seen = {};
+  raw.split(/[,;\/|]+/).forEach(function (w) {
+    w = w.trim(); if (!w) return;
+    var k = (GX_DUTY.filter(function (d) { return d[2].test(w); })[0] || [])[0] || 'prod';
+    if (!seen[k]) { seen[k] = 1; out.push({ key: k, label: w.length > 18 ? w.slice(0, 17) + '…' : w, full: w }); }
+  });
+  return out;
+}
+function gxSides() {
+  var d = gxDuties();
+  if (isAdmin()) return [{ key: 'biz', label: 'Business', full: 'Owner · the whole farm' }].concat(d);
+  return d.length ? d : [{ key: 'prod', label: 'Today', full: '' }];
+}
+function gxSide() { var s = gxSides(), want = ST.gxSide || store('farmSide'); return s.filter(function (x) { return x.key === want; })[0] || s[0]; }
+
+// ---------- the bottom bar ----------
+function navItems() {
+  if (ST.quick) return { bar: [['home', 'Record', 'plus'], ['signin', 'Sign in', 'me']], extra: [] };
+  if (isAdmin()) return { bar: [['start', 'Home', 'home'], ['batches', 'Batches', 'house'], ['money', 'Money', 'wallet'], ['alerts', 'Alerts', 'bell'], ['more', 'More', 'more']],
+    extra: [['home', 'Record', 'plus'], ['dash', 'Farm today', 'chart'], ['plan', 'Plan', 'plan'], ['entries', 'Entries', 'list'], ['stock', 'Stock', 'boxes']] };
+  var side = gxSide().key, pref = side === 'money' || side === 'sales' ? ['money', 'batches', 'stock', 'dash'] : side === 'store' ? ['stock', 'batches', 'money', 'dash'] : ['batches', 'stock', 'money', 'dash'];
+  var names = { batches: ['batches', 'Batches', 'house'], stock: ['stock', 'Stock', 'boxes'], money: ['money', 'Money', 'wallet'], dash: ['dash', 'Farm today', 'chart'] };
+  var role = pref.filter(function (k) { return can(k); })[0], bar = [['start', 'Home', 'home'], ['home', 'Record', 'plus'], role ? names[role] : ['entries', 'Entries', 'list'], ['alerts', 'Alerts', 'bell'], ['account', 'You', 'me']];
+  var extra = [['entries', 'Entries', 'list'], ['dash', 'Farm today', 'chart'], ['batches', 'Batches', 'house'], ['money', 'Money', 'wallet'], ['stock', 'Stock', 'boxes'], ['plan', 'Plan', 'plan']]
+    .filter(function (n) { return (n[0] === 'entries' || can(n[0])) && !bar.some(function (b) { return b[0] === n[0]; }); });
+  return { bar: bar, extra: extra };
+}
+// A one-time phone-alerts invite may also sit on Home.
+function pushInvite() {
+  if (!pushInviteWanted() || ['start', 'home', 'dash'].indexOf(ST.view) < 0 || $('#pushInvite') || $('.sheet')) return;
+  var body = $('#vbody'); if (!body) return;
+  var w = document.createElement('div'); w.innerHTML = pushInviteHtml(); var card = w.firstChild;
+  body.insertBefore(card, body.firstChild); pushBind(card);
+}
+
+// ---------- Home data (kept on the phone, so Home opens at once) ----------
+function gxLoadHome(cb, force) {
+  var had = ST.home && ST.home.today === ST.boot.D.today;
+  if (!had && !ST.home) { try { var x = JSON.parse(localStorage.getItem('home1') || 'null'); if (x && x.tok === ST.token) ST.home = x.h; } catch (e) { } }
+  if (ST.home) cb(ST.home);
+  if (ST.homeBusy && !force) return;
+  ST.homeBusy = true;
+  api('farmHome', ST.token).then(function (h) {
+    ST.homeBusy = false; var same = JSON.stringify(h) === JSON.stringify(ST.home); ST.home = h;
+    try { localStorage.setItem('home1', JSON.stringify({ tok: ST.token, h: h })); } catch (e) { }
+    if (!same) cb(h);
+  }).catch(function (e) { ST.homeBusy = false; if (!ST.home) toast((e && e.message) || String(e)); });
+}
+(function () { var f = applyFresh; applyFresh = function (fr) { f(fr); ST.home = null; ST.review = null; if (ST.view === 'start' && !$('.sheet')) render(); }; })();
+(function () { var f = signOut; signOut = function (silent) { try { localStorage.removeItem('home1'); } catch (e) { } ST.home = null; ST.review = null; f(silent); }; })();
+
+// ---------- Home ----------
+function gxBatchChip() { var b = curBatch(); return '<button type="button" class="gx-bchip" id="gxBatch" aria-label="Pick the batch you are working on">' + esc(b ? b.BatchID : (activeBatches().length ? 'All batches' : 'No batch')) + ' ▾</button>'; }
+function gxPickBatch() {
+  var bs = activeBatches(), cb = curBatch();
+  sheet('<h3>Which batch are you working on?</h3><div class="small muted">Forms open with this batch filled in. You can still change it in the form.</div><div class="card list">' +
+    '<button class="li" data-gxb=""><div class="t"><b>Any batch</b><div class="small muted">Pick in each form</div></div>' + (!cb ? '<span class="pill p-ok">On</span>' : '') + '</button>' +
+    bs.map(function (b) { var a = batchAge(b); return '<button class="li" data-gxb="' + esc(b.BatchID) + '"><div class="t"><b>' + esc(b.BatchID) + '</b><div class="small muted">' + esc([b.Breed, b.CurrentPen || b.StartPen, a ? 'week ' + a : ''].filter(Boolean).join(' · ')) + '</div></div>' + (cb && cb.BatchID === b.BatchID ? '<span class="pill p-ok">On</span>' : '') + '</button>'; }).join('') +
+    '</div><button class="btn ghost" data-close>Close</button>');
+  $$('[data-gxb]').forEach(function (el) { el.onclick = function () { ST.curBatch = el.getAttribute('data-gxb'); store('curBatch', ST.curBatch || null); closeSheet(); render(); }; });
+}
+function gxJobs(ids) {
+  var R = ST.boot.reminders || [], prodDue = R.some(function (r) { return r.kind === 'prod'; }), vacDue = R.some(function (r) { return r.kind === 'vaccine' && r.days <= 1; });
+  var sub = { PROD: prodDue ? 'Not yet today' : 'Done today', FEED: 'Bags used', SALE: 'What was sold', HEALTH: vacDue ? 'Vaccine due' : 'Vaccine, medicine', BUY: 'From a supplier', MIX: 'Your own mix', MOVE: 'In or out of the store', EXP: 'Any cost', PAY: 'A debt paid', CASH: 'Money moved', NOTE: 'Anything you saw' };
+  var fs = ids.map(formDef).filter(Boolean); if (!fs.length) fs = ST.boot.forms.slice(0, 4);
+  return '<div class="gx-tiles' + (fs.length >= 4 ? ' four' : '') + '">' + fs.slice(0, 4).map(function (f) {
+    var due = (f.FormID === 'PROD' && prodDue) || (f.FormID === 'HEALTH' && vacDue);
+    return '<button type="button" class="gx-rtile' + (due ? ' due' : '') + '" data-form="' + esc(f.FormID) + '"><span class="ic">' + gxSvg(f.Icon || 'note', 20) + '</span><span><b>' + esc(f.Title) + '</b><small>' + esc(sub[f.FormID] || f.Subtitle || '') + '</small></span></button>';
+  }).join('') + '</div>';
+}
+function gxNeedsCard(filter, n) {
+  var all = allNotes(), vis = visibleNotes().filter(filter || function () { return true; });
+  if (!vis.length) return '<div class="gx-card"><div class="gx-nh"><b>Needs you</b><span class="gx-pill">0</span></div><div class="gx-mini">Nothing needs you right now.</div></div>';
+  var rows = vis.map(function (x) {
+    var i = all.indexOf(x), can2 = (x.form && formDef(x.form)) || x.view;
+    return '<div class="gx-task"><span class="gx-box' + (x.level === 'urgent' ? ' r' : '') + '" aria-hidden="true"></span><span class="t"><b>' + esc(x.title) + '</b><small>' + esc(x.text) + '</small></span>' + (can2 ? '<button type="button" class="gx-act' + (x.level === 'urgent' ? ' p' : '') + '" data-gxna="' + i + '">' + esc(x.act || 'Open') + '</button>' : '') + '</div>';
+  });
+  return '<div class="gx-card"><div class="gx-nh"><b>Needs you</b><span class="gx-pill r">' + vis.length + '</span></div>' + gxList(rows, n || 4, 'items') + '</div>';
+}
+function gxEntriesCard(H, n) {
+  var E = H.entries || { count: 0, list: [] };
+  var rows = E.list.map(function (e) { return '<div class="gx-prow"><span class="t"><b>' + esc(e.text) + '</b><small>filed by ' + nameYou(e.by) + ' · ' + esc(e.at) + '</small></span></div>'; });
+  return '<div class="gx-card"><div class="gx-nh"><b>Entries today</b><span class="gx-pill' + (E.count ? '' : ' n') + '">' + E.count + '</span></div>' +
+    (E.count ? (E.everyone ? '<div class="gx-mini">' + gxCount(E.people || 0, 'person', 'people') + ' filed today' + (E.mine ? ', ' + E.mine + ' by you' : '') + '.</div>' : '') + gxList(rows, n || 3, 'entries') : '<div class="gx-mini">Nothing filed yet today.</div>') +
+    '<button type="button" class="gx-more" data-gxgo="entries">See all entries ›</button></div>';
+}
+function gxPlanWord(H, id) { var p = (H.plan || []).filter(function (x) { return x.batch === id; })[0]; return p ? p : null; }
+function gxOweCard(H, n) {
+  var O = H.owed; if (!O) return '';
+  var rows = O.top.map(function (d) {
+    var wa = d.phone ? 'https://wa.me/' + gxWa(d.phone) : '';
+    return '<div class="gx-task"><span class="gx-box" aria-hidden="true"></span><span class="t"><b>' + esc(d.name) + '</b><small>' + money(d.balance) + (d.days != null ? ' · ' + gxCount(d.days, 'day') : '') + (d.last ? ' · ' + esc(d.last) : '') + '</small></span>' +
+      (wa ? '<a class="gx-act" target="_blank" rel="noopener" href="' + esc(wa) + '">WhatsApp</a>' : '<button type="button" class="gx-act" data-gxgo="owes">Follow up</button>') + '</div>';
+  });
+  return '<div class="gx-card"><div class="gx-nh"><b>Who owes · follow up</b><span class="gx-pill' + (O.total > 0 ? ' w' : '') + '">' + money(O.total) + '</span></div>' +
+    (rows.length ? gxList(rows, n || 3, 'customers') : '<div class="gx-mini">Nobody owes the farm.</div>') + (O.count ? '<button type="button" class="gx-more" data-gxgo="owes">Open Who owes ›</button>' : '') + '</div>';
+}
+function gxVacCard(H) {
+  var v = H.vaccines && H.vaccines.next; if (!v) return '';
+  return '<button type="button" class="gx-card" data-gxgo="vaccines" style="display:block;width:100%;text-align:left;color:var(--ink)"><div class="gx-nh"><b>Coming up · ' + esc(v.vaccine || 'vaccine') + '</b><span class="gx-pill' + (v.days <= 3 ? ' w' : '') + '">' + esc(gxDays(v.days)) + '</span></div>' +
+    '<div class="gx-mini">Batch ' + esc(v.batch) + ' · ' + esc(niceDate(v.due)) + (H.vaccines.late ? ' · ' + gxCount(H.vaccines.late, 'dose') + ' late' : '') + '</div></button>';
+}
+function gxHero(H) {
+  var y = H.yesterday || {};
+  return '<button type="button" class="gx-hero" data-gxgo="' + (can('dash') ? 'dash' : 'batches') + '"><small>Yesterday · ' + esc(niceDate(H.yday)) + (H.batches && H.batches.length === 1 ? ' · ' + esc(H.batches[0].id) : '') + '</small>' +
+    (y.records ? '<div class="gx-n3"><div><b>' + qty(y.good) + '</b><span>good eggs</span></div><div><b>' + (y.lay == null ? '—' : y.lay + '%') + '</b><span>lay</span></div><div><b>' + qty((H.week || {}).deaths || 0) + '</b><span>lost this week</span></div></div>'
+      : '<div class="gx-n3"><div><b>—</b><span>no record yesterday</span></div><div><b>' + qty(H.birds || 0) + '</b><span>birds</span></div><div><b>' + qty((H.week || {}).deaths || 0) + '</b><span>lost this week</span></div></div>') + '</button>';
+}
+function gxPlanTile(H) {
+  var P = H.plan || []; if (!P.length) return '';
+  var watch = P.filter(function (p) { return p.tone === 'w'; }), none = P.filter(function (p) { return !p.hasPlan; }), first = watch[0] || P[0];
+  var big = P.length === 1 ? first.word : watch.length ? gxCount(watch.length, 'to watch', 'to watch') : none.length === P.length ? 'No plan saved' : 'On plan';
+  return gxXt('data-gxrev="' + esc(first.batch) + '"', 'Following the plan?', P.length === 1 ? first.batch + ' · ' + first.quarter : gxCount(P.length, 'batch', 'batches'), esc(big), watch.length ? 'w' : none.length === P.length ? 'n' : '', watch.length ? first.batch + ' · tap to open' : '');
+}
+function gxBatchRow(H) {
+  return (H.batches || []).map(function (b) { var p = gxPlanWord(H, b.id); return gxBx('data-gxbatch="' + esc(b.id) + '"', 'house', b.id + (b.breed ? ' · ' + b.breed : ''), (b.week ? 'Week ' + b.week : '') + (b.quarter ? ' · quarter ' + b.quarter : '') + ' · ' + qty(b.onFarm) + ' birds', p ? p.word : '', p && p.tone === 'w' ? 'w' : ''); });
+}
+function gxMoreForms(skip) { return ST.boot.forms.filter(function (f) { return skip.indexOf(f.FormID) < 0 && f.Engine !== 'QUOTE'; }).map(function (f) { return gxBx('data-form="' + esc(f.FormID) + '"', f.Icon || 'note', f.Title, f.Subtitle || ''); }); }
+function gxTop(sides, side) {
+  return '<div class="gx-tb"><button type="button" class="gx-lg" id="gxLogo" aria-label="Refresh">' + logoSvg(34) + '</button>' +
+    (sides.length > 1 ? '<div class="gx-tsw" role="group" aria-label="Which view">' + sides.map(function (s) { return '<button type="button" data-gxside="' + s.key + '" aria-pressed="' + (s.key === side.key) + '" title="' + esc(s.full || s.label) + '">' + esc(s.label) + '</button>'; }).join('') + '</div>' : '') +
+    (activeBatches().length > 1 || curBatch() ? gxBatchChip() : '') + '</div>';
+}
+function gxHello(side, H) {
+  var cb = curBatch(), hb = cb && (H.batches || []).filter(function (b) { return b.id === cb.BatchID; })[0];
+  var chips = [isAdmin() ? 'Owner · whole farm' : 'Staff'].concat(gxDuties().map(function (d) { return d.full; }));
+  if (hb) chips.push(hb.id + (hb.breed ? ' · ' + hb.breed : '') + (hb.week ? ' · week ' + hb.week : ''), qty(hb.onFarm) + ' birds');
+  else if (H.birds) chips.push(qty(H.birds) + ' birds on the farm');
+  return '<div class="gx-hello"><h2>' + esc(gxHi()) + '</h2></div><div class="gx-rchips">' + chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>';
+}
+function gxPending() { return ST.pending.length ? '<button type="button" class="gx-ab" data-gxgo="pending">' + gxSvg('bell', 18) + '<span>' + gxCount(ST.pending.length, 'entry', 'entries') + ' waiting to send. They go by themselves when you have signal.</span></button>' : ''; }
+function gxO(n, h) { return h ? '<div style="order:' + n + '">' + h + '</div>' : ''; }
+function gxCols(c1, c2) { return '<div class="gx-cols"><div class="gx-c1">' + c1 + '</div><div class="gx-c2">' + c2 + '</div></div>'; }
+function gxQuick(H) {
+  var y = H.yesterday || {}, items = [gxHcard('data-gxgo="batches"', 'Eggs yesterday', qty(y.good || 0), 'g', y.lay != null ? y.lay + '% lay' : 'good eggs'), gxHcard('data-gxgo="batches"', 'Birds', qty(H.birds || 0), '', gxCount((H.week || {}).deaths || 0, 'lost', 'lost') + ' this week')];
+  if (H.feed && H.feed.length) items.push(gxHcard('data-gxgo="stock"', 'Feed left', H.feed[0].days + ' days', H.feed[0].days <= 5 ? 'w' : '', H.feed[0].item));
+  if (H.owed) items.push(gxHcard('data-gxgo="owes"', 'Owed to the farm', money(H.owed.total), H.owed.total > 0 ? 'w' : '', gxCount(H.owed.count, 'customer')));
+  if (H.month && H.month.cashIn != null) items.push(gxHcard('data-gxgo="money"', 'Money in this month', money(H.month.cashIn), 'g', ''));
+  return gxHs(items, 'Quick numbers');
+}
+function gxProdTile(H) { var bs = H.batches || [], d = bs.filter(function (b) { return b.prodToday; }).length; return bs.length ? gxXt('data-gxform="PROD"', 'Production', 'Recorded today', d + ' of ' + bs.length, d < bs.length ? 'w' : '', d < bs.length ? 'tap to record' : 'all batches done') : ''; }
+function gxVacTile(H) { var v = H.vaccines && H.vaccines.next; return gxXt('data-gxgo="vaccines"', 'Vaccines', 'Next one', v ? esc(gxDays(v.days)) : 'None due', v && v.days <= 3 ? 'w' : v ? '' : 'n', v ? (v.vaccine || '') + ' · ' + v.batch : 'nothing in the next weeks'); }
+function gxStockTile(H) { if (!H.stockLow) return ''; var n = H.stockLow.length; return gxXt('data-gxgo="stock"', 'Stock', 'To watch', n ? gxCount(n, 'low', 'low') : 'All fine', n ? 'w' : '', n ? H.stockLow[0].item + (n > 1 ? ' and more' : '') : ''); }
+function gxEntTile(H) { var E = H.entries || {}; return gxXt('data-gxgo="entries"', E.everyone ? 'Everyone' : 'You', 'Filed today', gxCount(E.count || 0, 'entry', 'entries'), '', E.everyone ? gxCount(E.people || 0, 'person', 'people') : ''); }
+function gxSalesCard(H, n) {
+  var L = H.latestSales; if (!L) return '';
+  var rows = L.map(function (s) { return '<div class="gx-prow"><span class="t"><b>' + esc(s.text) + '</b><small>' + money(s.total) + (s.owing > 0 ? ' · owes ' + money(s.owing) : '') + ' · filed by ' + nameYou(s.by) + '</small></span></div>'; });
+  return '<div class="gx-card"><div class="gx-nh"><b>Latest sales</b></div>' + (rows.length ? gxList(rows, n || 3, 'sales') : '<div class="gx-mini">No sales yet.</div>') + '</div>';
+}
+function gxGold() {
+  if (!can('dash')) return '';
+  var y = ST.boot.D.today.slice(0, 4), farm = ST.boot.D.settings.FarmName || 'Genet Farms';
+  return '<button type="button" class="gx-gold" data-gxgo="reports"><span class="t"><span class="k">✨ The farm’s year</span><b>' + esc(farm) + ' ' + y + ' report</b><small>Every batch, every sale, month by month · PDF</small></span><span class="gx-yr">' + y + '</span></button>';
+}
+function gxHomeHtml(H) {
+  var sides = gxSides(), side = gxSide(), h = gxTop(sides, side) + gxPending();
+  var jobsMain = ['PROD', 'FEED', 'SALE', 'HEALTH'];
+  if (side.key === 'biz') {
+    h += '<div class="gx-h2">' + esc(ST.boot.D.settings.FarmName || 'Genet Farms') + '</div>' + gxCols(
+      gxO(1, gxHero(H)) + gxO(2, '<button type="button" class="gx-cta" data-gxgo="home">' + gxSvg('plus', 20) + 'Record</button>' + gxJobs(jobsMain)) + gxO(4, gxNeedsCard(null, 4)) + gxO(6, gxOweCard(H, 3)),
+      gxO(3, '<div class="gx-xgrid">' + gxPlanTile(H) + gxXt('data-gxgo="dash"', 'This month', 'Good eggs', qty((H.month || {}).eggs || 0), '', '') +
+        (H.month && H.month.cashIn != null ? gxXt('data-gxgo="money"', 'This month', 'Money in', money(H.month.cashIn), '', '') : gxXt('data-gxgo="batches"', 'Right now', 'Birds', qty(H.birds || 0), '', '')) +
+        (H.owed ? gxXt('data-gxgo="owes"', 'Money', 'Owed to the farm', money(H.owed.total), H.owed.total > 0 ? 'w' : '', '') : gxEntTile(H)) + '</div>') +
+      gxO(5, gxGold() + gxVacCard(H)) + gxO(7, gxEntriesCard(H, 3)) +
+      gxO(8, '<div class="gx-sect">More on the business</div>' + gxHs(gxBatchRow(H).concat([gxBx('data-gxrev=""', 'plan', 'Batch review', 'Following the plan?', 'New'), gxBx('data-gxgo="plan"', 'plan', 'Plan', 'Batch plans, 10-year plan'), gxBx('data-gxgo="reports"', 'note', 'Monthly report', 'PDF of everything', 'New'), gxBx('data-gxgo="dash"', 'chart', 'Farm today', 'Sales, costs, profit'), gxBx('data-gxgo="stock"', 'boxes', 'Stock', 'What is in the store')]), 'More on the business')));
+  } else if (side.key === 'money' || side.key === 'sales') {
+    var mf = side.key === 'money' ? ['SALE', 'EXP', 'PAY', 'CASH'] : ['SALE', 'PAY', 'PROD', 'NOTE'];
+    var noMoney = !H.owed && !H.latestSales;
+    h += gxHello(side, H) + gxCols(
+      gxO(1, '<button type="button" class="gx-cta" data-gxform="SALE">' + gxSvg('coins', 20) + 'Record a sale</button>' + gxJobs(mf)) + gxO(3, gxOweCard(H, 4)) + gxO(5, gxSalesCard(H, 4)),
+      gxO(2, H.month && H.month.cashIn != null ? '<div class="gx-xgrid">' + gxXt('data-gxgo="money"', 'This month', 'Money in', money(H.month.cashIn), '', '') + gxXt('data-gxgo="money"', 'This month', 'Money out', money(H.month.cashOut), '', '') +
+        gxXt('data-gxgo="money"', 'This month', 'Sales', money(H.month.sales), '', '') + (H.owed ? gxXt('data-gxgo="owes"', 'Right now', 'Owed to the farm', money(H.owed.total), H.owed.total > 0 ? 'w' : '', gxCount(H.owed.count, 'customer')) : '') + '</div>' : '') +
+      gxO(4, noMoney ? '<div class="gx-card"><b>Money figures are hidden for you</b><div class="gx-mini">Ask the admin to switch on See money for you (More › Staff and access).</div></div>' : '') +
+      gxO(6, gxNeedsCard(function (n) { return n.kind === 'owe' || n.kind === 'pending' || n.kind === 'sell'; }, 3)) +
+      gxO(7, '<div class="gx-sect">More on money</div>' + gxHs([can('money') ? gxBx('data-gxgo="money"', 'wallet', 'Money', 'Cash, who owes, months') : '', can('money') ? gxBx('data-gxgo="owes"', 'hand', 'Who owes', 'WhatsApp, call, mark') : '', can('dash') ? gxBx('data-gxgo="reports"', 'note', 'Monthly report', 'PDF of everything', 'New') : ''].filter(Boolean).concat(gxMoreForms(mf)), 'More on money')));
+  } else if (side.key === 'store') {
+    var sf = ['FEED', 'BUY', 'MIX', 'MOVE'];
+    var feedRows = (H.feed || []).map(function (f) { return '<div class="gx-prow"><span class="t"><b>' + esc(f.item) + '</b><small>' + qty(f.kgLeft) + ' kg in the store · about ' + qty(f.perDay) + ' kg a day</small></span><span class="gx-st ' + (f.days <= 5 ? 'w' : 'ok') + '">' + f.days + ' days</span></div>'; });
+    var lowRows = (H.stockLow || []).map(function (x) { return '<div class="gx-prow"><span class="t"><b>' + esc(x.item) + '</b><small>' + qty(x.qty) + ' ' + esc(x.unit) + '</small></span><span class="gx-st w">' + (x.neg ? 'Below zero' : 'Re-order') + '</span></div>'; });
+    h += gxHello(side, H) + gxCols(
+      gxO(1, '<button type="button" class="gx-cta" data-gxform="FEED">' + gxSvg('sack', 20) + 'Record feed</button>' + gxJobs(sf)) + gxO(3, '<div class="gx-card"><div class="gx-nh"><b>Feed left</b></div>' + (H.feed ? (feedRows.length ? gxList(feedRows, 3, 'feeds') : '<div class="gx-mini">No feed used in the last two weeks.</div>') : '<div class="gx-mini">Ask the admin to switch on See stock for you.</div>') + '</div>'),
+      gxO(2, '<div class="gx-card"><div class="gx-nh"><b>Stock to watch</b><span class="gx-pill' + (lowRows.length ? ' w' : '') + '">' + lowRows.length + '</span></div>' + (lowRows.length ? gxList(lowRows, 4, 'items') : '<div class="gx-mini">Nothing is low.</div>') + '<button type="button" class="gx-more" data-gxgo="stock">Open Stock ›</button></div>') +
+      gxO(4, gxNeedsCard(function (n) { return n.kind === 'stock' || n.kind === 'pending'; }, 3)) + gxO(5, gxEntriesCard(H, 3)) +
+      gxO(6, '<div class="gx-sect">More forms</div>' + gxHs(gxMoreForms(sf), 'More forms')));
+  } else if (side.key === 'health') {
+    h += gxHello(side, H) + gxCols(
+      gxO(1, '<button type="button" class="gx-cta" data-gxform="HEALTH">' + gxSvg('syringe', 20) + 'Record health</button>' + gxJobs(['HEALTH', 'PROD', 'FEED', 'NOTE'])) + gxO(3, gxVacCard(H) || '<div class="gx-card"><b>No vaccine due soon</b><div class="gx-mini">The vaccine calendar has every dose.</div></div>'),
+      gxO(2, '<div class="gx-xgrid">' + gxVacTile(H) + gxXt('data-gxgo="vaccines"', 'Vaccines', 'Late', String((H.vaccines || {}).late || 0), (H.vaccines || {}).late ? 'w' : '', 'doses not recorded') + gxProdTile(H) + gxXt('data-gxgo="batches"', 'This week', 'Birds lost', qty((H.week || {}).deaths || 0), (H.week || {}).deaths ? 'w' : '', '') + '</div>') +
+      gxO(4, gxNeedsCard(function (n) { return n.kind === 'vaccine' || n.kind === 'prod' || n.kind === 'pending'; }, 4)) +
+      gxO(5, '<div class="gx-sect">More</div>' + gxHs([gxBx('data-gxgo="vaccines"', 'syringe', 'Vaccine calendar', 'Every dose for every batch')].concat(gxMoreForms(['HEALTH', 'PROD', 'FEED', 'NOTE'])), 'More')));
+  } else {
+    h += gxHello(side, H) + gxCols(
+      gxO(1, '<button type="button" class="gx-cta" data-gxgo="home">' + gxSvg('plus', 20) + 'Record</button>' + gxJobs(jobsMain)) + gxO(3, gxNeedsCard(null, 4)) + gxO(6, gxEntriesCard(H, 3)),
+      gxO(2, gxQuick(H)) + gxO(4, '<div class="gx-xgrid">' + gxProdTile(H) + gxVacTile(H) + (gxStockTile(H) || gxXt('data-gxgo="batches"', 'Right now', 'Birds', qty(H.birds || 0), '', '')) + gxEntTile(H) + '</div>') +
+      gxO(5, '<div class="gx-sect">More forms</div>' + gxHs(gxMoreForms(jobsMain), 'More forms')));
+  }
+  if (isAdmin()) h += '<button class="li card" data-gxgo="appinfo" style="display:flex;width:100%;margin-top:18px"><div class="t"><div class="small muted">This app</div><b>Genet Farms · ' + esc(String(window.__ONE_FILE || '').replace('GENET FARMS ONE FILE ', '')) + '</b></div><span class="chev">›</span></button>';
+  return '<div class="gx">' + h + '</div>';
+}
+function gxOpenBatch(id) { ST.batchId = id; var done = false; loadBooks(function () { if (done) return; done = true; go('batch', true); }); }
+function gxBind(m) {
+  $$('[data-form]', m).forEach(function (el) { el.onclick = function () { openForm(el.getAttribute('data-form'), curBatch() ? { BatchID: curBatch().BatchID } : undefined); }; });
+  $$('[data-gxform]', m).forEach(function (el) { el.onclick = function () { var id = el.getAttribute('data-gxform'); if (!formDef(id)) { go('home', true); return; } openForm(id, curBatch() ? { BatchID: curBatch().BatchID } : undefined); }; });
+  $$('[data-gxgo]', m).forEach(function (el) { el.onclick = function () { var v = el.getAttribute('data-gxgo'); if (VIEWS[v] && allowedView(v)) go(v, true); else toast('Ask the admin to switch this on for you'); }; });
+  $$('[data-gxbatch]', m).forEach(function (el) { el.onclick = function () { gxOpenBatch(el.getAttribute('data-gxbatch')); }; });
+  $$('[data-gxrev]', m).forEach(function (el) { el.onclick = function () { ST.reviewId = el.getAttribute('data-gxrev') || ST.reviewId || ''; go('review', true); }; });
+  var all = allNotes();
+  $$('[data-gxna]', m).forEach(function (el) { el.onclick = function () { var n = all[+el.getAttribute('data-gxna')]; if (!n) return; if (n.form && formDef(n.form)) openForm(n.form, n.prefill); else if (n.view) go(n.view, true); }; });
+}
+VIEWS.start = function (m) {
+  var draw = function (H) {
+    if (ST.view !== 'start' || !document.body.contains(m)) return;
+    m.innerHTML = gxHomeHtml(H || {}); gxBind(m);
+    $$('[data-gxside]', m).forEach(function (el) { el.onclick = function () { ST.gxSide = el.getAttribute('data-gxside'); store('farmSide', ST.gxSide); render(); }; });
+    var lg = $('#gxLogo', m); if (lg) lg.onclick = function () { toast('Refreshing…'); refreshBoot().then(function () { gxLoadHome(draw, true); loadNotices(); }).catch(function (e) { toast((e && e.message) || String(e)); }); };
+    var bc = $('#gxBatch', m); if (bc) bc.onclick = gxPickBatch;
+    setTimeout(pushInvite, 0);
+  };
+  if (!ST.home) m.innerHTML = '<div class="gx">' + gxTop(gxSides(), gxSide()) + '<div class="loading">Getting today’s farm…</div></div>';
+  gxLoadHome(draw);
+  if (!ST.notes) loadNotices();
+};
+(function () { var f = updateBell; updateBell = function () { f(); if (ST.view === 'start' && ST.home && !$('.sheet')) { var m = $('#vbody'); if (m) VIEWS.start(m); } }; })();
+
+// ---------- Alerts: a heading, then rows (phone); three columns from 900px ----------
+VIEWS.alerts = function (m) {
+  var h = hiddenNotes(), today = ST.boot.D.today, all = allNotes(), vis = all.filter(function (n) { return !(h[n.key] && h[n.key] > today); }), hid = all.length - vis.length;
+  var row = function (n) {
+    var i = all.indexOf(n);
+    return '<div class="gx-note ' + n.level + '"><b>' + esc(n.title) + '</b><small>' + esc(n.text) + '</small>' + (n.detail && n.detail.length ? '<ul>' + n.detail.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="gx-acts">' + (n.phone ? '<a class="btn small ghost" style="text-decoration:none" target="_top" href="tel:' + esc(String(n.phone).replace(/[^\d+]/g, '')) + '">Call</a>' : '') + ((n.form && formDef(n.form)) || n.view ? '<button class="btn small" data-na="' + i + '">' + esc(n.act || 'Open') + '</button>' : '') + (n.snooze ? '<button class="linkbtn" data-nh="' + i + '">Hide for a week</button>' : '') + '</div></div>';
+  };
+  var grp = function (lvl, t) { var g = vis.filter(function (n) { return n.level === lvl; }); return g.length ? '<section><div class="gx-caps">' + t + ' · ' + g.length + '</div>' + gxList(g.map(row), 5, 'alerts') + '</section>' : ''; };
+  var body = vis.length ? '<div class="gx-agrid">' + grp('urgent', 'Do now') + grp('warn', 'Today and this week') + grp('info', 'Good to know') + '</div>'
+    : '<div class="gx-card gx-quiet"><span style="color:var(--ok)">' + icon('hen', 'hen') + '</span><b>Nothing needs you right now.</b><span class="small muted">Jobs, vaccines, low stock' + (isAdmin() ? ', money owed and entry errors' : '') + ' appear here.</span></div>';
+  m.innerHTML = '<div class="gx"><div id="pushBox" style="margin-bottom:12px"></div>' + gxMrow('data-gxgo="vaccines"', 'syringe', 'Vaccine calendar', 'Every dose, with how many days are left') +
+    (ST.notes ? '' : '<div class="small muted" style="margin:8px 0">Checking for more…</div>') + body + (hid ? '<button class="gx-more" id="unhide" style="margin-top:6px">Show ' + hid + ' hidden</button>' : '') + '</div>';
+  var p = $('#pushBox', m); p.innerHTML = pushBoxHtml(); pushBind(p);
+  if (!PUSHC && !window.__IN_GAS && !ST.quick) pushLoad().then(pushRedraw).catch(function () { });
+  $$('[data-gxgo]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-gxgo'), true); }; });
+  $$('[data-na]', m).forEach(function (el) { el.onclick = function () { var n = all[+el.getAttribute('data-na')]; if (n.form && formDef(n.form)) openForm(n.form, n.prefill); else go(n.view, true); }; });
+  $$('[data-nh]', m).forEach(function (el) { el.onclick = function () { var n = all[+el.getAttribute('data-nh')], hh = hiddenNotes(); hh[n.key] = addDays(today, 7); store('hideNotes', JSON.stringify(hh)); toast('Hidden for a week'); render(); }; });
+  var u = $('#unhide', m); if (u) u.onclick = function () { store('hideNotes', null); render(); };
+  if (!ST.notes) loadNotices();
+};
+
+// ---------- Batches ----------
+function gxSellWeek(id) {
+  var b = S_find(ST.boot.D.tabs.BATCHES || [], 'BatchID', id) || {}, br = S_find(ST.boot.D.tabs.BREEDS || [], 'Breed', b.Breed) || {};
+  return S_num(b.SellWeek) || S_num(br.SellWeek) || null;
+}
+VIEWS.batches = function (m) {
+  m.innerHTML = '<div class="loading">Loading batches…</div>';
+  var tab = ST.gxBTab || 0;
+  loadBooks(function (B) {
+    if (!document.body.contains(m) || ST.view !== 'batches') return;
+    var H = ST.home || {}, act = (B.batches || []).filter(function (b) { return S_eq(b.status, 'Active'); }), old = (B.batches || []).filter(function (b) { return !S_eq(b.status, 'Active'); });
+    var list = tab === 0 ? act : old;
+    var card = function (b) {
+      var wk = b.ageWeeks != null ? b.ageWeeks + 1 : null, q = wk ? Math.floor((wk - 1) / 13) + 1 : null, sw = gxSellWeek(b.id), p = gxPlanWord(H, b.id);
+      return '<button type="button" class="gx-card" data-b="' + esc(b.id) + '" style="display:block;width:100%;text-align:left;color:var(--ink)"><div class="gx-nh"><b>' + esc(b.id) + (b.breed ? ' · ' + esc(b.breed) : '') + '</b>' +
+        (S_eq(b.status, 'Active') ? (p ? '<span class="gx-st ' + (p.tone === 'w' ? 'w' : p.tone === 'ok' ? 'ok' : 'n') + '">' + esc(p.word) + '</span>' : '') : '<span class="gx-st n">' + esc(b.status) + '</span>') + '</div>' +
+        '<div class="gx-mini">' + (wk ? 'Week ' + wk + ' · ' : '') + 'started ' + esc(b.start ? niceDay(b.start) : '—') + (q && S_eq(b.status, 'Active') ? ' · quarter ' + q + ' of its life' : '') + '</div>' +
+        '<div class="gx-mini">' + qty(b.onFarm) + ' birds' + (b.layRate7 != null ? ' · ' + b.layRate7 + '% lay (7 days)' : '') + (b.pen ? ' · ' + esc(b.pen) : '') + '</div>' +
+        (wk && sw && S_eq(b.status, 'Active') ? '<div class="gx-bar"><i style="width:' + Math.min(100, Math.round(wk / sw * 100)) + '%"></i></div><div class="gx-mini">Sell-off at week ' + sw + '</div>' : '') + '</button>';
+    };
+    var revId = ST.reviewId && act.some(function (b) { return b.id === ST.reviewId; }) ? ST.reviewId : (act[0] || {}).id;
+    m.innerHTML = '<div class="gx">' + gxIsg(['Running now · ' + act.length, 'Finished · ' + old.length], tab, 'gxbt') +
+      (list.length ? '<div class="gx-lc2">' + list.map(card).join('') + '</div>' : '<div class="gx-card gx-mini">' + (tab === 0 ? 'No batch is running. Start one with Record a batch event below.' : 'No finished batches yet.') + '</div>') +
+      (tab === 0 && revId && can('batches') ? '<div class="gx-caps">' + esc(revId) + ' · review</div><button type="button" class="gx-card" data-gxrev="' + esc(revId) + '" style="display:block;width:100%;text-align:left;color:var(--ink)"><b>Are we following the plan?</b><div class="gx-mini">Quarters are 13-week blocks from each batch’s start, with a check each month.</div></button>' : '') +
+      (formDef('BATCH') ? '<button class="btn ghost" id="bev" style="margin-top:6px">Record a batch event</button>' : '') + '</div>';
+    $$('[data-gxbt]', m).forEach(function (el) { el.onclick = function () { ST.gxBTab = +el.getAttribute('data-gxbt'); render(); }; });
+    $$('[data-b]', m).forEach(function (el) { el.onclick = function () { ST.batchId = el.getAttribute('data-b'); go('batch', true); }; });
+    $$('[data-gxrev]', m).forEach(function (el) { el.onclick = function () { ST.reviewId = el.getAttribute('data-gxrev'); go('review', true); }; });
+    var bev = $('#bev', m); if (bev) bev.onclick = function () { openForm('BATCH'); };
+  });
+  if (!ST.home && can('batches')) gxLoadHome(function () { if (ST.view === 'batches' && !$('.sheet')) { var mm = $('#vbody'); if (mm && mm === m) VIEWS.batches(mm); } });
+};
+(function () {
+  var fb = VIEWS.batch; VIEWS.batch = function (m) {
+    fb(m); if (ST.view !== 'batch' || !can('batches')) return;
+    m.insertAdjacentHTML('afterbegin', '<button type="button" class="gx-card" id="gxRev" style="display:block;width:100%;text-align:left;color:var(--ink);margin-bottom:12px"><b>Are we following the plan?</b><div class="gx-mini">Batch review: quarters from this batch’s start, and each month.</div></button>');
+    $('#gxRev', m).onclick = function () { ST.reviewId = ST.batchId; go('review', true); };
+  };
+})();
+
+// ---------- Batch review ----------
+function gxFig(unit, v) { if (v == null || v === '') return '—'; return unit === 'money' ? money(v) : unit === 'kg' ? qty(v) + ' kg' : qty(v) + (unit ? ' ' + unit : ''); }
+function gxPeriodCard(p, big) {
+  if (p.state === 'later') return '';
+  if (p.early || !p.lines) return '<div class="gx-row"><i class="dot n"></i><span class="t"><b>' + esc(p.label) + '</b> <small>· ' + esc(p.sub) + ' · ' + (p.noRecords ? 'no records for these weeks' : 'too early to compare') + '</small></span></div>';
+  if (!big) return '<div class="gx-row"><i class="dot ' + (p.tone === 'w' ? '' : p.tone === 'ok' ? 'g' : 'n') + '"></i><span class="t"><b>' + esc(p.label) + '</b> <small>· ' + esc(p.sub) + ' · ' + esc(String(p.word).toLowerCase()) + (p.watch ? ', ' + gxCount(p.watch, 'line') + ' to watch' : '') + '</small></span></div>';
+  return '<div class="gx-card"><div class="gx-nh"><b>' + esc(p.label) + '</b><span class="gx-pill' + (p.tone === 'w' ? ' w' : p.tone === 'n' ? ' n' : '') + '">' + esc(p.word) + '</span></div><div class="gx-mini">' + esc(p.sub) + ' · ' + esc(niceDay(p.from)) + ' to ' + esc(niceDay(p.to)) + (p.state === 'now' ? ' · compared up to ' + esc(niceDay(p.cut)) : '') + (p.since ? ' · compared from ' + esc(niceDay(p.since)) + ', when records start' : '') + '</div>' +
+    p.lines.map(function (l) { return '<div class="gx-qrow"><b>' + esc(l.label) + '</b><span class="gx-st ' + l.w.tone + '">' + esc(l.w.word) + (l.w.pct != null && l.w.word !== 'On plan' ? ' · ' + (l.w.pct > 0 ? '+' : '') + l.w.pct + '%' : '') + '</span><small>Estimate ' + gxFig(l.unit, l.plan) + ' · ' + (p.state === 'now' ? 'so far ' : 'actual ') + gxFig(l.unit, l.act) + '</small></div>'; }).join('') + '</div>';
+}
+VIEWS.review = function (m) {
+  var acts = activeBatches(), all = ST.boot.D.tabs.BATCHES || [], id = ST.reviewId || (acts[0] || all[0] || {}).BatchID;
+  if (!id) { m.innerHTML = '<div class="gx-card">No batch to review yet.</div>'; return; }
+  ST.reviewId = id;
+  var mode = ST.gxRevMode || 0;
+  var draw = function (R) {
+    if (ST.view !== 'review' || !document.body.contains(m)) return;
+    var chips = acts.length > 1 ? '<div class="gx-ql">' + acts.map(function (b) { return '<button type="button" data-gxr="' + esc(b.BatchID) + '" aria-pressed="' + (b.BatchID === id) + '">' + esc(b.BatchID) + '</button>'; }).join('') + '</div>' : '';
+    var head = '<div class="gx-h2" style="margin-top:0">' + esc(id) + '</div><div class="gx-mini" style="margin:-6px 2px 12px">' + esc([R.breed, R.start ? 'started ' + niceDay(R.start) : '', R.ageWeeks ? 'now week ' + R.ageWeeks : '', R.closed ? 'closed ' + niceDay(R.closed) : ''].filter(Boolean).join(' · ')) + '</div>';
+    var h = '<div class="gx">' + chips + head;
+    if (R.noStart) { m.innerHTML = h + '<div class="gx-card">This batch has no start date in BATCHES, so its quarters cannot be counted.</div></div>'; return; }
+    if (!R.hasPlan) h += '<div class="gx-card"><b>No plan saved for this batch yet</b><div class="gx-mini">The review compares with the plan saved when the batch was opened in the app. This batch has none, so only what happened is shown.</div>' +
+      (R.canSavePlan ? '<button class="btn" id="gxSavePlan" style="margin-top:10px">Save the plan for ' + esc(id) + ' now</button><div class="gx-mini" style="margin-top:6px">Uses the batch planner in the Sheet with this batch’s breed, birds and start date, then puts the planner back.</div>' : '<div class="gx-mini" style="margin-top:6px">The owner can save it from here, or in the Sheet: Poultry App › Save the plan for a batch.</div>') + '</div>';
+    h += gxIsg(['Quarters', 'Each month'], mode, 'gxrm');
+    var list = (mode === 0 ? R.quarters : R.months) || [], cur = list.filter(function (p) { return p.state === 'now'; })[0], shown = cur && !cur.early && !cur.noRecords ? cur : list.filter(function (p) { return p.state === 'done' && !p.early && !p.noRecords; }).slice(-1)[0] || cur;
+    var earlier = list.filter(function (p) { return p !== shown && p.state !== 'later'; }).reverse();
+    h += '<div class="gx-lc2">' + (shown ? '<div><div class="gx-caps">Are we following the plan?</div>' + gxPeriodCard(shown, true) + '</div>' : '') +
+      (earlier.length ? '<div class="gx-card"><div class="gx-nh"><b>' + (mode === 0 ? 'Other quarters' : 'Other months') + '</b></div>' + gxList(earlier.map(function (p) { return gxPeriodCard(p, false); }), 4, mode === 0 ? 'quarters' : 'months') + '</div>' : '') +
+      '<div class="gx-card"><div class="gx-nh"><b>How to read it</b></div><div class="gx-mini" style="line-height:1.5">The plan is an estimate, so each line says On plan (within ' + R.nearPct + '%), A little under or A little above, with how far. Orange marks only the side that needs a look: fewer eggs, birds or sales, or higher costs. ' +
+      (mode === 0 ? 'A quarter is 13 weeks from the batch’s own start date.' : 'A month runs from the batch’s start date to the same day next month.') + ' A period that is running now is compared up to the last full week.</div>' +
+      (R.planSaved ? '<div class="gx-notebox">Plan saved ' + esc(R.planSaved) + ' · ' + gxCount(R.planWeeks, 'week') + ' of estimates</div>' : '') + '</div></div></div>';
+    m.innerHTML = h;
+    $$('[data-gxr]', m).forEach(function (el) { el.onclick = function () { ST.reviewId = el.getAttribute('data-gxr'); ST.review = null; render(); }; });
+    $$('[data-gxrm]', m).forEach(function (el) { el.onclick = function () { ST.gxRevMode = +el.getAttribute('data-gxrm'); render(); }; });
+    var sp = $('#gxSavePlan', m); if (sp) sp.onclick = function () {
+      sp.disabled = true; sp.textContent = 'Saving the plan…';
+      api('adminSavePlan', ST.token, id).then(function (msg) { toast(String(msg || 'Saved')); ST.review = null; ST.home = null; render(); }).catch(function (e) { toast((e && e.message) || String(e)); sp.disabled = false; sp.textContent = 'Try again'; });
+    };
+  };
+  if (ST.review && ST.review.batch === id && ST.review.day === ST.boot.D.today) draw(ST.review);
+  else m.innerHTML = '<div class="loading">Comparing ' + esc(id) + ' with its plan…</div>';
+  api('planReview', ST.token, id).then(function (R) { R.day = ST.boot.D.today; var same = ST.review && JSON.stringify(ST.review) === JSON.stringify(R); ST.review = R; if (!same) draw(R); })
+    .catch(function (e) { if (!ST.review) m.innerHTML = '<div class="gx-card">' + esc((e && e.message) || String(e)) + '</div>'; });
+};
+
+// ---------- Money ----------
+VIEWS.money = function (m) {
+  m.innerHTML = '<div class="loading">Adding up…</div>';
+  var yr = ST.gxMoneyYear ? 1 : 0;
+  loadBooks(function (B) {
+    if (!document.body.contains(m) || ST.view !== 'money') return;
+    var H = ST.home || {}, y = ST.boot.D.today.slice(0, 4), M = B.month || {};
+    var Y = (B.monthly || []).filter(function (r) { return r.month.slice(0, 4) === y; }).reduce(function (a, r) { ['cashIn', 'cashOut', 'profit', 'sales', 'trueCost'].forEach(function (k) { a[k] = (a[k] || 0) + (r[k] || 0); }); return a; }, {});
+    var S = yr ? Y : M, debt = (B.debtors || []).filter(function (d) { return d.balance > 0.005; });
+    var h = '<div class="gx">' + gxIsg(['This month', 'This year'], yr, 'gxmy') +
+      '<div class="gx-tiles four">' + gxTile('Money in', money(S.cashIn || 0), 'g') + gxTile('Money out', money(S.cashOut || 0), '') + gxTile('Profit (true cost)', money(S.profit || 0), (S.profit || 0) < 0 ? 'w' : 'g') + gxTile('Owed to the farm', money(B.owedToUs || 0), (B.owedToUs || 0) > 0 ? 'w' : '', '', 'data-gxgo="owes"') + '</div>' +
+      '<div class="gx-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><span class="gx-mini">Cash the farm has now (all accounts)</span><br><b style="font-size:1.4rem' + (B.cashTotal < 0 ? ';color:var(--gx-warn)' : '') + '">' + money(B.cashTotal) + '</b></span><button class="gx-act p" id="pay">Record a debt payment</button></div>' +
+      '<div class="gx-lc2">' +
+      '<div><div class="gx-caps">Who owes · follow up</div><div class="gx-card">' + (debt.length ? gxList(debt.map(function (d) { return '<div class="gx-prow"><span class="t"><b>' + esc(d.name) + '</b><small>' + (d.last ? 'last sale ' + esc(niceDay(d.last)) : '') + '</small></span><span class="v">' + money(d.balance) + '</span></div>'; }), 3, 'customers') + '<button class="gx-more" data-gxgo="owes">Follow up who owes ›</button>' : '<div class="gx-mini">Nobody owes the farm.</div>') + '</div></div>' +
+      (H.latestSales ? '<div><div class="gx-caps">Sales</div>' + gxSalesCard(H, 3) + '</div>' : '') +
+      '<div><div class="gx-caps">By account</div><div class="gx-card">' + ((B.cash || []).length ? gxList(B.cash.map(function (c) { return '<div class="gx-prow"><span class="t"><b>' + esc(c.method) + '</b><small>In ' + money(c.in) + ' · Out ' + money(c.out) + '</small></span><span class="v"' + (c.balance < 0 ? ' style="color:var(--gx-warn)"' : '') + '>' + money(c.balance) + '</span></div>'; }), 4, 'accounts') : '<div class="gx-mini">No money recorded yet.</div>') + '</div></div>' +
+      '<div><div class="gx-caps">What the farm owes</div><div class="gx-card">' + ((B.creditors || []).length ? gxList(B.creditors.map(function (d) { return '<div class="gx-prow"><span class="t"><b>' + esc(d.name) + '</b></span><span class="v">' + money(d.balance) + '</span></div>'; }), 3, 'suppliers') : '<div class="gx-mini">The farm owes nobody.</div>') + '</div></div>';
+    var months = (B.monthly || []).slice().reverse().filter(function (r) { return r.sales || r.trueCost || r.cashIn || r.cashOut; });
+    h += '<div><div class="gx-caps">Month by month</div><div class="gx-card">' + (months.length ? gxList(months.map(function (r) { return '<div class="gx-prow"><span class="t"><b>' + esc(gxMonthName(r.month)) + '</b><small>Sales ' + money(r.sales) + ' · True cost ' + money(r.trueCost) + '<br>Cash in ' + money(r.cashIn) + ' · Cash out ' + money(r.cashOut) + '</small></span><span class="v"' + (r.profit < 0 ? ' style="color:var(--gx-warn)"' : '') + '>' + money(r.profit) + '</span></div>'; }), 3, 'months') : '<div class="gx-mini">No months with records yet.</div>') + '</div></div>' +
+      (can('dash') ? '<div class="gx-card">' + gxMrow('data-gxgo="reports"', 'note', 'Monthly and yearly report', 'A PDF of everything done', 'New') + '</div>' : '') + '</div>' +
+      '<p class="small muted">Profit = sales minus true cost. True cost counts feed, medicine and stock when they are used, not when they are bought.</p></div>';
+    m.innerHTML = h;
+    $('#pay', m).onclick = function () { openForm('PAY'); };
+    $$('[data-gxmy]', m).forEach(function (el) { el.onclick = function () { ST.gxMoneyYear = +el.getAttribute('data-gxmy') === 1; render(); }; });
+    $$('[data-gxgo]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-gxgo'), true); }; });
+  });
+  if (!ST.home && (can('money') || can('dash'))) gxLoadHome(function () { if (ST.view === 'money' && !$('.sheet')) { var mm = $('#vbody'); if (mm === m) VIEWS.money(mm); } });
+};
+
+// ---------- More (owner) and You (staff): Plan, review and reports are here now ----------
+(function () {
+  var fm = VIEWS.more; VIEWS.more = function (m) {
+    fm(m);
+    var box = $('[data-findhide]', m); if (!box) return;
+    box.insertAdjacentHTML('afterbegin', '<div class="mgroup"><div class="gh"><b>The farm</b><span>Plan, review, reports</span></div><div class="card list">' +
+      [['home', 'plus', 'Record', 'Every form'], ['plan', 'plan', 'Plan', 'Batch plans and the 10-year plan'], ['review', 'house', 'Batch review', 'Are the batches following the plan?'], ['reports', 'note', 'Monthly and yearly report', 'A PDF of everything done'], ['dash', 'chart', 'Farm today', 'Sales, costs, profit, eggs']]
+        .map(function (r) { return '<button class="li" data-go3="' + r[0] + '"><span class="lic">' + icon(r[1]) + '</span><div class="t"><b>' + r[2] + '</b><div class="small muted">' + r[3] + '</div></div><span class="chev">›</span></button>'; }).join('') + '</div></div>');
+    $$('[data-go3]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go3'), true); }; });
+  };
+  var fa = VIEWS.account; VIEWS.account = function (m) {
+    fa(m);
+    var rows = [];
+    if (can('batches')) rows.push(['review', 'Batch review', 'Are the batches following the plan?']);
+    if (can('dash')) rows.push(['reports', 'Monthly and yearly report', 'A PDF of everything done']);
+    var d = gxDuties();
+    var card = $('[data-findhide] .card', m);
+    if (card && d.length) card.insertAdjacentHTML('beforeend', '<div class="small muted" style="margin-top:4px">Duty: ' + esc(d.map(function (x) { return x.full; }).join(', ')) + '</div>');
+    if (!rows.length || !card) return;
+    card.insertAdjacentHTML('afterend', '<div class="card list">' + rows.map(function (r) { return '<button class="li" data-go3="' + r[0] + '"><div class="t"><b>' + r[1] + '</b><div class="small muted">' + r[2] + '</div></div><span class="chev">›</span></button>'; }).join('') + '</div>');
+    $$('[data-go3]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go3'), true); }; });
+  };
+})();
+
+// ---------- Monthly and yearly report (PDF of everything done) ----------
+VIEWS.reports = function (m) {
+  var today = ST.boot.D.today, y = +today.slice(0, 4), kind = ST.gxRepKind || 0;
+  var mon = ST.gxRepMonth || today.slice(0, 7), yr = ST.gxRepYear || String(y);
+  var years = []; for (var i = 0; i < 4; i++) years.push(String(y - i));
+  m.innerHTML = '<div class="gx">' + gxIsg(['A month', 'A year'], kind, 'gxrk') +
+    '<div class="gx-card">' + (kind === 0 ? '<label class="small muted" for="gxRm">Which month?</label><input class="gx-in" type="month" id="gxRm" value="' + esc(mon) + '" max="' + today.slice(0, 7) + '">'
+      : '<label class="small muted" for="gxRy">Which year?</label><select class="gx-in" id="gxRy">' + years.map(function (x) { return '<option' + (x === yr ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>') +
+    '<button class="btn" id="gxRgo" style="margin-top:12px">Make the PDF</button></div>' +
+    '<div class="gx-card"><div class="gx-nh"><b>What is in it</b></div><div class="gx-mini" style="line-height:1.55">Everything recorded in that ' + (kind === 0 ? 'month' : 'year') + ', summed up: money in and out, true cost and profit, sales by product and the top customers, ' +
+    'eggs, deaths and feed by batch, health and vaccines, batch events, notes, who owes now, and who filed how many entries.' + (kind === 1 ? ' The year also has month by month, and each batch’s review against its plan.' : '') + '</div></div></div>';
+  $$('[data-gxrk]', m).forEach(function (el) { el.onclick = function () { ST.gxRepKind = +el.getAttribute('data-gxrk'); render(); }; });
+  var rm = $('#gxRm', m); if (rm) rm.onchange = function () { ST.gxRepMonth = this.value; };
+  var ry = $('#gxRy', m); if (ry) ry.onchange = function () { ST.gxRepYear = this.value; };
+  $('#gxRgo', m).onclick = function () { var p = kind === 0 ? (($('#gxRm', m) || {}).value || mon) : (($('#gxRy', m) || {}).value || yr); if (!/^\d{4}(-\d{2})?$/.test(p)) { toast('Pick a month'); return; } gxMakeReport(p); };
+};
+function gxReportDoc(title, content) {
+  var made = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), farm = ST.boot.D.settings.FarmName || 'Farm', dd = pdfDoc(title, content);
+  dd.footer = function (page, pages) { return { columns: [{ text: 'Prepared ' + made + ' from the records in your workbook.', color: PDFC.muted, fontSize: 7.5 }, { text: 'Page ' + page + ' of ' + pages, color: PDFC.muted, fontSize: 7.5, alignment: 'right' }], margin: [40, 16, 40, 0] }; };
+  dd.info.title = farm + ' - ' + title;
+  return dd;
+}
+function gxReportPdf(R) {
+  var C = [], period = R.year ? R.period : gxMonthName(R.period), title = (R.year ? 'Yearly report ' : 'Monthly report ') + period, Mo = R.money, Pr = R.production;
+  C.push(pdfTitle(R.year ? 'The farm’s year ' + R.period : 'The farm in ' + period, 'Everything recorded from ' + pdfDate(R.from) + ' to ' + pdfDate(R.to) + ' · made by ' + (R.by || '')));
+  C.push(pdfBoxes([['SALES', pdfMoney(Mo.sales)], ['TRUE COST', pdfMoney(Mo.trueCost)], ['PROFIT', pdfMoney(Mo.profit), Mo.profit < 0 ? PDFC.red : PDFC.deep], ['CASH IN', pdfMoney(Mo.cashIn)]]));
+  C.push(pdfBoxes([['GOOD EGGS', pdfQty(Pr.good)], ['BIRDS LOST', pdfQty(Pr.deaths + Pr.birdLoss)], ['FEED USED', pdfQty(Pr.feedKg) + ' kg'], ['ENTRIES', pdfQty(R.entries.total)]]));
+  var top = R.salesByProduct[0], tc = R.topCustomers[0];
+  C.push(pdfPlain([
+    'The farm sold ' + pdfMoney(Mo.sales) + ' and the true cost was ' + pdfMoney(Mo.trueCost) + ', so ' + (Mo.profit >= 0 ? 'it made ' + pdfMoney(Mo.profit) + '.' : 'it spent ' + pdfMoney(-Mo.profit) + ' more than it sold.') + ' True cost counts feed and medicine when they are used, not when they are bought.',
+    'Cash in was ' + pdfMoney(Mo.cashIn) + ' and cash out ' + pdfMoney(Mo.cashOut) + '.' + (top ? ' The biggest seller was ' + top.name + ' (' + pdfMoney(top.value) + ')' + (tc ? ', and the biggest customer ' + tc.name + '.' : '.') : ''),
+    Pr.records ? pdfQty(Pr.good) + ' good eggs from ' + pdfQty(Pr.eggs) + ' collected; ' + pdfQty(Pr.deaths) + ' birds died' + (Pr.birdLoss ? ' and ' + pdfQty(Pr.birdLoss) + ' went missing' : '') + '; ' + pdfQty(Pr.feedKg) + ' kg of feed was used.' : 'No production was recorded in this time.',
+    R.owedNow && R.owedNow.total > 0 ? 'Today customers owe the farm ' + pdfMoney(R.owedNow.total) + (R.weOweNow > 0 ? ', and the farm owes suppliers ' + pdfMoney(R.weOweNow) : '') + '.' : ''
+  ]));
+  if (R.year && R.months && R.months.length) {
+    C = C.concat(pdfHead('Month by month', 'Bars: profit each month. Line: sales.'));
+    var svg = pdfBars(R.months.map(function (r) { return r.profit; }), R.months.map(function (r) { return r.sales; }), R.months.map(function (r) { return new Date(r.month + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'short' }); }));
+    if (svg) C.push({ svg: svg, width: 515, margin: [0, 0, 0, 8] });
+    C.push(pdfTable(['Month', 'Sales', 'True cost', 'Profit', 'Good eggs', 'Deaths', 'Feed kg'], R.months.map(function (r) { return [gxMonthName(r.month), pdfMoney(r.sales), pdfMoney(r.trueCost), { text: pdfMoney(r.profit), color: r.profit < 0 ? PDFC.red : PDFC.ink }, pdfQty(r.eggs), pdfQty(r.deaths), pdfQty(r.feedKg)]; })));
+  }
+  C = C.concat(pdfHead('Money'));
+  C.push(pdfTable(['', 'Amount'], [['Sales (everything sold)', pdfMoney(Mo.sales)], ['Cash received for sales', pdfMoney(Mo.cashFromSales)], ['Debts paid in by customers', pdfMoney(Mo.debtPaid)], ['Expenses', pdfMoney(Mo.expenses)], ['Stock bought', pdfMoney(Mo.stockBought)],
+    ['Stock used (feed, medicine)', pdfMoney(Mo.stockUsed)], ['True cost (expenses + stock used)', pdfMoney(Mo.trueCost)], ['Profit', pdfMoney(Mo.profit)], ['Suppliers paid', pdfMoney(Mo.vendorsPaid)], ['All cash in', pdfMoney(Mo.cashIn)], ['All cash out', pdfMoney(Mo.cashOut)]], ['*', 120]));
+  if (R.salesByProduct.length) { C = C.concat(pdfHead('Sales by product')); C.push(pdfTable(['Product', 'How many', 'Sales'], R.salesByProduct.map(function (x) { return [x.name, pdfQty(x.qty), pdfMoney(x.value)]; }))); }
+  if (R.topCustomers.length) { C = C.concat(pdfHead('Top customers')); C.push(pdfTable(['Customer', 'Bought'], R.topCustomers.map(function (x) { return [x.name, pdfMoney(x.value)]; }))); }
+  if (R.expensesByCategory.length) { C = C.concat(pdfHead('Expenses by kind')); C.push(pdfTable(['Kind', 'Amount'], R.expensesByCategory.map(function (x) { return [x.name, pdfMoney(x.value)]; }))); }
+  if (R.stockBought.length) { C = C.concat(pdfHead('Stock bought')); C.push(pdfTable(['Item', 'Cost'], R.stockBought.map(function (x) { return [x.name, pdfMoney(x.value)]; }))); }
+  C = C.concat(pdfHead('Production', gxCount(Pr.records, 'production record') + '.'));
+  C.push(pdfTable(['', 'Count'], [['Eggs collected', pdfQty(Pr.eggs)], ['Good eggs', pdfQty(Pr.good)], ['Cracked', pdfQty(Pr.cracked)], ['Other eggs lost', pdfQty(Pr.lost)], ['Birds that died', pdfQty(Pr.deaths)], ['Birds missing or stolen', pdfQty(Pr.birdLoss)], ['Moved to cull holding', pdfQty(Pr.culls)], ['Manure bags', pdfQty(Pr.manure)], ['Feed used (kg)', pdfQty(Pr.feedKg)]], ['*', 120]));
+  if (R.byBatch.length) { C = C.concat(pdfHead('Each batch')); C.push(pdfTable(['Batch', 'Good eggs', 'Deaths', 'Feed kg', 'Sales', 'Cost', 'Birds now'], R.byBatch.map(function (b) { return [b.id + (b.breed ? ' · ' + b.breed : ''), pdfQty(b.eggs), pdfQty(b.deaths), pdfQty(b.feedKg), pdfMoney(b.sales), pdfMoney(b.cost), pdfQty(b.birdsNow)]; }))); }
+  if (R.year && R.review && R.review.length) {
+    C = C.concat(pdfHead('Are the batches following the plan?', 'Quarters are 13-week blocks from each batch’s own start. The plan is an estimate: On plan means within the margin set in the app.'));
+    R.review.forEach(function (rv) {
+      if (!rv.quarters.length) return;
+      if (!rv.hasPlan) { C.push({ text: rv.batch + (rv.breed ? ' · ' + rv.breed : '') + ': no plan was saved for this batch, so there is nothing to compare with.', fontSize: 9.5, margin: [0, 2, 0, 8] }); return; }
+      C.push({ text: rv.batch + (rv.breed ? ' · ' + rv.breed : '') + ' · started ' + pdfDate(rv.start), bold: true, fontSize: 10, margin: [0, 4, 0, 4] });
+      var rows = [];
+      rv.quarters.forEach(function (q) {
+        if (q.early || !q.lines) { rows.push([q.label + ' (' + q.sub + ')', q.noRecords ? 'No records' : 'Too early', '', '']); return; }
+        q.lines.forEach(function (l, i) { rows.push([i ? '' : q.label + ' (' + q.sub + ')', l.label, gxPdfFig(l.unit, l.plan) + ' / ' + gxPdfFig(l.unit, l.act), { text: l.w.word + (l.w.pct != null && l.w.word !== 'On plan' ? ' (' + (l.w.pct > 0 ? '+' : '') + l.w.pct + '%)' : ''), color: l.w.tone === 'w' ? PDFC.red : PDFC.ink }]); });
+      });
+      C.push(pdfTable(['Quarter', 'Line', 'Estimate / actual', 'Reads'], rows, ['*', 'auto', 'auto', 'auto']));
+    });
+  }
+  C = C.concat(pdfHead('Health and vaccines', gxCount(R.health.events, 'health record') + ', ' + gxCount(R.health.vaccinations, 'vaccination') + '.'));
+  if (R.health.byType.length) C.push(pdfTable(['What was done', 'Times'], R.health.byType.map(function (x) { return [x.name, pdfQty(x.value)]; })));
+  if (R.batchEvents.length) { C = C.concat(pdfHead('Batch events')); C.push(pdfTable(['Date', 'What', 'Batch', 'Details'], R.batchEvents.map(function (e) { return [pdfDate(e.date), e.action, e.batch, e.detail]; }), ['auto', 'auto', 'auto', '*'], { leftAll: true })); }
+  if (R.notes.length) { C = C.concat(pdfHead('Notes', 'What people noticed and decided.')); C.push(pdfTable(['Date', 'Topic', 'What was seen', 'By'], R.notes.map(function (n) { return [pdfDate(n.date), n.topic, n.text + (n.decision ? ' · Decision: ' + n.decision : '') + (n.action ? ' · Next: ' + n.action : ''), n.by]; }), ['auto', 'auto', '*', 'auto'], { leftAll: true, size: 8.5 })); }
+  if (R.owedNow) { C = C.concat(pdfHead('Who owes the farm today', 'Total ' + pdfMoney(R.owedNow.total) + (R.weOweNow > 0 ? '. The farm owes suppliers ' + pdfMoney(R.weOweNow) + '.' : '.'))); if (R.owedNow.top.length) C.push(pdfTable(['Customer', 'Owes', 'Days'], R.owedNow.top.map(function (d) { return [d.name, pdfMoney(d.value), d.days == null ? '-' : pdfQty(d.days)]; }))); }
+  C = C.concat(pdfHead('Who filed the records', gxCount(R.entries.total, 'entry', 'entries') + ' in all.'));
+  if (R.entries.byPerson.length) C.push(pdfTable(['Person', 'Entries'], R.entries.byPerson.map(function (x) { return [x.name, pdfQty(x.value)]; })));
+  return { dd: gxReportDoc(title, C), name: title.replace(/\s+/g, ' ') + '.pdf' };
+}
+function gxPdfFig(unit, v) { if (v == null || v === '') return '-'; return unit === 'money' ? pdfMoney(v) : pdfQty(v) + (unit === 'kg' ? ' kg' : ''); }
+function gxMakeReport(period) {
+  sheet('<h3 id="pdfMaking">Making the PDF…</h3><div class="loading">Adding up everything recorded. The first time can take a few seconds.</div><button class="btn ghost" data-close>Cancel</button>');
+  Promise.all([api('reportSummary', ST.token, period), pdfLib()]).then(function (a) {
+    if (!$('#pdfMaking')) return;
+    var out = gxReportPdf(a[0]);
+    pdfMake.createPdf(out.dd).getBlob(function (blob) {
+      if (!$('#pdfMaking')) return;
+      var name = out.name, file = null; try { file = new File([blob], name, { type: 'application/pdf' }); } catch (e) { }
+      var url = URL.createObjectURL(blob), canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+      sheet('<h3>Your PDF is ready</h3><div class="small muted">' + esc(name) + '</div>' +
+        (canShare ? '<button class="btn" id="pdfShare">Print or save the PDF</button><div class="small muted">Opens the share menu. Choose <b>Print</b>, or <b>Save to Files</b>.</div>' : '') +
+        '<a class="btn ' + (canShare ? 'ghost' : '') + '" style="text-align:center;text-decoration:none" href="' + url + '" target="_blank" rel="noopener" download="' + esc(name) + '">' + (canShare ? 'Open the PDF' : 'Download the PDF') + '</a>' +
+        '<button class="btn ghost" data-close>Close</button>');
+      var sb = $('#pdfShare'); if (sb) sb.onclick = function () { navigator.share({ files: [file], title: name }).catch(function () { }); };
+    });
+  }).catch(function (e) { if (!$('#pdfMaking')) return; sheet('<h3>Could not make the PDF</h3><div class="msg bad">' + esc((e && e.message) || e) + '</div><button class="btn ghost" data-close>Close</button>'); });
+}
+
+// The page is ready: start (moved here from the end of the main block, so Home is there for the first screen).
+start();
 </script>
 </body>
 </html>
