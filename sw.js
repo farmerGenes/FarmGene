@@ -10,6 +10,7 @@
  *  - Every wait has a time limit: 2 seconds for the phone's storage, 4 seconds for the internet.
  *    If anything goes wrong, it simply asks the internet. Nothing can leave the page waiting for ever.
  *
+ *  - 19 Dec 2026 (home): new VERSION so phones take the new Home, views by role, batch review and reports.
  *  - 18 Dec 2026 (amber): new VERSION so phones take the amber look and the vaccine calendar; help page in amber.
  *  - Phone alerts (18 Dec 2026): shows each alert the farm sends, adds 1 to the number on the app icon,
  *    and opens the right screen when the alert is tapped.
@@ -17,7 +18,7 @@
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'genetfarms-2026-12-18-amber';
+const VERSION = 'genetfarms-2026-12-19-home';
 
 const CACHE = 'genetos-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy
