@@ -7,7 +7,7 @@
 /* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
    connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
    on its own even when GitHub is down. On GitHub, everything runs as before. */
-window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-20 BREEDS';
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-20 RECORD';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 if (window.__IN_GAS) document.write('<base target="_top">');
 </script>
@@ -587,6 +587,70 @@ body{background-image:radial-gradient(600px 240px at 50% -120px,color-mix(in srg
   .gf-day{min-height:64px}
 }
 </style>
+<style id="farm20b-css">
+/* RECORD, THE SIMPLER WAY · 20 Dec 2026 (later). Phone first; the laptop rules are only inside the 900px block. */
+.rc-head{display:flex;align-items:center;gap:12px;margin:2px 2px 14px}
+.rc-head .logo,.rc-fhl .logo,.rc-empty .logo{color:var(--brown);flex:0 0 auto}
+.rc-head b{display:block;font-size:1.15rem;line-height:1.25;color:var(--ink)}
+.rc-head span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.rc-due{background:var(--warn-soft);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 12px}
+.rc-dueh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rc-drow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.rc-dueh+.rc-drow{border-top:0}
+.rc-dt{flex:1;min-width:0;font-size:.9rem;line-height:1.35;color:var(--ink)}
+.rc-drow .btn.small{width:auto;flex:0 0 auto;min-height:40px;padding:0 14px}
+.rc-list{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 12px;margin:0 0 12px;box-shadow:var(--shadow)}
+.rc-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 2px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rc-row:first-child{border-top:0}
+.rc-row.on{background:var(--hay-soft);border-radius:12px;padding-left:8px;padding-right:8px}
+.rc-ic{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:var(--hay-soft);display:grid;place-items:center;font-size:1.35rem;color:var(--brown)}
+.rc-ic svg{width:24px;height:24px}
+.rc-t{flex:1;min-width:0}
+.rc-t b{display:block;font-size:1rem;line-height:1.3}
+.rc-t span{display:block;font-size:.82rem;color:var(--muted);margin-top:1px;line-height:1.3}
+.rc-chev{color:var(--muted);font-size:1.35rem;font-weight:700;flex:0 0 auto}
+.rc-morebtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 2px;border:0;border-top:1px solid var(--line);background:transparent;font:inherit;text-align:left;color:var(--brown-ink);cursor:pointer}
+.rc-rest .rc-morebtn:first-child{border-top:0}
+.rc-morebtn b{font-size:.95rem}
+.rc-morebtn span{font-size:.8rem;color:var(--muted)}
+.rc-fh{margin:0 0 12px}
+.rc-fhl{display:flex;align-items:center;gap:12px}
+.rc-fhl b{display:block;font-size:1.2rem;line-height:1.2;color:var(--ink)}
+.rc-fhl span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.rc-bar{display:flex;gap:5px;margin:12px 2px 0}
+.rc-bar span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.rc-bar span.on{background:var(--brown)}
+.rc-tuckh{font-weight:800;font-size:.9rem;color:var(--brown-ink);margin-top:6px;padding-top:12px;border-top:1px dashed var(--line)}
+.rc-tuck{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:inherit;text-align:left;color:var(--brown-ink);cursor:pointer}
+.rc-tuck b{font-size:.95rem}
+.rc-tuck span{font-size:.8rem;color:var(--muted)}
+.rc-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin-top:4px}
+.rc-nav .btn{width:100%}
+.rc-leave{display:block;margin:6px auto 0;color:var(--muted)}
+.rc-check{padding:2px 14px}
+.rc-crow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rc-crow:first-child{border-top:0}
+.rc-ct{flex:1;min-width:0}
+.rc-ct span{display:block;font-size:.8rem;color:var(--muted)}
+.rc-ct b{display:block;font-size:.98rem;line-height:1.3;word-break:break-word}
+.rc-sent{text-align:center;padding:28px 8px 14px}
+.rc-tick{width:76px;height:76px;border-radius:38px;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
+.rc-sent h2{margin:0;font-size:1.5rem}
+.rc-sent p{margin:6px 0 0}
+.rc-sbtns{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.rc-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:360px;color:var(--muted)}
+.rc-empty b{color:var(--ink);font-size:1.1rem}
+@media (min-width:900px){
+  .rc-split{display:flex;gap:28px;align-items:flex-start}
+  .rc-side{flex:0 0 380px;width:380px;position:sticky;top:12px}
+  .rc-main{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px 26px}
+  .rc-main .rc-form{max-width:720px}
+  .rc-main #fields.card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+  .rc-main #fields .rc-tuckh,.rc-main #fields .fld.auto,.rc-main #fields .fld:has(textarea){grid-column:1/-1}
+  .rc-main .rc-nav{max-width:420px;margin-left:auto}
+}
+</style>
+
 
 </head>
 <body>
@@ -965,8 +1029,8 @@ function lookHtml(admin) {
   return '<div class="card stack"><b>Colours</b><div class="swatches">' + THEMES.map(function (t) { return '<button class="swatch' + (LOOK.theme === t[0] ? ' on' : '') + '" data-lk="theme" data-lv="' + t[0] + '"><i style="background:linear-gradient(135deg,' + t[2] + ' 55%,' + t[3] + ' 55%)"></i>' + t[1] + '</button>'; }).join('') + '</div>' +
     '<b>Light or dark</b>' + chips('mode', [['auto', 'Follow phone'], ['light', 'Light'], ['dark', 'Dark']]) +
     '<b>Icons</b>' + chips('icons', [['colour', 'Colour pictures'], ['line', 'Simple lines']]) +
-    '<b>Record screen</b>' + chips('home', [['main', 'Main jobs big'], ['tiles', 'All as tiles'], ['list', 'One per row']]) +
-    '<b>Filling in a form</b>' + chips('form', [['page', 'One page, total pinned'], ['steps', 'One question at a time']]) +
+    '<b>Record screen</b>' + chips('home', [['main', 'Simple list'], ['tiles', 'All as tiles'], ['list', 'Grouped by area']]) +
+    '<b>Filling in a form</b>' + chips('form', [['page', 'Short steps'], ['one', 'Whole form on one page'], ['steps', 'One question at a time']]) +
     (admin ? '<b>Dashboard</b>' + chips('dash', [['headline', 'Headline first'], ['cards', 'Number cards'], ['list', 'One list']]) : '') +
     (admin ? '<div class="small muted">This is the look for everyone on the farm. Staff cannot change it unless you switch on "Choose their own look" for them.</div>' : '<div class="small muted">Only on your phone.</div><button class="btn small ghost" id="lkreset">Use the farm\'s look</button>') + '</div>';
 }
@@ -3838,8 +3902,8 @@ VIEWS.breed = function (m) {
         rows.map(function (r, i) { return i >= 12 ? r.replace('<tr>', '<tr class="gf-x">') : r; }).join('') + '</tbody></table></div>' +
         (rows.length > 12 ? '<button type="button" class="gx-more" id="gfAllW">Show all ' + rows.length + ' weeks</button>' : '') + '</div>'
         : '<div class="gx-card gx-mini">No weeks for ' + esc(name) + ' in BREED_WEEKS yet.</div>') +
-      '<div class="gx-caps">Vaccines</div>' + (vac.length ? '<div class="gx-card">' + gxList(vac, 5, 'vaccines') + '</div>' : '<div class="gx-card gx-mini">No vaccines for ' + esc(name) + ' in BREED_VACCINES yet.</div>') +
-      (L.BREED_WEEKS ? gfSheetBtn(L.BREED_WEEKS, 'Change the weeks in the Sheet') + gfSheetBtn(L.BREED_VACCINES, 'Change the vaccines in the Sheet') : '') + '</div>';
+      (R.sheetRows && R.sheetRows.BREED_WEEKS ? '<div class="gx-mini" style="margin:-4px 4px 12px">These weeks are in the BREED_WEEKS tab of the Sheet, rows ' + R.sheetRows.BREED_WEEKS[0] + ' to ' + R.sheetRows.BREED_WEEKS[1] + '. Every breed shares that one tab; the Breed column says whose row it is.</div>' : '') + '<div class="gx-caps">Vaccines</div>' + (vac.length ? '<div class="gx-card">' + gxList(vac, 5, 'vaccines') + '</div>' : '<div class="gx-card gx-mini">No vaccines for ' + esc(name) + ' in BREED_VACCINES yet.</div>') +
+      (L.BREED_WEEKS ? gfSheetBtn(L.BREED_WEEKS, 'Open ' + name + '\u2019s weeks in BREED_WEEKS') + gfSheetBtn(L.BREED_VACCINES, 'Open ' + name + '\u2019s vaccines in BREED_VACCINES') : '') + '</div>';
     var aw = $('#gfAllW', m); if (aw) aw.onclick = function () { var t = $('.gf-t', m), open = t.classList.toggle('gf-all'); aw.textContent = open ? 'Show fewer' : 'Show all ' + rows.length + ' weeks'; };
   }).catch(function (e) { gfErr(m, e); });
 };
@@ -4080,6 +4144,208 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
       (can('batches') ? '<button class="li" data-go4="supplier"><div class="t"><b>Supplier check</b><div class="small muted">Each batch against its breed guide</div></div><span class="chev">›</span></button>' : '') + '</div>');
     $$('[data-go4]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go4'), true); }; });
   };
+})();
+</script>
+
+<script>
+// =====================================================================================================
+// RECORD, THE SIMPLER WAY · added 20 Dec 2026 (later), asked for by Tee Jay: "as straightforward as
+// Ahavah's Send a report". Everything earlier stays. This layer only changes how Record looks:
+// · Record = one plain list, most-used forms first, with "Still to record today" on top. No batch chips:
+//   every form asks for the batch itself.
+// · A form goes in short steps (the FORM_FIELDS sections; Sale, Buy stock and Expense split in two),
+//   with Back and Next. Questions that are not required sit under "Only if it happened".
+// · Check and send, then a Sent page with what is still to record today.
+// · Laptop (900px and wider): the list on the left, the open form on the right. Phone layout untouched.
+// The questions, the checks, the saving (offline too) and the Sheet tabs are exactly as before.
+// How the app looks › Filling in a form: "Short steps" is this; "Whole form on one page" is the old look.
+// =====================================================================================================
+(function () {
+  var REC_ORDER = ['PROD', 'FEED', 'SALE', 'HEALTH', 'EXP', 'BUY', 'PAY', 'NOTE'];
+  var REC_HINT = { PRODUCTION: 'Eggs, deaths, culls', STOCK_FEED: 'Feed given to a batch', SALE: 'Eggs or birds sold', STOCK_HEALTH: 'Vaccine, drug or a check', EXPENSE: 'Money spent', STOCK_BUY: 'Feed, drugs, trays', PAYMENT: 'Someone paid, or you paid', NOTE: 'Something you noticed', BATCH: 'Open, move or close a batch', STOCK_MIX: 'Feed you made', STOCK_MOVE: 'Count, loss or use of stock', CASH: 'Money moved between accounts', QUOTE: 'A price for a customer' };
+  // Forms with no section rows are split here: [page name, the question that starts the page]
+  var SPLIT = { SALE: [['What was sold', ''], ['Who paid', 'Customer']], STOCK_BUY: [['What you bought', ''], ['Payment', 'AmountPaid']], EXPENSE: [['What it was', ''], ['Payment', 'AmountPaid']], PAYMENT: [['Who paid', ''], ['How much', 'Amount']] };
+  var ICK = '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function wide() { return window.innerWidth >= 900; }
+  function shortOn(F) { return LOOK.form !== 'steps' && LOOK.form !== 'one' && F && F.engine !== 'QUOTE' && !F.preview; }
+
+  // ---------------- the list ----------------
+  function recForms() {
+    var fs = (ST.boot.forms || []).slice(), main = [];
+    REC_ORDER.forEach(function (id) { var f = fs.filter(function (x) { return x.FormID === id; })[0]; if (f) main.push(f); });
+    if (main.length < 4) main = main.concat(fs.filter(function (f) { return main.indexOf(f) < 0; }).slice(0, 4 - main.length));
+    return { main: main, rest: fs.filter(function (f) { return main.indexOf(f) < 0; }) };
+  }
+  function recRow(f, on) {
+    return '<button type="button" class="rc-row' + (on ? ' on' : '') + '" data-rcform="' + esc(f.FormID) + '"><span class="rc-ic">' + icon(f.Icon) + '</span><span class="rc-t"><b>' + esc(f.Title) + '</b><span>' + esc(f.Subtitle && f.Subtitle !== 'test' ? f.Subtitle : (REC_HINT[f.Engine] || '')) + '</span></span><span class="rc-chev" aria-hidden="true">›</span></button>';
+  }
+  function dueHtml(skipForm, skipBatch) {
+    var rem = (ST.boot.reminders || []).filter(function (r) { return r.form && formDef(r.form) && !(skipForm && r.form === skipForm && (!skipBatch || !r.prefill || S_eq(r.prefill.BatchID, skipBatch))); });
+    if (!rem.length) return '';
+    var show = ST.rcDueAll ? rem : rem.slice(0, 3);
+    return '<div class="rc-due"><div class="rc-dueh"><b>Still to record today</b><span class="pill p-warn">' + rem.length + '</span></div>' +
+      show.map(function (r) { var i = (ST.boot.reminders || []).indexOf(r); return '<div class="rc-drow"><span class="rc-dt">' + esc(r.text) + '</span><button type="button" class="btn small" data-rcrem="' + i + '">Record</button></div>'; }).join('') +
+      (rem.length > 3 ? '<button type="button" class="linkbtn" data-rcdueall>' + (ST.rcDueAll ? 'Show fewer' : 'Show all ' + rem.length) + '</button>' : '') + '</div>';
+  }
+  function listHtml(cur) {
+    var L = recForms(), h = '';
+    if (ST.pending && ST.pending.length) h += '<button type="button" class="remind" data-pend>' + icon('note') + '<span><b>' + ST.pending.length + ' entr' + (ST.pending.length > 1 ? 'ies are' : 'y is') + ' waiting to send.</b><br><span class="small">Tap to see them. They send by themselves when you have signal.</span></span></button>';
+    h += '<div class="rc-head">' + logoSvg(42) + '<div><b>What are you recording?</b><span>Tap one. It asks for the batch itself.</span></div></div>';
+    h += dueHtml();
+    h += '<div class="rc-list">' + L.main.map(function (f) { return recRow(f, cur === f.FormID); }).join('') + '</div>';
+    if (L.rest.length) {
+      var open = ST.rcMore || L.rest.some(function (f) { return f.FormID === cur; });
+      h += '<div class="rc-list rc-rest">' + (open ? L.rest.map(function (f) { return recRow(f, cur === f.FormID); }).join('') + '<button type="button" class="rc-morebtn" data-rcmore>Show fewer forms</button>'
+        : '<button type="button" class="rc-morebtn" data-rcmore><b>' + L.rest.length + ' more form' + (L.rest.length > 1 ? 's' : '') + '</b><span>' + esc(L.rest.map(function (f) { return f.Title; }).join(', ')) + ' ›</span></button>') + '</div>';
+    }
+    return h;
+  }
+  function bindList(m) {
+    $$('[data-rcform]', m).forEach(function (el) {
+      el.onclick = function () {
+        var id = el.getAttribute('data-rcform');
+        if (ST.view === 'form') { ST.view = ST.stack.pop() || 'home'; }   // switching forms on a laptop: no pile of forms behind Back
+        openForm(id);
+      };
+    });
+    $$('[data-rcrem]', m).forEach(function (el) { el.onclick = function () { var r = (ST.boot.reminders || [])[+el.getAttribute('data-rcrem')]; if (!r) return; if (ST.view === 'form') { ST.view = ST.stack.pop() || 'home'; } openForm(r.form, r.prefill); }; });
+    var da = $('[data-rcdueall]', m); if (da) da.onclick = function () { ST.rcDueAll = !ST.rcDueAll; render(); };
+    var mo = $('[data-rcmore]', m); if (mo) mo.onclick = function () { ST.rcMore = !ST.rcMore; ST.view === 'form' ? reRender() : render(); };
+    var p = $('[data-pend]', m); if (p) p.onclick = function () { go('pending', true); };
+  }
+
+  var _home = VIEWS.home;
+  VIEWS.home = function (m) {
+    if (LOOK.home !== 'main') return _home(m);   // "All as tiles" and "Grouped by area" keep the old screens
+    if (ST.curBatch !== '' && store('curBatch')) { ST.curBatch = ''; store('curBatch', null); }   // the batch is now asked inside each form
+    if (wide()) {
+      m.innerHTML = '<div class="rc-split"><div class="rc-side">' + listHtml('') + '</div><div class="rc-main"><div class="rc-empty">' + logoSvg(56) + '<b>Pick what you are recording</b><span>The form opens here, one short step at a time.</span></div></div></div>';
+    } else m.innerHTML = '<div class="rc">' + listHtml('') + '</div>';
+    bindList(m);
+  };
+
+  // ---------------- the form in short steps ----------------
+  function tuck0(x, F, R) {
+    if (x.Type === 'section') return false;
+    if (F.engine === 'SALE' && x.Key === 'BatchID') return !R.vis.BirdSource && !F.touched.BatchID;   // egg sales: batch is optional; birds must have one
+    if (F.engine === 'SALE' && x.Key === 'CustomerPhone') return false;   // shows when something is still owed
+    return !S_required(x, R.ctx);
+  }
+  function tucked(x, F, R) {
+    if (x.Type === 'section') return false;
+    if (tuck0(x, F, R)) return true;
+    // a follow-on question of a tucked one stays with it (How many eggs were lost? goes with Any other egg loss?)
+    var sif = String(x.ShowIf || ''); if (!sif) return false;
+    return F.fields.some(function (y) { return y !== x && y.Type !== 'section' && new RegExp('\\b' + y.Key + '\\b').test(sif) && tuck0(y, F, R); });
+  }
+  function pages(F, R) {
+    var P = [], cur = { name: '', fields: [], sec: false }, split = SPLIT[F.engine];
+    F.fields.forEach(function (x) {
+      if (x.Type === 'section') { if (cur.fields.length) P.push(cur); cur = { name: x.Label, fields: [], sec: true }; return; }
+      if (split) split.forEach(function (s, i) { if (i > 0 && s[1] === x.Key && cur.fields.length) { P.push(cur); cur = { name: s[0], fields: [] }; } });
+      cur.fields.push(x);
+    });
+    if (cur.fields.length) P.push(cur);
+    if (P[0] && !P[0].name) P[0].name = split ? split[0][0] : (P[0].fields.some(function (x) { return x.Key === 'BatchID'; }) && P.length > 1 ? 'Batch and day' : 'The details');
+    // section pages with few questions are joined, so Daily production is Batch and day, then Eggs and birds
+    var out = [];
+    P.forEach(function (p) {
+      var last = out[out.length - 1], n = function (q) { return q.fields.filter(function (x) { return R.vis[x.Key] && !tucked(x, F, R); }).length; };
+      if (last && last.sec && p.sec && n(last) + n(p) <= 5) { last.fields = last.fields.concat(p.fields); last.name = last.name + ' and ' + p.name.toLowerCase(); }
+      else out.push(p);
+    });
+    return out.filter(function (p) { return p.fields.some(function (x) { return R.vis[x.Key]; }); });
+  }
+  function stepHead(F, i, n, name) {
+    var bar = ''; for (var k = 0; k < n; k++) bar += '<span' + (k <= i ? ' class="on"' : '') + '></span>';
+    return '<div class="rc-fh"><div class="rc-fhl">' + logoSvg(40) + '<div><b>' + esc(F.title) + '</b><span>Step ' + (i + 1) + ' of ' + n + ' · ' + esc(name) + '</span></div></div><div class="rc-bar">' + bar + '</div></div>';
+  }
+  function msgs(F) {
+    var h = '';
+    if (F.replaces) h += '<div class="msg warn">You are correcting ' + esc(F.replaces) + '. Sending cancels the old entry and keeps both in the Sheet.</div>';
+    if (F.result && F.result.status === 'error') h += '<div class="msg bad">Please fix:<ul>' + F.result.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
+    if (F.result && F.result.status === 'warn') h += '<div class="msg warn">Check this before sending:<ul>' + F.result.warnings.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul><div class="btns" style="margin-top:10px"><button class="btn small" id="anyway">Send anyway</button><button class="btn small ghost" id="fix">Let me change it</button></div></div>';
+    return h;
+  }
+  function valText(x, v) {
+    if (v === '' || v == null) return '—';
+    if (x.Type === 'date') return v === ST.boot.D.today ? 'Today, ' + niceDate(v) : niceDate(v);
+    return autoText(x, v);
+  }
+  function sentHtml(F) {
+    var tab = (F.def && F.def.SavesTo) || '';
+    return '<div class="rc-sent"><div class="rc-tick">' + ICK + '</div><h2>Sent</h2><p id="savedNote">' + esc(String(F.result.message || 'Saved').replace(/^✓\s*/, '')) + '</p>' +
+      (F.result.sending ? '<p class="small muted" id="savedSub">Finishing in the background. You can carry on.</p>' : '') +
+      (tab ? '<p class="small muted">It goes into the ' + esc(tab) + ' tab of the Sheet.</p>' : '') + '</div>' +
+      dueHtml(F.id, F.a.BatchID) +
+      '<div class="rc-sbtns"><button type="button" class="btn" id="rcElse">Record something else</button><button type="button" class="btn ghost" id="rcAgain">Another ' + esc(String(F.title).toLowerCase()) + '</button><button type="button" class="btn ghost" id="rcHome">Back to Home</button></div>';
+  }
+  function bindSent(m, F) {
+    $('#rcElse', m).onclick = function () { if (ST.stack[ST.stack.length - 1] === 'home') ST.stack.pop(); ST.view = 'home'; render(); window.scrollTo(0, 0); };
+    $('#rcAgain', m).onclick = function () { var keep = {}; ['Date', 'BatchID', 'HousePen'].forEach(function (k) { if (F.a[k]) keep[k] = F.a[k]; }); ST.view = ST.stack.pop() || 'home'; openForm(F.id, keep); };
+    $('#rcHome', m).onclick = function () { var N = navItems().bar; go(N[0][0]); };
+    $$('[data-rcrem]', m).forEach(function (el) { el.onclick = function () { var r = (ST.boot.reminders || [])[+el.getAttribute('data-rcrem')]; if (!r) return; ST.view = ST.stack.pop() || 'home'; openForm(r.form, r.prefill); }; });
+    var da = $('[data-rcdueall]', m); if (da) da.onclick = function () { ST.rcDueAll = !ST.rcDueAll; reRender(); };
+  }
+  function shortForm(m, F, R) {
+    if (F.result && F.result.status === 'ok') { m.innerHTML = sentHtml(F); bindSent(m, F); return; }
+    var P = pages(F, R), n = P.length + 1;
+    if (F.step == null || F.step < 0) F.step = 0; if (F.step > P.length) F.step = P.length;
+    if (F.result && (F.result.status === 'error' || F.result.status === 'warn')) F.step = P.length;   // problems show on Check and send
+    var i = F.step, h = '';
+    if (i < P.length) {
+      var p = P[i], shown = p.fields.filter(function (x) { return x.Type !== 'section' && !tucked(x, F, R); }), tkAll = p.fields.filter(function (x) { return tucked(x, F, R); }), tk = tkAll.filter(function (x) { return R.vis[x.Key]; });
+      var tOpen = F.open['__t' + i] || tk.some(function (x) { return F.touched[x.Key] && F.a[x.Key] !== '' && F.a[x.Key] != null; });
+      h += stepHead(F, i, n, p.name) + msgs(F);
+      h += '<div class="card stack" id="fields">' + shown.map(function (x) { return fieldHtml(x, R, F); }).join('') +
+        (tk.length && tOpen ? '<div class="rc-tuckh">Only if it happened</div>' + tkAll.map(function (x) { return fieldHtml(x, R, F); }).join('') : '') + '</div>';
+      if (tk.length && !tOpen) h += '<button type="button" class="rc-tuck" data-rctuck="' + i + '"><b>Only if it happened</b><span>' + esc((function (a) { return a.slice(0, 3).join(', ') + (a.length > 3 ? ' and more' : ''); })(tk.map(function (x) { return labelText(x, R).replace(/\?$/, '').toLowerCase(); }))) + ' ›</span></button>';
+      if (i === P.length - 1) h += '<div id="calcbox">' + calcHtml(F, R) + '</div>';
+      h += '<div class="rc-nav">' + (i > 0 ? '<button type="button" class="btn ghost" id="rcBack">Back</button>' : '<span></span>') + '<button type="button" class="btn" id="rcNext">Next</button></div>';
+    } else {
+      h += stepHead(F, i, n, 'Check and send') + msgs(F);
+      var rows = [];
+      P.forEach(function (p, pi) {
+        p.fields.forEach(function (x) {
+          if (x.Type === 'section' || !R.vis[x.Key]) return;
+          var v = F.a[x.Key]; if ((v === '' || v == null) && !S_required(x, R.ctx)) return;
+          if (tucked(x, F, R) && !F.touched[x.Key]) return;   // left as it was: not worth a line
+          rows.push('<div class="rc-crow"><span class="rc-ct"><span>' + esc(labelText(x, R)) + '</span><b>' + esc(valText(x, v)) + '</b></span><button type="button" class="linkbtn" data-rcgo="' + pi + '" data-rck="' + esc(x.Key) + '">Change</button></div>');
+        });
+      });
+      h += '<div class="card rc-check">' + rows.join('') + '</div><div id="calcbox">' + calcHtml(F, R) + '</div>';
+      h += '<div class="rc-nav"><button type="button" class="btn ghost" id="rcBack">Back</button><button type="button" class="btn" id="save">' + (F.replaces ? 'Send correction' : 'Send') + '</button></div>';
+    }
+    h += '<button type="button" class="linkbtn rc-leave" id="rcLeave">Leave the form</button><div class="pinpad"></div><div id="pin">' + pinHtml(F, R) + '</div>';
+    m.innerHTML = '<div class="stack rc-form">' + h + '</div>';
+    bindForm(m);
+    var nx = $('#rcNext', m); if (nx) nx.onclick = function () {
+      var R2 = resolveForm(), p = pages(F, R2)[F.step] || { fields: [] };
+      var miss = p.fields.filter(function (x) { return x.Type !== 'section' && R2.vis[x.Key] && S_required(x, R2.ctx) && (R2.a[x.Key] === '' || R2.a[x.Key] == null); });
+      $$('.fld.err', m).forEach(function (el) { el.classList.remove('err'); });
+      if (miss.length) { miss.forEach(function (x) { var w = $('[data-wrap="' + x.Key + '"]', m); if (w) w.classList.add('err'); }); toast('Please answer: ' + labelText(miss[0], R2)); return; }
+      F.step++; reRender(); window.scrollTo(0, 0);
+    };
+    var bk = $('#rcBack', m); if (bk) bk.onclick = function () { F.result = null; F.step = Math.min(F.step, pages(F, resolveForm()).length) - 1; reRender(); window.scrollTo(0, 0); };
+    $$('[data-rctuck]', m).forEach(function (el) { el.onclick = function () { F.open['__t' + el.getAttribute('data-rctuck')] = 1; reRender(); }; });
+    $$('[data-rcgo]', m).forEach(function (el) { el.onclick = function () { var k = el.getAttribute('data-rck'); F.result = null; F.step = +el.getAttribute('data-rcgo'); F.open[k] = 1; F.open['__t' + F.step] = 1; reRender(); window.scrollTo(0, 0); }; });
+    var lv = $('#rcLeave', m); if (lv) lv.onclick = function () { back(); };
+  }
+
+  var _form = VIEWS.form;
+  VIEWS.form = function (m) {
+    var F = ST.form;
+    if (!shortOn(F)) return _form(m);
+    var R = resolveForm();
+    if (wide() && LOOK.home === 'main') {
+      m.innerHTML = '<div class="rc-split"><div class="rc-side">' + listHtml(F.id) + '</div><div class="rc-main" id="rcForm"></div></div>';
+      bindList(m);
+      shortForm($('#rcForm', m), F, R);
+    } else shortForm(m, F, R);
+  };
+  // the band at the top: the form's name is in the step heading, so the band stays short
+  var _head = headCtx;
+  headCtx = function (v, first, title) { if (v === 'form' && shortOn(ST.form)) return [title, '']; return _head(v, first, title); };
 })();
 </script>
 
