@@ -20,7 +20,7 @@
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'genetfarms-2026-12-20-record';
+const VERSION = 'genetfarms-2026-12-20-breeds';
 
 const CACHE = 'genetos-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy
