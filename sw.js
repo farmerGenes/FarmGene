@@ -11,6 +11,7 @@
  *    If anything goes wrong, it simply asks the internet. Nothing can leave the page waiting for ever.
  *
  *  - 19 Dec 2026 (home): new VERSION so phones take the new Home, views by role, batch review and reports.
+ *  - 20 Dec 2026 (record): new VERSION so phones take the simpler Record screen and the short-step forms.
  *  - 20 Dec 2026 (breeds): new VERSION so phones take Breeds, the supplier check, daily care, the monthly recap and the farm calendar.
  *  - 18 Dec 2026 (amber): new VERSION so phones take the amber look and the vaccine calendar; help page in amber.
  *  - Phone alerts (18 Dec 2026): shows each alert the farm sends, adds 1 to the number on the app icon,
@@ -19,7 +20,7 @@
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'genetfarms-2026-12-20-breeds';
+const VERSION = 'genetfarms-2026-12-20-record';
 
 const CACHE = 'genetos-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy
