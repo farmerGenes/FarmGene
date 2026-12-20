@@ -7,7 +7,7 @@
 /* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
    connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
    on its own even when GitHub is down. On GitHub, everything runs as before. */
-window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-19 HOME';
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-20 BREEDS';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 if (window.__IN_GAS) document.write('<base target="_top">');
 </script>
@@ -526,6 +526,68 @@ body{background-image:radial-gradient(600px 240px at 50% -120px,color-mix(in srg
   .gx-bchip{max-width:none}
 }
 </style>
+<style id="farm20-css">
+/* FARM 20 DEC 2026 · Breeds, plan a new batch, supplier check, daily care, monthly recap, farm calendar.
+   Phone rules first. Laptop rules only inside the @media (min-width:900px) block at the end. */
+.gf-sbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;margin:0 0 8px;padding:0 16px;border-radius:999px;border:1.5px solid var(--brown);color:var(--brown);font-weight:800;font-size:.9rem;text-decoration:none}
+.gf-sbtn:last-child{margin-bottom:0}
+.gf-sum{font-size:.84rem;margin-top:6px;color:var(--gx-text2)}
+.gf-links{display:flex;gap:14px;align-items:center;margin-top:8px}
+.gf-big{font-size:1.25rem;font-weight:800;line-height:1.2}.gf-big.w{color:var(--gx-warn)}
+.gf-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.gf-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.gf-edge{border:1.5px solid var(--brown)}
+.gf-head{font-size:1.2rem;font-weight:800;line-height:1.25}
+.gf-warn{background:var(--gx-warnbg);border-color:color-mix(in srgb,var(--gx-warn) 30%,transparent)}.gf-warn b{color:var(--gx-warn)}
+.gf-f{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.gf-f .in{font-size:16px;min-height:46px}
+.gf-tw{overflow-x:auto}
+.gf-t{width:100%;border-collapse:collapse;font-size:.86rem}
+.gf-t th{text-align:left;font-size:.74rem;color:var(--muted);padding:7px 6px}
+.gf-t td{padding:7px 6px;border-top:1px solid var(--line)}
+.gf-t .n{text-align:right;white-space:nowrap}
+.gf-t tr.gf-x{display:none}.gf-t.gf-all tr.gf-x{display:table-row}
+.gf-brow{display:flex;align-items:center;gap:8px;font-size:.82rem;margin:6px 0}
+.gf-brow span{width:58px;color:var(--muted)}.gf-brow b{width:64px;text-align:right}
+.gf-brow>i{flex:1;height:10px;border-radius:999px;background:var(--gx-raised2);overflow:hidden;display:block}.gf-brow>i>i{display:block;height:10px;border-radius:999px;background:var(--brown)}
+.gf-line{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem;margin-top:6px}.gf-line span{color:var(--muted)}
+.gf-chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:.82rem}
+.gf-chip.on{background:var(--brown);border-color:var(--brown);color:var(--brown-ink)}
+.gf-wk{padding:9px 0;border-top:1px solid var(--line)}
+.gx-li:first-child .gf-wk{border-top:0}
+.gf-wh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gf-wh b{min-width:66px}.gf-wh .gx-mini{flex:1;margin:0}
+.gf-bars{display:grid;gap:3px;margin-top:6px}
+.gf-b{display:block;height:7px;border-radius:999px}.gf-b.g{background:color-mix(in srgb,var(--brown) 30%,var(--line))}.gf-b.a{background:var(--brown)}
+.gf-key{display:flex;gap:14px;font-size:.76rem;color:var(--muted);padding:2px 0 6px}.gf-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.gf-key i.g{background:color-mix(in srgb,var(--brown) 30%,var(--line))}.gf-key i.a{background:var(--brown)}
+.gf-cb{padding:4px 0 2px}.gf-cbh{font-size:.92rem;padding:8px 0 2px}
+.gf-cb .gx-task:first-of-type{border-top:0}
+.gf-cbtn{flex:none;margin-left:auto;min-height:38px;padding:0 13px;border-radius:999px;border:0;background:var(--brown);color:var(--brown-ink);font-weight:800;font-size:.8rem;white-space:nowrap;align-self:center}
+.gf-recap{background:linear-gradient(160deg,#5A3E12,#3A280C 60%,#261A08);color:#FFF7EA;border-radius:var(--gx-r);padding:15px;margin:0 0 10px}
+.gf-recap .k{color:#F3D9A8;font-weight:700;font-size:.78rem}.gf-recap .t{font-size:1.3rem;font-weight:800;margin:2px 0 10px}
+.gf-recap .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.gf-recap .g small{display:block;color:#F3D9A8;font-size:.76rem}.gf-recap .g b{font-size:1.1rem}
+.gf-recap button{margin-top:12px;width:100%;min-height:46px;border-radius:999px;border:0;background:#F3B54A;color:#2A1A05;font-weight:800;font-size:.88rem}
+.gf-cal{padding:12px 10px}
+.gf-mh{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}.gf-mh b{font-size:1.05rem}
+.gf-nav{width:42px;height:42px;border-radius:21px;border:0;background:var(--gx-raised);color:var(--ink);font-size:1.2rem;font-weight:800}
+.gf-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.gf-dn{text-align:center;font-size:.72rem;font-weight:700;color:var(--muted);padding-bottom:2px}
+.gf-day{min-height:52px;border-radius:12px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.gf-day.has{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.gf-day.now span{text-decoration:underline;text-underline-offset:3px}
+.gf-day.on{background:var(--brown);color:var(--brown-ink);box-shadow:none}
+.gf-day i{font-style:normal;font-size:.68rem;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--gx-tint);color:var(--brown)}
+.gf-day i.w{background:var(--gx-warnbg);color:var(--gx-warn)}.gf-day i.z{background:transparent}
+.gf-day.on i{background:var(--brown-ink);color:var(--brown)}
+.gf-tag{display:inline-flex;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-right:6px;background:var(--gx-tint);color:var(--brown)}
+.gf-tag.feed,.gf-tag.batch{background:var(--gx-raised);color:var(--gx-text2)}
+@media (min-width:900px){
+  .gf-cal{max-width:620px}
+  .gf-day{min-height:64px}
+}
+</style>
+
 </head>
 <body>
 <div id="root"><div class="loading">Loading the farm…</div></div>
@@ -838,7 +900,7 @@ function S_calc(engine, a, D) {
     c.Direction = ct ? ct.Extra : '';
   } else if (engine === 'BATCH') {
     var br = S_find(D.tabs.BREEDS || [], 'Breed', a.Breed), dt = String(date || '');
-    c.AutoBatchID = br ? (br.Code || String(br.Breed).slice(0, 3).toUpperCase()) + '-' + dt.slice(0, 4) + '-' + dt.slice(5, 7) : '';
+    c.AutoBatchID = br ? (br.Code || String(br.Breed).slice(0, 3).toUpperCase()) + '-' + dt.slice(0, 4) + '-' + dt.slice(5, 7) : (a.Breed && String(a.Breed).replace(/[^A-Za-z]/g, '') ? String(a.Breed).replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() + '-' + dt.slice(0, 4) + '-' + dt.slice(5, 7) : '');
     c.BreedSellWeek = br ? S_num(br.SellWeek) : null;
   }
   return c;
@@ -3692,6 +3754,336 @@ function gxMakeReport(period) {
 }
 
 // The page is ready: start (moved here from the end of the main block, so Home is there for the first screen).
+</script>
+<script>
+/* =====================================================================
+   FARM 20 DEC 2026 · BREEDS, PLAN A NEW BATCH, BATCH HISTORY, SUPPLIER CHECK, DAILY CARE, MONTHLY RECAP, FARM CALENDAR
+   ---------------------------------------------------------------------
+   · Breeds (More › Breeds, owner only): each breed's weekly guide and vaccines, read from the Sheet. Buttons open
+     BREEDS, BREED_WEEKS and BREED_VACCINES so the owner can type in the supplier's figures from their PDF.
+   · Plan a new batch: breed (or a new one), birds, arrival day → feed per week, vaccine days, first eggs. Saving it puts
+     the batch on the farm calendar (PLANNED_BATCHES tab) until the chicks arrive and the batch is opened.
+   · Batches › Finished shows each batch's final totals. Supplier check: each batch week by week against the guide.
+   · Home: today's care list (feed, eggs and deaths tick themselves from records; water and house checks are a tap),
+     and from the 1st to the 5th last month's recap.
+   · Alerts › Farm calendar: a month at a time, how many things are due each day.
+   · Phone first; the few laptop rules are inside @media (min-width:900px) in farm20-css.
+   ===================================================================== */
+TITLES.breeds = 'Breeds'; TITLES.breed = 'Breed guide'; TITLES.planbatch = 'Plan a new batch'; TITLES.supplier = 'Supplier check'; TITLES.calendar = 'Farm calendar';
+NEED.supplier = 'batches'; NEED.breed = 'batches';
+function gfPct(x, d) { return x == null ? '—' : (Math.round(x * 1000) / 10).toFixed(d == null ? 0 : d).replace(/\.0$/, '') + '%'; }
+function gfSigned(x) { if (x == null) return ''; var n = Math.round(x * 100); return (n > 0 ? '+' : '') + n + '%'; }
+function gfWordPill(w, extra) { if (!w || !w.word) return ''; return '<span class="gx-st ' + (w.tone === 'w' ? 'w' : w.tone === 'ok' ? 'ok' : 'n') + '">' + esc(w.word + (extra ? ' ' + extra : '')) + '</span>'; }
+function gfSheetBtn(url, label) { return url ? '<a class="gf-sbtn" href="' + esc(url) + '" target="_blank" rel="noopener"><span>' + esc(label) + '</span><span aria-hidden="true">↗</span></a>' : ''; }
+function gfErr(m, e) { m.innerHTML = '<div class="gx"><div class="gx-card">' + esc((e && e.message) || String(e)) + '</div></div>'; }
+function gfDayName(ymd) { return new Date(ymd + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); }
+function gfShort(ymd) { return new Date(ymd + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+
+// ---------- Breeds ----------
+VIEWS.breeds = function (m) {
+  if (!isAdmin()) { m.innerHTML = '<div class="gx"><div class="gx-card">Only the owner can open Breeds.</div></div>'; return; }
+  if (!ST.gfBreeds) m.innerHTML = '<div class="loading">Reading the breed guides…</div>';
+  var draw = function (R) {
+    if (ST.view !== 'breeds' || !document.body.contains(m)) return;
+    var L = R.links || {};
+    var card = function (b) {
+      var none = !b.guideWeeks;
+      return '<div class="gx-card"><div class="gx-nh"><div><b style="font-size:1.05rem">' + esc(b.name) + '</b><div class="gx-mini">' + esc([b.type, gxCount(b.batches, 'batch', 'batches') + (b.running ? ' · ' + b.running + ' running' : '')].filter(Boolean).join(' · ')) + '</div></div>' +
+        (none ? '<span class="gx-st w">No guide yet</span>' : '<span class="gx-st ok">Guide in</span>') + '</div>' +
+        (none ? '<div class="gx-mini">Add its weeks in BREED_WEEKS to get its feed plan, vaccine days and supplier check.</div>'
+          : '<div class="gx-mini">Guide for ' + b.guideWeeks + ' weeks · ' + gxCount(b.vaccines, 'vaccine') + (b.layStart ? ' · first eggs week ' + b.layStart : '') + (b.sellWeek ? ' · sell-off week ' + b.sellWeek : '') + '</div>') +
+        (b.summary ? '<div class="gf-sum"><b>Supplier check:</b> ' + esc(b.summary.text) + '</div>' : '') +
+        '<div class="gf-links"><button type="button" class="linkbtn" data-gfbreed="' + esc(b.name) + '">Open guide</button>' + (b.inList ? '' : '<span class="gx-mini">Not in the BREEDS tab yet</span>') + '</div></div>';
+    };
+    m.innerHTML = '<div class="gx">' +
+      '<div class="gx-card"><b>Type the supplier’s figures in the Sheet</b><div class="gx-mini" style="margin:2px 0 10px">Each button opens that tab, ready for you to copy the guide in from the supplier’s PDF.</div>' +
+      gfSheetBtn(L.BREEDS, 'BREEDS: names and type') + gfSheetBtn(L.BREED_WEEKS, 'BREED_WEEKS: feed week by week') + gfSheetBtn(L.BREED_VACCINES, 'BREED_VACCINES: vaccine weeks') +
+      (L.BREEDS ? '' : '<div class="gx-mini">The Sheet links show for the owner when the app is opened while signed in as the owner.</div>') + '</div>' +
+      '<button type="button" class="gx-cta" id="gfPlanNew">' + gxSvg('plus', 20) + 'Plan a new batch</button>' +
+      '<div class="gx-caps">Your breeds · ' + R.breeds.length + '</div>' +
+      (R.breeds.length ? '<div class="gx-lc2">' + R.breeds.map(card).join('') + '</div>' : '<div class="gx-card gx-mini">No breeds yet. Add one in the BREEDS tab, or type a new one when you open a batch.</div>') +
+      '<div class="gx-card" style="margin-top:6px"><b>Batch history in the Sheet</b><div class="gx-mini" style="margin:2px 0 10px">The BATCH_HISTORY tab lists every batch with the supplier’s figures against what happened. It is all formulas, so it works without the app. Refresh it after you add a column to BREED_WEEKS.</div>' +
+      '<button type="button" class="btn ghost" id="gfHist">' + (R.hasHistoryTab ? 'Refresh the BATCH_HISTORY tab' : 'Make the BATCH_HISTORY tab') + '</button>' + (L.BATCH_HISTORY ? gfSheetBtn(L.BATCH_HISTORY, 'Open BATCH_HISTORY') : '') + '</div></div>';
+    $$('[data-gfbreed]', m).forEach(function (el) { el.onclick = function () { ST.gfBreed = el.getAttribute('data-gfbreed'); go('breed', true); }; });
+    $('#gfPlanNew', m).onclick = function () { go('planbatch', true); };
+    $('#gfHist', m).onclick = function () {
+      var b = this; b.disabled = true; b.textContent = 'Making the tab…';
+      api('adminMakeBatchHistory', ST.token).then(function (r) {
+        toast('BATCH_HISTORY is ready' + (r.lay ? '' : ' (no lay column in BREED_WEEKS)')); ST.gfBreeds = null; render();
+      }).catch(function (e) { b.disabled = false; b.textContent = 'Make the BATCH_HISTORY tab'; toast((e && e.message) || String(e)); });
+    };
+  };
+  if (ST.gfBreeds) draw(ST.gfBreeds);
+  api('breedsInfo', ST.token).then(function (R) { ST.gfBreeds = R; draw(R); }).catch(function (e) { if (!ST.gfBreeds) gfErr(m, e); });
+};
+VIEWS.breed = function (m) {
+  var name = ST.gfBreed; if (!name) { go('breeds'); return; }
+  m.innerHTML = '<div class="loading">Reading the ' + esc(name) + ' guide…</div>';
+  api('breedGuide', ST.token, name).then(function (R) {
+    if (ST.view !== 'breed' || !document.body.contains(m)) return;
+    var c = R.cols || {}, S = R.summary, L = R.links || {};
+    var rows = R.weeks.map(function (w) {
+      return '<tr><td>' + w.week + '</td><td>' + esc(w.type || '—') + '</td><td class="n">' + (w.g != null ? qty(w.g) + ' g' : '—') + '</td>' + (c.lay ? '<td class="n">' + (w.lay != null ? gfPct(w.lay) : '—') + '</td>' : '') + '</tr>';
+    });
+    var vac = R.vaccines.map(function (v) { return '<div class="gx-prow"><span class="gx-st n" style="min-width:68px;text-align:center">Week ' + v.week + '</span><span class="t"><b>' + esc(v.vaccine) + '</b><small>' + esc([v.how, v.per ? v.per + ' ' + v.unit + ' per 1,000 birds' : '', v.asNeeded ? 'as needed' : '', v.notes].filter(Boolean).join(' · ')) + '</small></span></div>'; });
+    var fig = function (l, v, s, tone) { return '<div><div class="gx-mini">' + l + '</div><div class="gf-big ' + (tone || '') + '">' + v + '</div><div class="gx-mini">' + s + '</div></div>'; };
+    m.innerHTML = '<div class="gx"><div class="gx-mini" style="margin:0 2px 10px">' + esc([R.type, R.layStart ? 'first eggs week ' + R.layStart : '', R.sellWeek ? 'sell-off week ' + R.sellWeek : ''].filter(Boolean).join(' · ')) + '</div>' +
+      (S ? '<div class="gx-card gf-edge"><b>Supplier check across ' + gxCount(S.batches, 'batch', 'batches') + '</b><div class="gf-3">' +
+        (S.feed ? fig('Feed', S.feed.w.word === 'Close' ? 'Close' : gfSigned(S.feed.w.diff), S.feed.w.word === 'Close' ? 'close to guide' : (S.feed.w.diff > 0 ? 'above guide' : 'below guide'), S.feed.w.tone === 'w' ? 'w' : '') : '') +
+        (S.lay ? fig('Lay', (S.lay.act - S.lay.guide > 0 ? '+' : '−') + Math.abs(Math.round((S.lay.act - S.lay.guide) * 100)), 'points', S.lay.w.tone === 'w' ? 'w' : '') : '') +
+        (S.deaths ? fig('Deaths', esc(S.deaths.w.word), S.deaths.w.word === 'Close' ? 'to the guide' : 'the guide', S.deaths.w.tone === 'w' ? 'w' : '') : '') + '</div>' +
+        '<div class="gx-mini" style="margin-top:8px">' + esc(S.text.charAt(0).toUpperCase() + S.text.slice(1)) + '</div></div>' : '') +
+      '<div class="gx-caps">Feed' + (c.lay ? ' and lay' : '') + ', from the supplier guide</div>' +
+      (rows.length ? '<div class="gx-card" style="padding:6px 10px"><div class="gf-tw"><table class="gf-t"><thead><tr><th>Week</th><th>Feed</th><th class="n">Per bird a day</th>' + (c.lay ? '<th class="n">Lay</th>' : '') + '</tr></thead><tbody>' +
+        rows.map(function (r, i) { return i >= 12 ? r.replace('<tr>', '<tr class="gf-x">') : r; }).join('') + '</tbody></table></div>' +
+        (rows.length > 12 ? '<button type="button" class="gx-more" id="gfAllW">Show all ' + rows.length + ' weeks</button>' : '') + '</div>'
+        : '<div class="gx-card gx-mini">No weeks for ' + esc(name) + ' in BREED_WEEKS yet.</div>') +
+      '<div class="gx-caps">Vaccines</div>' + (vac.length ? '<div class="gx-card">' + gxList(vac, 5, 'vaccines') + '</div>' : '<div class="gx-card gx-mini">No vaccines for ' + esc(name) + ' in BREED_VACCINES yet.</div>') +
+      (L.BREED_WEEKS ? gfSheetBtn(L.BREED_WEEKS, 'Change the weeks in the Sheet') + gfSheetBtn(L.BREED_VACCINES, 'Change the vaccines in the Sheet') : '') + '</div>';
+    var aw = $('#gfAllW', m); if (aw) aw.onclick = function () { var t = $('.gf-t', m), open = t.classList.toggle('gf-all'); aw.textContent = open ? 'Show fewer' : 'Show all ' + rows.length + ' weeks'; };
+  }).catch(function (e) { gfErr(m, e); });
+};
+
+// ---------- Plan a new batch ----------
+VIEWS.planbatch = function (m) {
+  if (!isAdmin()) { m.innerHTML = '<div class="gx"><div class="gx-card">Only the owner can plan a batch.</div></div>'; return; }
+  var P = ST.gfPlan = ST.gfPlan || { breed: '', birds: 500, arrive: addDays(ST.boot.D.today, 14), sellWeek: '' };
+  var breeds = (ST.boot.D.tabs.BREEDS || []).filter(function (b) { return b.Breed && !S_eq(b.Active, 'No'); }).map(function (b) { return b.Breed; });
+  if (!P.breed && breeds.length) P.breed = breeds[0];
+  var isNew = P.breed && breeds.map(S_low).indexOf(S_low(P.breed)) < 0;
+  m.innerHTML = '<div class="gx"><div class="gx-card"><div class="gf-2">' +
+    '<label class="gf-f">Breed<select class="in" id="gpB">' + breeds.map(function (b) { return '<option' + (S_eq(b, P.breed) ? ' selected' : '') + '>' + esc(b) + '</option>'; }).join('') + '<option value="__new"' + (isNew ? ' selected' : '') + '>+ Add a new breed…</option></select></label>' +
+    '<label class="gf-f">Birds<input class="in" id="gpN" type="number" min="1" inputmode="numeric" value="' + esc(P.birds) + '"></label>' +
+    '<label class="gf-f" id="gpNewW"' + (isNew ? '' : ' hidden') + ' style="grid-column:1/-1">New breed name<input class="in" id="gpNew" value="' + esc(isNew ? P.breed : '') + '" placeholder="Type the breed"></label>' +
+    '<label class="gf-f">Chicks arrive<input class="in" id="gpD" type="date" value="' + esc(P.arrive) + '"></label>' +
+    '<label class="gf-f">Sell-off week<input class="in" id="gpS" type="number" min="1" inputmode="numeric" value="' + esc(P.sellWeek) + '" placeholder="the breed’s"></label>' +
+    '</div></div><div id="gpOut"><div class="loading">Working it out…</div></div></div>';
+  var t = null, read = function () {
+    var sel = $('#gpB', m).value, nw = $('#gpNewW', m);
+    nw.hidden = sel !== '__new';
+    P.breed = sel === '__new' ? $('#gpNew', m).value.trim() : sel; P.birds = $('#gpN', m).value; P.arrive = $('#gpD', m).value; P.sellWeek = $('#gpS', m).value;
+  };
+  var calc = function () {
+    read(); var out = $('#gpOut', m);
+    if (!P.breed) { out.innerHTML = '<div class="gx-card gx-mini">Type the new breed’s name.</div>'; return; }
+    api('planNewBatch', ST.token, { breed: P.breed, birds: P.birds, arrive: P.arrive, sellWeek: P.sellWeek }).then(function (R) {
+      if (ST.view !== 'planbatch' || !document.body.contains(m)) return; drawOut(R);
+    }).catch(function (e) { out.innerHTML = '<div class="gx-card">' + esc((e && e.message) || String(e)) + '</div>'; });
+  };
+  var drawOut = function (R) {
+    var out = $('#gpOut', m), h = '';
+    if (!R.hasGuide) h += '<div class="gx-card gf-warn"><b>' + esc(R.breed) + ' has no weekly guide yet</b><div style="font-size:.86rem;margin:4px 0 10px">Until its weeks are in, there is no feed plan, no vaccine days and no supplier check. You can still save the plan.</div>' +
+      gfSheetBtn((R.links || {}).BREED_WEEKS, 'Open BREED_WEEKS in the Sheet') + gfSheetBtn((R.links || {}).BREED_VACCINES, 'Open BREED_VACCINES in the Sheet') + '</div>';
+    else {
+      var f8 = R.weeks.filter(function (w) { return w.week <= 8; }), mx = Math.max.apply(null, f8.map(function (w) { return w.bags; }).concat([1]));
+      h += '<div class="gx-caps">From the ' + esc(R.breed) + ' guide</div><div class="gx-card"><div class="gx-nh"><b>Feed, first 8 weeks</b><b>' + qty(Math.ceil(R.first8Bags)) + ' bags</b></div><div class="gx-mini">' + R.bagKg + ' kg bags, for ' + qty(R.birds) + ' chicks · about ' + qty(Math.ceil(R.totalBags)) + ' bags to sell-off' + (R.sellWeek ? ' (week ' + R.sellWeek + ')' : '') + '</div>' +
+        f8.map(function (w) { return '<div class="gf-brow"><span>Week ' + w.week + '</span><i><i style="width:' + Math.round(w.bags / mx * 100) + '%"></i></i><b>' + qty(Math.round(w.bags * 10) / 10) + ' bags</b></div>'; }).join('') +
+        (R.feedChanges.length ? '<div class="gx-mini" style="margin-top:8px">Feed changes: ' + esc(R.feedChanges.map(function (c) { return c.to + ' from ' + gfShort(c.date) + ' (week ' + c.week + ')'; }).join(' · ')) + '</div>' : '') + '</div>';
+      if (R.vaccines.length) h += '<div class="gx-card"><b>Vaccine days</b>' + gxList(R.vaccines.map(function (v) { return '<div class="gx-prow"><span class="gx-st n" style="min-width:92px;text-align:center">' + esc(gfShort(v.date)) + '</span><span class="t"><b>' + esc(v.vaccine) + '</b><small>Week ' + v.week + (v.how ? ' · ' + esc(v.how) : '') + '</small></span></div>'; }), 4, 'vaccines') + '</div>';
+      if (R.firstEggs || R.peak) h += '<div class="gx-card"><div class="gf-2">' + (R.firstEggs ? '<div><div class="gx-mini">First eggs</div><div class="gf-big">About ' + esc(new Date(R.firstEggs.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</div><div class="gx-mini">week ' + R.firstEggs.week + '</div></div>' : '') +
+        (R.peak ? '<div><div class="gx-mini">Eggs a day at peak</div><div class="gf-big">About ' + qty(R.peak.eggsDay) + '</div><div class="gx-mini">weeks ' + R.peak.from + (R.peak.to !== R.peak.from ? ' to ' + R.peak.to : '') + '</div></div>' : '') + '</div></div>';
+    }
+    h += '<button type="button" class="gx-cta" id="gpSave">Save this plan</button><div class="gx-mini" style="text-align:center;margin:-2px 0 10px">It goes on the farm calendar. When the chicks arrive, open the batch with the same code' + (R.breed ? '' : '') + ' and its plan is saved for the batch review.</div>';
+    if (R.planned && R.planned.length) h += '<div class="gx-caps">Planned batches · ' + R.planned.length + '</div><div class="gx-card">' + R.planned.map(function (p) {
+      return '<div class="gx-prow"><span class="t"><b>' + esc(p.batch) + ' · ' + esc(p.breed) + '</b><small>' + qty(p.birds) + ' birds · arrive ' + esc(gfShort(p.arrive)) + '</small></span><button type="button" class="linkbtn" data-gpcan="' + esc(p.planId) + '">Cancel</button></div>';
+    }).join('') + '</div>';
+    out.innerHTML = h;
+    $('#gpSave', m).onclick = function () {
+      var b = this; b.disabled = true;
+      api('savePlannedBatch', ST.token, { breed: P.breed, birds: P.birds, arrive: P.arrive, sellWeek: P.sellWeek }).then(function (r) { toast(r.message); ST.gfCal = null; ST.gfBreeds = null; refreshBoot().catch(function () { }); calc(); }).catch(function (e) { b.disabled = false; toast((e && e.message) || String(e)); });
+    };
+    $$('[data-gpcan]', m).forEach(function (el) { el.onclick = function () { api('cancelPlannedBatch', ST.token, el.getAttribute('data-gpcan')).then(function () { toast('Plan cancelled'); ST.gfCal = null; calc(); }).catch(function (e) { toast((e && e.message) || String(e)); }); }; });
+  };
+  ['#gpB', '#gpN', '#gpD', '#gpS', '#gpNew'].forEach(function (s) { var el = $(s, m); el.onchange = calc; el.oninput = function () { clearTimeout(t); t = setTimeout(calc, 600); }; });
+  calc();
+};
+
+// ---------- Batches: finished batches get their totals, every batch its supplier check ----------
+(function () {
+  var fb = VIEWS.batches;
+  VIEWS.batches = function (m) {
+    fb(m);
+    var add = function (H) {
+      if (ST.view !== 'batches' || !document.body.contains(m)) return;
+      (H.batches || []).forEach(function (b) {
+        var el = $('[data-b="' + (window.CSS && CSS.escape ? CSS.escape(b.id) : b.id) + '"]', m); if (!el || el.getAttribute('data-gf')) return; el.setAttribute('data-gf', '1');
+        var c = b.check, t = b.totals, h = '';
+        if (c && c.hasGuide && c.feed) h += '<div class="gf-line"><span>Supplier check</span><b>' + esc(c.head) + '</b></div>';
+        else if (c && !c.hasGuide) h += '<div class="gf-line"><span>Supplier check</span><b>' + esc(b.breed || 'This breed') + ' has no weekly guide yet</b></div>';
+        if (!b.active && t && !t.eggs && !t.birdsSold && !t.sales && !t.feedKg) h += '<div class="gx-mini" style="margin-top:4px">No records for this batch in the app (it ended before records started).</div>';
+        else if (!b.active && t) h += '<div class="gx-mini" style="margin-top:4px">Final: ' + esc([t.eggs ? qty(t.eggs) + ' good eggs' : '', t.birdsSold ? qty(t.birdsSold) + ' birds sold' : '', t.sales != null ? 'sales ' + money(t.sales) : '', t.profit != null ? (t.profit >= 0 ? 'profit ' : 'loss ') + money(Math.abs(t.profit)) : ''].filter(Boolean).join(' · ') || 'no records') + '</div>';
+        if (h) el.insertAdjacentHTML('beforeend', h);
+      });
+      var box = $('.gx', m);
+      if (box && !$('#gfSup', m)) box.insertAdjacentHTML('beforeend', '<button type="button" class="gx-card" id="gfSup" style="display:block;width:100%;text-align:left;color:var(--ink)"><b>Supplier check</b><div class="gx-mini">Each batch week by week against its breed guide: feed, lay and deaths.</div></button>');
+      var s = $('#gfSup', m); if (s) s.onclick = function () { go('supplier', true); };
+    };
+    // the batch cards are drawn once the books arrive, so look for them a few times
+    var n = 0, iv = setInterval(function () { if (++n > 20 || ST.view !== 'batches') { clearInterval(iv); return; } if (ST.gfHist && $('[data-b]', m)) { add(ST.gfHist); } }, 300);
+    api('batchHistory', ST.token).then(function (H) { ST.gfHist = H; if ($('[data-b]', m)) add(H); }).catch(function () { });
+  };
+  var fv = VIEWS.batch;
+  VIEWS.batch = function (m) {
+    fv(m); if (ST.view !== 'batch' || !can('batches')) return;
+    var r = $('#gxRev', m), html = '<button type="button" class="gx-card" id="gfSup1" style="display:block;width:100%;text-align:left;color:var(--ink);margin-bottom:12px"><b>Supplier check</b><div class="gx-mini">This batch against its breed guide, week by week.</div></button>';
+    if (r) r.insertAdjacentHTML('afterend', html); else m.insertAdjacentHTML('afterbegin', html);
+    $('#gfSup1', m).onclick = function () { ST.gfSupId = ST.batchId; go('supplier', true); };
+  };
+})();
+
+// ---------- Supplier check ----------
+VIEWS.supplier = function (m) {
+  m.innerHTML = '<div class="loading">Comparing with the breed guide…</div>';
+  var tab = ST.gfSupTab || 0;
+  api('supplierCheck', ST.token, ST.gfSupId || '').then(function (R) {
+    if (ST.view !== 'supplier' || !document.body.contains(m)) return;
+    if (R.none) { m.innerHTML = '<div class="gx"><div class="gx-card gx-mini">No batch yet.</div></div>'; return; }
+    ST.gfSupId = R.batch;
+    var chips = '<div class="gx-hs" style="margin-bottom:10px">' + R.batches.map(function (b) { return '<button type="button" class="gf-chip' + (b.id === R.batch ? ' on' : '') + '" data-gfsup="' + esc(b.id) + '">' + esc(b.id) + (b.active ? '' : ' · finished') + '</button>'; }).join('') + '</div>';
+    var fig = function (l, v, s, tone) { return '<div><div class="gx-mini">' + l + '</div><div class="gf-big ' + (tone || '') + '">' + v + '</div><div class="gx-mini">' + s + '</div></div>'; };
+    var h = '<div class="gx">' + chips + '<div class="gx-mini" style="margin:0 2px 8px">' + esc(R.breed) + ' · week ' + R.weekNow + (R.recWeek > 1 ? ' · records from week ' + R.recWeek : '') + (R.closed ? ' · finished' : '') + '</div>';
+    h += '<div class="gx-card gf-edge"><div class="gf-head">' + esc(R.head) + '</div>' +
+      (R.feed ? '<div class="gx-mini" style="margin-top:4px">Over ' + gxCount(R.feed.weeks, 'week') + ' with feed records. Close means within ' + Math.round(R.near * 100) + '% of the guide.</div>' : '') +
+      '<div class="gf-3">' + fig('Feed a day', R.feed ? qty(Math.round(R.feed.act)) + ' g' : '—', R.feed ? 'guide ' + qty(Math.round(R.feed.guide)) + ' g' : 'no records', R.feed && R.feed.w.tone === 'w' ? 'w' : '') +
+      (R.layer ? fig('Lay', R.lay ? gfPct(R.lay.act) : '—', R.lay ? 'guide ' + gfPct(R.lay.guide) : (R.cols.lay ? 'no records' : 'no lay column'), R.lay && R.lay.w.tone === 'w' ? 'w' : '') : '') +
+      fig('Deaths', R.deaths.act != null ? gfPct(R.deaths.act, 1) : '—', R.deaths.guide != null ? 'guide ' + gfPct(R.deaths.guide, 1) : (R.cols.mort ? '' : 'no deaths column'), R.deaths.w.tone === 'w' ? 'w' : '') + '</div></div>';
+    if (!R.hasGuide) h += '<div class="gx-card gf-warn"><b>' + esc(R.breed) + ' has no weekly guide yet</b><div style="font-size:.86rem;margin-top:4px">' + (isAdmin() ? 'Add its weeks in BREED_WEEKS (More › Breeds has the button).' : 'The owner can add its weeks in the Sheet.') + '</div></div>';
+    var tabs = ['Feed'].concat(R.layer ? ['Lay'] : []).concat(['Deaths']); if (tab >= tabs.length) tab = 0;
+    h += gxIsg(tabs, tab, 'gfst');
+    var which = tabs[tab], rows = (R.weeks || []).map(function (w) {
+      var g, a, word, unit, mx;
+      if (which === 'Feed') { g = w.gGuide; a = w.g; word = w.gWord; unit = function (x) { return x == null ? '—' : qty(Math.round(x)) + ' g'; }; mx = 160; }
+      else if (which === 'Lay') { g = w.layGuide; a = w.lay; word = w.layWord; unit = function (x) { return x == null ? '—' : gfPct(x); }; mx = 1; }
+      else { g = null; a = w.deathPct; word = null; unit = function (x) { return x == null ? '—' : gfPct(x, 2); }; mx = Math.max(0.01, a || 0); }
+      var bar = function (v, cls) { return v == null ? '' : '<span class="gf-b ' + cls + '" style="width:' + Math.min(100, Math.round(v / mx * 100)) + '%"></span>'; };
+      return '<div class="gf-wk"><div class="gf-wh"><b>Week ' + w.week + '</b><span class="gx-mini">' + (which === 'Deaths' ? (w.hasProd ? w.deaths + ' died · ' + unit(a) : 'no production record') : 'guide ' + unit(g) + ' · yours ' + unit(a)) + '</span>' + (word ? gfWordPill(word, word.diff != null && word.word !== 'Close' ? gfSigned(word.diff) : '') : '') + '</div>' +
+        (which === 'Deaths' ? '' : '<div class="gf-bars">' + bar(g, 'g') + bar(a, 'a') + '</div>') + '</div>';
+    });
+    h += '<div class="gx-card">' + (which === 'Deaths' ? '' : '<div class="gf-key"><span><i class="g"></i>Guide</span><span><i class="a"></i>Your birds</span></div>') +
+      (rows.length ? gxList(rows, 6, 'weeks') : '<div class="gx-mini">No weeks with records yet.</div>') + '</div></div>';
+    m.innerHTML = h;
+    $$('[data-gfsup]', m).forEach(function (el) { el.onclick = function () { ST.gfSupId = el.getAttribute('data-gfsup'); render(); }; });
+    $$('[data-gfst]', m).forEach(function (el) { el.onclick = function () { ST.gfSupTab = +el.getAttribute('data-gfst'); render(); }; });
+  }).catch(function (e) { gfErr(m, e); });
+};
+
+// ---------- Home: daily care list and the monthly recap ----------
+function gfCareHtml(C) {
+  if (!C || !C.batches || !C.batches.length) return '';
+  var blk = function (b) {
+    return '<div class="gf-cb"><div class="gf-cbh"><b>' + esc(b.id) + (b.pen ? ' · ' + esc(b.pen) : '') + '</b></div>' + b.jobs.map(function (j) {
+      var who = j.done ? (j.kind === 'tap' ? esc(nameYou(j.by)) + ' ticked it' : esc(nameYou(j.by)) + ' recorded it') + (j.at ? ' · ' + esc(j.at) : '') : (j.sub ? esc(j.sub) : j.kind === 'tap' ? 'Not done yet' : 'Not recorded yet');
+      var btn = '';
+      if (!j.done && j.kind === 'tap') btn = '<button type="button" class="gf-cbtn" data-gfcare="' + esc(b.id) + '" data-job="' + esc(j.job) + '">Done</button>';
+      else if (j.done && j.kind === 'tap' && (j.mine || isAdmin())) btn = '<button type="button" class="linkbtn" data-gfundo="' + esc(b.id) + '" data-job="' + esc(j.job) + '">Undo</button>';
+      else if (!j.done && j.form && formDef(j.form)) btn = '<button type="button" class="gf-cbtn" data-gfrec="' + esc(j.form) + '" data-pre="' + esc(JSON.stringify(j.prefill || {})) + '">Record</button>';
+      return '<div class="gx-task' + (j.done ? ' done' : '') + '"><span class="gx-box' + (j.done ? ' on' : j.late ? ' r' : '') + '">' + (j.done ? '✓' : '') + '</span><span class="t"><b>' + esc(j.label) + '</b><small>' + who + '</small></span>' + btn + '</div>';
+    }).join('') + '</div>';
+  };
+  var pct = C.total ? Math.round(C.done / C.total * 100) : 0;
+  return '<div class="gx-card"><div class="gx-nh"><b>Today’s care</b><span class="gx-st ' + (C.done >= C.total ? 'ok' : 'w') + '">' + C.done + ' of ' + C.total + ' done</span></div><div class="gx-bar"><i style="width:' + pct + '%"></i></div>' +
+    gxList(C.batches.map(blk), 2, 'batches') + '<div class="gx-mini" style="margin-top:6px">Feed, eggs and deaths tick themselves when someone records them. Water and house checks are a tap.</div></div>';
+}
+function gfRecapHtml(R) {
+  if (!R) return '';
+  var nm = new Date(R.ym + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'long' }), cell = function (l, v) { return '<div><small>' + l + '</small><b>' + v + '</b></div>'; };
+  return '<div class="gf-recap"><small class="k">Last month</small><div class="t">' + esc(nm) + ' at a glance</div><div class="g">' + cell('Sales', money(R.sales)) + cell('Costs', money(R.costs)) + cell('Good eggs', qty(R.eggs)) + cell('Owed to you', money(R.owed)) + '</div>' +
+    (can('dash') ? '<button type="button" data-gfrep="' + esc(R.ym) + '">Open the ' + esc(nm) + ' report (PDF)</button>' : '') + '</div>';
+}
+(function () {
+  var fh = gxHomeHtml;
+  gxHomeHtml = function (H) {
+    var h = fh(H), side = gxSide().key, care = (side === 'biz' || side === 'prod' || side === 'health' || side === 'today' || !/money|sales|store/.test(side)) ? gfCareHtml(H.care) : '', rec = (side === 'biz' || side === 'money' || side === 'sales') ? gfRecapHtml(H.recap) : '';
+    if (rec) h = h.replace('<div class="gx-cols">', rec + '<div class="gx-cols">');
+    if (care) { var i = h.indexOf('</div><div class="gx-c2">'); if (i > 0) h = h.slice(0, i) + '<div style="order:2">' + care + '</div>' + h.slice(i); else h = h.replace(/<\/div>$/, care + '</div>'); }
+    return h;
+  };
+  var fb = gxBind;
+  gxBind = function (m) {
+    fb(m);
+    var redraw = function (C) { if (ST.home) ST.home.care = C; if (ST.view === 'start' && !$('.sheet')) { var mm = $('#vbody'); if (mm) VIEWS.start(mm); } };
+    $$('[data-gfcare]', m).forEach(function (el) { el.onclick = function () { el.disabled = true; api('careTap', ST.token, el.getAttribute('data-gfcare'), el.getAttribute('data-job'), false).then(redraw).catch(function (e) { el.disabled = false; toast((e && e.message) || String(e)); }); }; });
+    $$('[data-gfundo]', m).forEach(function (el) { el.onclick = function () { el.disabled = true; api('careTap', ST.token, el.getAttribute('data-gfundo'), el.getAttribute('data-job'), true).then(redraw).catch(function (e) { el.disabled = false; toast((e && e.message) || String(e)); }); }; });
+    $$('[data-gfrec]', m).forEach(function (el) { el.onclick = function () { var p = {}; try { p = JSON.parse(el.getAttribute('data-pre') || '{}'); } catch (e) { } openForm(el.getAttribute('data-gfrec'), p); }; });
+    $$('[data-gfrep]', m).forEach(function (el) { el.onclick = function () { ST.gxRepKind = 0; ST.gxRepMonth = el.getAttribute('data-gfrep'); go('reports', true); }; });
+  };
+})();
+
+// ---------- Farm calendar ----------
+VIEWS.calendar = function (m) {
+  var today = ST.boot.D.today, ym = ST.gfCalYm || today.slice(0, 7), mode = ST.gfCalMode || 0;
+  var draw = function (R) {
+    if (ST.view !== 'calendar' || !document.body.contains(m)) return;
+    var first = new Date(ym + '-01T12:00:00'), lead = (first.getDay() + 6) % 7, last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    var sel = ST.gfCalDay && ST.gfCalDay.slice(0, 7) === ym ? ST.gfCalDay : (today.slice(0, 7) === ym ? today : null);
+    if (!sel) { var ks = Object.keys(R.days).sort(); sel = ks[0] || ym + '-01'; }
+    var ev = function (e) {
+      var tag = e.kind === 'vaccine' ? 'Vaccine' : e.kind === 'feed' ? 'Feed change' : 'Batch';
+      var state = e.done ? '<span class="gx-st ok">Given</span>' : e.late ? '<span class="gx-st w">Late</span>' : e.planned ? '<span class="gx-st n">Planned</span>' : '';
+      var btn = !e.done && e.form && formDef(e.form) ? '<button type="button" class="gf-cbtn" data-gfrec="' + esc(e.form) + '" data-pre="' + esc(JSON.stringify(e.prefill || {})) + '">Record</button>' : '';
+      return '<div class="gx-prow"><span class="t"><span class="gf-tag ' + e.kind + '">' + tag + '</span>' + state + '<b style="margin-top:4px">' + esc(e.title) + '</b><small>' + esc(e.sub || '') + '</small></span>' + btn + '</div>';
+    };
+    var cells = '';
+    for (var i = 0; i < lead; i++) cells += '<span></span>';
+    for (var d = 1; d <= last; d++) {
+      var k = ym + '-' + ('0' + d).slice(-2), n = (R.days[k] || []).length, late = (R.days[k] || []).some(function (e) { return e.late; });
+      cells += '<button type="button" class="gf-day' + (k === sel ? ' on' : '') + (k === today ? ' now' : '') + (n ? ' has' : '') + '" data-gfday="' + k + '" aria-label="' + esc(gfDayName(k)) + ', ' + gxCount(n, 'thing') + '"><span>' + d + '</span>' + (n ? '<i class="' + (late ? 'w' : '') + '">' + n + '</i>' : '<i class="z"></i>') + '</button>';
+    }
+    var prev = prAddMonthsC(ym, -1), next = prAddMonthsC(ym, 1), dayEv = R.days[sel] || [];
+    var h = '<div class="gx">' + gxIsg(['Month', 'List'], mode, 'gfcm');
+    if (mode === 0) {
+      h += '<div class="gx-card gf-cal"><div class="gf-mh"><button type="button" class="gf-nav" data-gfym="' + prev + '" aria-label="' + esc(gxMonthName(prev)) + '">‹</button><b>' + esc(gxMonthName(ym)) + '</b><button type="button" class="gf-nav" data-gfym="' + next + '" aria-label="' + esc(gxMonthName(next)) + '">›</button></div>' +
+        '<div class="gf-grid">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (x) { return '<span class="gf-dn">' + x + '</span>'; }).join('') + cells + '</div>' +
+        '<div class="gx-mini" style="margin:10px 2px 0">The number is how many things are due that day. Daily care isn’t counted here: it’s on Home every day.</div></div>' +
+        '<div class="gx-caps">' + esc(gfDayName(sel)) + ' · ' + gxCount(dayEv.length, 'thing') + '</div>' + (dayEv.length ? '<div class="gx-card">' + dayEv.map(ev).join('') + '</div>' : '<div class="gx-card gx-mini">Nothing due that day.</div>');
+    } else {
+      var keys = Object.keys(R.days).sort();
+      h += '<div class="gf-mh" style="margin:0 2px 8px"><button type="button" class="gf-nav" data-gfym="' + prev + '" aria-label="' + esc(gxMonthName(prev)) + '">‹</button><b>' + esc(gxMonthName(ym)) + '</b><button type="button" class="gf-nav" data-gfym="' + next + '" aria-label="' + esc(gxMonthName(next)) + '">›</button></div>' +
+        (keys.length ? keys.map(function (k) { return '<div class="gx-caps">' + esc(gfDayName(k)) + '</div><div class="gx-card">' + R.days[k].map(ev).join('') + '</div>'; }).join('') : '<div class="gx-card gx-mini">Nothing due this month.</div>');
+    }
+    h += '<div class="gx-mini" style="margin:6px 2px 0">Vaccine days fill in by themselves from the breed guide when you open or plan a batch.' + (isAdmin() ? ' <button type="button" class="linkbtn" data-gfgo="planbatch">Plan a new batch</button>' : '') + '</div></div>';
+    m.innerHTML = h;
+    $$('[data-gfday]', m).forEach(function (el) { el.onclick = function () { ST.gfCalDay = el.getAttribute('data-gfday'); draw(R); }; });
+    $$('[data-gfym]', m).forEach(function (el) { el.onclick = function () { ST.gfCalYm = el.getAttribute('data-gfym'); ST.gfCalDay = null; ST.gfCal = null; render(); }; });
+    $$('[data-gfcm]', m).forEach(function (el) { el.onclick = function () { ST.gfCalMode = +el.getAttribute('data-gfcm'); draw(R); }; });
+    $$('[data-gfgo]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-gfgo'), true); }; });
+    $$('[data-gfrec]', m).forEach(function (el) { el.onclick = function () { var p = {}; try { p = JSON.parse(el.getAttribute('data-pre') || '{}'); } catch (e) { } openForm(el.getAttribute('data-gfrec'), p); }; });
+  };
+  if (ST.gfCal && ST.gfCal.ym === ym) draw(ST.gfCal); else m.innerHTML = '<div class="loading">Finding what is due…</div>';
+  api('farmCalendar', ST.token, ym).then(function (R) { ST.gfCal = R; draw(R); }).catch(function (e) { if (!ST.gfCal) gfErr(m, e); });
+};
+function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1 + n; y += Math.floor(mo / 12); mo = ((mo % 12) + 12) % 12; return y + '-' + ('0' + (mo + 1)).slice(-2); }
+
+// ---------- links to the new screens: Alerts, More, You, the Health side, reports ----------
+(function () {
+  var fa = VIEWS.alerts;
+  VIEWS.alerts = function (m) {
+    fa(m);
+    var v = $('[data-gxgo="vaccines"]', m);
+    if (v && !$('[data-gxgo="calendar"]', m)) { v.insertAdjacentHTML('beforebegin', gxMrow('data-gxgo="calendar"', 'syringe', 'Farm calendar', 'A month at a time: vaccines, feed changes, arrivals')); var c = $('[data-gxgo="calendar"]', m); c.onclick = function () { go('calendar', true); }; }
+  };
+  var fm = VIEWS.more;
+  VIEWS.more = function (m) {
+    fm(m);
+    var card = $('[data-go3="plan"]', m); if (!card || $('[data-go3="breeds"]', m)) return;
+    var rows = [['calendar', 'syringe', 'Farm calendar', 'What is due each day: vaccines, feed changes, arrivals'], ['supplier', 'chart', 'Supplier check', 'Each batch against its breed guide']];
+    if (isAdmin()) rows = [['breeds', 'hen', 'Breeds', 'Supplier guides, vaccines, open them in the Sheet'], ['planbatch', 'plus', 'Plan a new batch', 'Feed, vaccine days and first eggs before the chicks arrive']].concat(rows);
+    card.insertAdjacentHTML('afterend', rows.map(function (r) { return '<button class="li" data-go3="' + r[0] + '"><span class="lic">' + icon(r[1]) + '</span><div class="t"><b>' + r[2] + '</b><div class="small muted">' + r[3] + '</div></div><span class="chev">›</span></button>'; }).join(''));
+    $$('[data-go3]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go3'), true); }; });
+  };
+  var fy = VIEWS.account;
+  VIEWS.account = function (m) {
+    fy(m);
+    if ($('[data-gfcal]', m)) return;
+    var card = $('[data-findhide] .card', m) || $('.card', m); if (!card) return;
+    card.insertAdjacentHTML('afterend', '<div class="card list" data-gfcal="1"><button class="li" data-go4="calendar"><div class="t"><b>Farm calendar</b><div class="small muted">What is due each day</div></div><span class="chev">›</span></button>' +
+      (can('batches') ? '<button class="li" data-go4="supplier"><div class="t"><b>Supplier check</b><div class="small muted">Each batch against its breed guide</div></div><span class="chev">›</span></button>' : '') + '</div>');
+    $$('[data-go4]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go4'), true); }; });
+  };
+})();
+</script>
+
+<script>
 start();
 </script>
 </body>
