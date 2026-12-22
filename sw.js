@@ -11,6 +11,8 @@
  *    If anything goes wrong, it simply asks the internet. Nothing can leave the page waiting for ever.
  *
  *  - 19 Dec 2026 (home): new VERSION so phones take the new Home, views by role, batch review and reports.
+ *  - 22 Dec 2026 (broilers): new VERSION so phones take recipes by the batch, broilers, Money spent and the Guide.
+ *  - 22 Dec 2026 (typenew): new VERSION so phones take type-a-new-name, How much did they pay? and Make feed.
  *  - 20 Dec 2026 (record): new VERSION so phones take the simpler Record screen and the short-step forms.
  *  - 20 Dec 2026 (breeds): new VERSION so phones take Breeds, the supplier check, daily care, the monthly recap and the farm calendar.
  *  - 18 Dec 2026 (amber): new VERSION so phones take the amber look and the vaccine calendar; help page in amber.
@@ -20,7 +22,7 @@
  * ▶ CHANGE THIS NAME EVERY TIME YOU UPLOAD A NEW VERSION (any new text works, e.g. add the date).
  *   Phones then throw away the old saved copy and take the new one.
  */
-const VERSION = 'genetfarms-2026-12-20-breeds';
+const VERSION = 'genetfarms-2026-12-22-broilers';
 
 const CACHE = 'genetos-app-' + VERSION;
 const STORE_WAIT = 2000;      // longest wait for the phone's saved copy

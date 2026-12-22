@@ -7,7 +7,7 @@
 /* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
    connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
    on its own even when GitHub is down. On GitHub, everything runs as before. */
-window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-20 RECORD';
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-22 RECIPES BROILERS';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 if (window.__IN_GAS) document.write('<base target="_top">');
 </script>
@@ -648,6 +648,28 @@ body{background-image:radial-gradient(600px 240px at 50% -120px,color-mix(in srg
   .rc-main #fields.card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
   .rc-main #fields .rc-tuckh,.rc-main #fields .fld.auto,.rc-main #fields .fld:has(textarea){grid-column:1/-1}
   .rc-main .rc-nav{max-width:420px;margin-left:auto}
+}
+</style>
+
+<style id="farm22c-css">
+/* RECIPES, BROILERS, MONEY SPENT, GUIDE · 22 Dec 2026 (later). Phone first; the laptop rules are only inside the 900px block. */
+.rc-spend{display:flex;flex-direction:column;gap:8px;margin:2px 0 10px 50px}
+.rc-sp{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card,transparent);color:var(--ink);font:inherit;cursor:pointer}
+.rc-sp b{font-size:.98rem}.rc-sp span{font-size:.8rem;color:var(--muted);line-height:1.35}.rc-sp.on{border-color:var(--brown);background:var(--hay-soft)}
+.gf-mix .gf-mixh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.gf-mix .gf-mixh span{font-weight:700}
+.gf-mixr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.gf-mixr .n,.gf-mixr .q{display:flex;flex-direction:column;gap:2px}.gf-mixr .q{text-align:right;flex:0 0 auto}
+.gf-mixr small{font-size:.74rem;color:var(--muted)}.gf-mixr.short .q b{color:var(--bad,#b3261e)}
+.gf-figs{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:10px 0 4px}
+.gf-bbtn{display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.gf-brow>i{position:relative}.gf-brow>i>em{position:absolute;top:-2px;width:2px;height:14px;background:var(--ink);opacity:.7}
+.gf-recl{display:grid;grid-template-columns:1fr 84px 36px;gap:8px;align-items:center;margin-bottom:8px}
+.gf-recl .in{font-size:16px;min-height:44px}
+.gf-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.gf-guide p{font-size:.88rem;line-height:1.5;margin:8px 0 0}.gf-guide ol{font-size:.88rem;line-height:1.5;margin:8px 0 0;padding-left:20px}.gf-guide li{margin:4px 0}
+@media (min-width:900px){
+  .gf-figs{grid-template-columns:repeat(4,1fr)}
+  .rc-spend{flex-direction:row}.rc-sp{flex:1}
 }
 </style>
 
@@ -1360,7 +1382,7 @@ function fieldHtml(x, R, F) {
       var known = S_eq(v, '') || o.opts.some(function (p) { return S_eq(p.value, v); });
       inner = '<input class="in" id="' + id + '" list="dl_' + esc(key) + '" data-type="' + esc(key) + '" value="' + esc(v) + '" placeholder="Start typing a name" autocomplete="off">' +
         '<datalist id="dl_' + esc(key) + '">' + o.opts.map(function (p) { var rr = S_find(ST.boot.D.tabs[tab2] || [], key, p.value) || {}, b = bal2 ? bal2[S_low(p.value)] : 0; return '<option value="' + esc(p.value) + '">' + esc([rr.Phone, b ? (key === 'Customer' ? 'owes ' : 'owed ') + money(b) : ''].filter(Boolean).join(' · ')) + '</option>'; }).join('') + '</datalist>' +
-        (v && !known ? '<div class="help">New name. It will be added when you save.</div>' : '');
+        (v && !known ? '<div class="help">' + esc(typeof gfNewHelp === 'function' ? gfNewHelp(x, v) : 'New name. It will be added when you send.') + '</div>' : '');
     } else {
       var bal = key === 'Customer' ? ST.boot.D.custBal : key === 'Vendor' ? ST.boot.D.vendBal : null;
       inner = '<select class="in" id="' + id + '" data-sel="' + esc(key) + '"><option value="">Choose…</option>' + o.opts.map(function (p) {
@@ -4161,10 +4183,10 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
 // How the app looks › Filling in a form: "Short steps" is this; "Whole form on one page" is the old look.
 // =====================================================================================================
 (function () {
-  var REC_ORDER = ['PROD', 'FEED', 'SALE', 'HEALTH', 'EXP', 'BUY', 'PAY', 'NOTE'];
+  var REC_ORDER = ['PROD', 'FEED', 'MIX', 'SALE', 'HEALTH', 'SPEND', 'PAY', 'NOTE'];   // 22 Dec: Make feed (MIX) joins the main list; later: Buy stock + Expense are one row, Money spent
   var REC_HINT = { PRODUCTION: 'Eggs, deaths, culls', STOCK_FEED: 'Feed given to a batch', SALE: 'Eggs or birds sold', STOCK_HEALTH: 'Vaccine, drug or a check', EXPENSE: 'Money spent', STOCK_BUY: 'Feed, drugs, trays', PAYMENT: 'Someone paid, or you paid', NOTE: 'Something you noticed', BATCH: 'Open, move or close a batch', STOCK_MIX: 'Feed you made', STOCK_MOVE: 'Count, loss or use of stock', CASH: 'Money moved between accounts', QUOTE: 'A price for a customer' };
   // Forms with no section rows are split here: [page name, the question that starts the page]
-  var SPLIT = { SALE: [['What was sold', ''], ['Who paid', 'Customer']], STOCK_BUY: [['What you bought', ''], ['Payment', 'AmountPaid']], EXPENSE: [['What it was', ''], ['Payment', 'AmountPaid']], PAYMENT: [['Who paid', ''], ['How much', 'Amount']] };
+  var SPLIT = { SALE: [['What was sold', ''], ['Who paid', 'Customer']], STOCK_BUY: [['What you bought', ''], ['Payment', 'PaidHow|AmountPaid']], EXPENSE: [['What it was', ''], ['Payment', 'PaidHow|AmountPaid']], PAYMENT: [['Who paid', ''], ['How much', 'Amount']] };
   var ICK = '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   function wide() { return window.innerWidth >= 900; }
   function shortOn(F) { return LOOK.form !== 'steps' && LOOK.form !== 'one' && F && F.engine !== 'QUOTE' && !F.preview; }
@@ -4172,9 +4194,18 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
   // ---------------- the list ----------------
   function recForms() {
     var fs = (ST.boot.forms || []).slice(), main = [];
-    REC_ORDER.forEach(function (id) { var f = fs.filter(function (x) { return x.FormID === id; })[0]; if (f) main.push(f); });
-    if (main.length < 4) main = main.concat(fs.filter(function (f) { return main.indexOf(f) < 0; }).slice(0, 4 - main.length));
-    return { main: main, rest: fs.filter(function (f) { return main.indexOf(f) < 0; }) };
+    var find = function (id) { return fs.filter(function (x) { return x.FormID === id; })[0]; }, pair = [];
+    REC_ORDER.forEach(function (id) {
+      if (id === 'SPEND') {   // Money spent: one row, two equal choices, so neither hides the other
+        var b = find('BUY'), e = find('EXP');
+        if (b && e) { pair = [b, e]; main.push({ FormID: '__SPEND', Title: 'Money spent', Subtitle: 'Stock for the store, or a cost or bill', Icon: 'receipt', Engine: '__SPEND' }); }
+        else if (b || e) main.push(b || e);
+        return;
+      }
+      var f = find(id); if (f) main.push(f);
+    });
+    if (main.length < 4) main = main.concat(fs.filter(function (f) { return main.indexOf(f) < 0 && pair.indexOf(f) < 0; }).slice(0, 4 - main.length));
+    return { main: main, rest: fs.filter(function (f) { return main.indexOf(f) < 0 && pair.indexOf(f) < 0; }) };
   }
   function recRow(f, on) {
     return '<button type="button" class="rc-row' + (on ? ' on' : '') + '" data-rcform="' + esc(f.FormID) + '"><span class="rc-ic">' + icon(f.Icon) + '</span><span class="rc-t"><b>' + esc(f.Title) + '</b><span>' + esc(f.Subtitle && f.Subtitle !== 'test' ? f.Subtitle : (REC_HINT[f.Engine] || '')) + '</span></span><span class="rc-chev" aria-hidden="true">›</span></button>';
@@ -4192,7 +4223,12 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     if (ST.pending && ST.pending.length) h += '<button type="button" class="remind" data-pend>' + icon('note') + '<span><b>' + ST.pending.length + ' entr' + (ST.pending.length > 1 ? 'ies are' : 'y is') + ' waiting to send.</b><br><span class="small">Tap to see them. They send by themselves when you have signal.</span></span></button>';
     h += '<div class="rc-head">' + logoSvg(42) + '<div><b>What are you recording?</b><span>Tap one. It asks for the batch itself.</span></div></div>';
     h += dueHtml();
-    h += '<div class="rc-list">' + L.main.map(function (f) { return recRow(f, cur === f.FormID); }).join('') + '</div>';
+    h += '<div class="rc-list">' + L.main.map(function (f) {
+      if (f.FormID !== '__SPEND') return recRow(f, cur === f.FormID);
+      var on = cur === 'BUY' || cur === 'EXP', open = on || ST.rcSpend;
+      return recRow(f, on) + (open ? '<div class="rc-spend"><button type="button" class="rc-sp' + (cur === 'BUY' ? ' on' : '') + '" data-rcform="BUY"><b>Stock for the store</b><span>Feed, ingredients, drugs, trays. It goes into the store and counts as a cost when it is used.</span></button>' +
+        '<button type="button" class="rc-sp' + (cur === 'EXP' ? ' on' : '') + '" data-rcform="EXP"><b>A cost or bill</b><span>Labour, transport, chicks, rent, bills. It counts as a cost at once.</span></button></div>' : '');
+    }).join('') + '</div>';
     if (L.rest.length) {
       var open = ST.rcMore || L.rest.some(function (f) { return f.FormID === cur; });
       h += '<div class="rc-list rc-rest">' + (open ? L.rest.map(function (f) { return recRow(f, cur === f.FormID); }).join('') + '<button type="button" class="rc-morebtn" data-rcmore>Show fewer forms</button>'
@@ -4204,6 +4240,7 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     $$('[data-rcform]', m).forEach(function (el) {
       el.onclick = function () {
         var id = el.getAttribute('data-rcform');
+        if (id === '__SPEND') { ST.rcSpend = !ST.rcSpend; ST.view === 'form' ? reRender() : render(); return; }
         if (ST.view === 'form') { ST.view = ST.stack.pop() || 'home'; }   // switching forms on a laptop: no pile of forms behind Back
         openForm(id);
       };
@@ -4229,6 +4266,8 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     if (x.Type === 'section') return false;
     if (F.engine === 'SALE' && x.Key === 'BatchID') return !R.vis.BirdSource && !F.touched.BatchID;   // egg sales: batch is optional; birds must have one
     if (F.engine === 'SALE' && x.Key === 'CustomerPhone') return false;   // shows when something is still owed
+    if (x.Key === 'PaidHow') return false;   // 22 Dec: always asked
+    if (x.Key === 'AvgWeightG' || x.Key === 'BirdsWeighed') return false;   // broilers: the weekly weigh-in is in plain sight
     return !S_required(x, R.ctx);
   }
   function tucked(x, F, R) {
@@ -4239,10 +4278,10 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     return F.fields.some(function (y) { return y !== x && y.Type !== 'section' && new RegExp('\\b' + y.Key + '\\b').test(sif) && tuck0(y, F, R); });
   }
   function pages(F, R) {
-    var P = [], cur = { name: '', fields: [], sec: false }, split = SPLIT[F.engine];
+    var P = [], cur = { name: '', fields: [], sec: false }, split = SPLIT[F.engine] ? SPLIT[F.engine].map(function (s) { return [s[0], s[1]]; }) : null;
     F.fields.forEach(function (x) {
       if (x.Type === 'section') { if (cur.fields.length) P.push(cur); cur = { name: x.Label, fields: [], sec: true }; return; }
-      if (split) split.forEach(function (s, i) { if (i > 0 && s[1] === x.Key && cur.fields.length) { P.push(cur); cur = { name: s[0], fields: [] }; } });
+      if (split) split.forEach(function (s, i) { if (i > 0 && !s.done && s[1].split('|').indexOf(x.Key) >= 0 && cur.fields.length) { s.done = 1; P.push(cur); cur = { name: s[0], fields: [] }; } });
       cur.fields.push(x);
     });
     if (cur.fields.length) P.push(cur);
@@ -4251,7 +4290,7 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     var out = [];
     P.forEach(function (p) {
       var last = out[out.length - 1], n = function (q) { return q.fields.filter(function (x) { return R.vis[x.Key] && !tucked(x, F, R); }).length; };
-      if (last && last.sec && p.sec && n(last) + n(p) <= 5) { last.fields = last.fields.concat(p.fields); last.name = last.name + ' and ' + p.name.toLowerCase(); }
+      if (last && last.sec && p.sec && n(last) + n(p) <= 5) { var nl = n(last), np = n(p); last.fields = last.fields.concat(p.fields); last.name = !nl ? p.name : !np ? last.name : last.name + ' and ' + p.name.toLowerCase(); }   // a broiler batch has no egg questions: the page is just Birds
       else out.push(p);
     });
     return out.filter(function (p) { return p.fields.some(function (x) { return R.vis[x.Key]; }); });
@@ -4321,7 +4360,7 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     bindForm(m);
     var nx = $('#rcNext', m); if (nx) nx.onclick = function () {
       var R2 = resolveForm(), p = pages(F, R2)[F.step] || { fields: [] };
-      var miss = p.fields.filter(function (x) { return x.Type !== 'section' && R2.vis[x.Key] && S_required(x, R2.ctx) && (R2.a[x.Key] === '' || R2.a[x.Key] == null); });
+      var miss = p.fields.filter(function (x) { return x.Type !== 'section' && R2.vis[x.Key] && (S_required(x, R2.ctx) || x.Key === 'PaidHow') && (R2.a[x.Key] === '' || R2.a[x.Key] == null); });
       $$('.fld.err', m).forEach(function (el) { el.classList.remove('err'); });
       if (miss.length) { miss.forEach(function (x) { var w = $('[data-wrap="' + x.Key + '"]', m); if (w) w.classList.add('err'); }); toast('Please answer: ' + labelText(miss[0], R2)); return; }
       F.step++; reRender(); window.scrollTo(0, 0);
@@ -4332,6 +4371,18 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     var lv = $('#rcLeave', m); if (lv) lv.onclick = function () { back(); };
   }
 
+  // 22 Dec: while typing, a question that should now show on this step (for example "What is it?" after a new
+  // product is typed) is not in the page yet: the form redraws itself once to add it
+  window.gfNeedRedraw = function () {
+    var F = ST.form; if (!F || ST.view !== 'form' || !shortOn(F) || (F.result && F.result.status === 'ok')) return false;
+    var R = resolveForm(), P = pages(F, R), p = P[F.step]; if (!p) return false;
+    var tOpen = F.open['__t' + F.step];
+    return p.fields.some(function (x) {
+      if (x.Type === 'section' || !R.vis[x.Key]) return false;
+      if (tucked(x, F, R) && !tOpen) return false;
+      return !document.querySelector('[data-wrap="' + x.Key + '"]');
+    });
+  };
   var _form = VIEWS.form;
   VIEWS.form = function (m) {
     var F = ST.form;
@@ -4346,6 +4397,389 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
   // the band at the top: the form's name is in the step heading, so the band stays short
   var _head = headCtx;
   headCtx = function (v, first, title) { if (v === 'form' && shortOn(ST.form)) return [title, '']; return _head(v, first, title); };
+})();
+</script>
+
+<script>
+// =====================================================================================================
+// TYPE A NEW ONE, "HOW MUCH DID THEY PAY?", MAKE FEED · added 22 Dec 2026 (page side; the server side is
+// at the bottom of Code.gs). Everything earlier stays.
+// · Short pick lists (shown as buttons) get "+ Type a new one". Long ones were already a type-or-pick box.
+//   A new answer becomes a real record when the entry is sent (customer, supplier, product, item, list answer).
+// · A new product shows its price at once (from "Price for one"), and a new item counts in stock at once.
+// · "How much did they / you pay?": All of it fills the amount with the total and keeps it in step;
+//   Part of it empties the box for you to type; Nothing yet makes it 0.
+// =====================================================================================================
+function gfNewHelp(x, v) {
+  var o = String(x.Options || ''), where = /CUSTOMERS/.test(o) ? 'the customer list' : /VENDORS/.test(o) ? 'the supplier list' : /BREEDS/.test(o) ? 'the breed list (BREEDS)' : /PENS/.test(o) ? 'the house and pen list (PENS)' : /PRODUCTS/.test(o) ? 'the products you sell (PRODUCTS, with its price in SALE_PRICES)' : /ITEMS/.test(o) ? 'the store items (ITEMS)' : 'this list';
+  return 'New: ' + v + ' is added to ' + where + ' when you send, and works like every other name after that, in lists, balances and reports.';
+}
+(function () {
+  var _fh = fieldHtml;
+  fieldHtml = function (x, R, F) {
+    var h = _fh(x, R, F);
+    if (x.Type !== 'choice' || !ST.boot) return h;
+    var o = S_options(x, ST.boot.D, F.a);
+    if (!o.allowNew || o.opts.length > 10) return h;
+    var key = x.Key, v = F.a[key] == null ? '' : String(F.a[key]), known = v === '' || o.opts.some(function (p) { return S_eq(p.value, v); });
+    var open = !known || (!!F.open['__new' + key] && v === '');
+    var i = h.indexOf('<div class="chips"'); if (i < 0) return h;
+    var j = h.indexOf('</div>', i);
+    var add = '<button type="button" class="chip gf-newchip' + (open ? ' on' : '') + '" data-newchip="' + esc(key) + '">+ Type a new one</button>';
+    var inp = open ? '<input class="in" style="margin-top:8px" data-newname="' + esc(key) + '" placeholder="Type the new one" value="' + esc(known ? '' : v) + '" autocomplete="off">' + (!known && v ? '<div class="help" data-newhelp="' + esc(key) + '">' + esc(gfNewHelp(x, v)) + '</div>' : '') : '';
+    return h.slice(0, j) + add + '</div>' + inp + h.slice(j + 6);
+  };
+  var _bf = bindForm;
+  bindForm = function (m) {
+    _bf(m);
+    var F = ST.form;
+    $$('[data-newchip]', m).forEach(function (el) {
+      el.onclick = function () { var k = el.getAttribute('data-newchip'); F.open['__new' + k] = 1; F.a[k] = ''; F.touched[k] = 1; F.result = null; ST.gfFocusNew = k; reRender(); };
+    });
+    if (ST.gfFocusNew) { var nn = $('[data-newname="' + ST.gfFocusNew + '"]', m); ST.gfFocusNew = null; if (nn) try { nn.focus(); var L = nn.value.length; nn.setSelectionRange(L, L); } catch (e) { } }
+  };
+  // keep typing in a new-name box when the form redraws itself (for example when "What is it?" appears)
+  var _rr = reRender;
+  reRender = function () { var a = document.activeElement; if (a && a.getAttribute && a.getAttribute('data-newname')) ST.gfFocusNew = a.getAttribute('data-newname'); _rr(); };
+  var _su = softUpdate;
+  softUpdate = function () { if (window.gfNeedRedraw && window.gfNeedRedraw()) { reRender(); return; } _su(); };
+  // "How much did they pay?"
+  var _rf = resolveForm;
+  resolveForm = function () {
+    var F = ST.form;
+    if (F && F.a && F.a.PaidHow !== undefined && F.a.PaidHow !== F._ph) {
+      var amt = F.engine === 'SALE' ? 'AmountReceived' : 'AmountPaid';
+      if (F._ph !== undefined || F.a.PaidHow) {
+        if (F.a.PaidHow === 'All of it') { delete F.touched[amt]; F.a[amt] = ''; }
+        else if (F.a.PaidHow === 'Part of it') { F.touched[amt] = 1; F.a[amt] = ''; }
+        else if (F.a.PaidHow === 'Nothing yet') { F.touched[amt] = 1; F.a[amt] = '0'; }
+      }
+      F._ph = F.a.PaidHow;
+    }
+    if (F && F.a && F.fields && ST.boot) {   // which master tabs get a new name from this entry, so the phone refreshes them after sending
+      var tabs = [];
+      F.fields.forEach(function (x) {
+        if (x.Type !== 'choice' && x.Type !== 'dropdown') return;
+        var v = F.a[x.Key]; if (v === '' || v == null) return;
+        var o = S_options(x, ST.boot.D, F.a); if (!o.allowNew || o.opts.some(function (p) { return S_eq(p.value, v); })) return;
+        var op = String(x.Options || ''), t = /^\s*LIST:/i.test(op) ? 'LISTS' : /PRODUCTS/.test(op) ? 'PRODUCTS,SALE_PRICES' : /ITEMS/.test(op) ? 'ITEMS,ITEM_COSTS' : /VENDORS/.test(op) ? 'VENDORS' : /BREEDS/.test(op) ? 'BREEDS' : /PENS/.test(op) ? 'PENS' : 'CUSTOMERS';
+        tabs.push(t);
+      });
+      F.a.__gfNew = tabs.join(',');
+    }
+    return _rf();
+  };
+  // a new product or item counts at once on the screen (the server adds the real rows when the entry is sent)
+  var _sc = S_calc;
+  S_calc = function (engine, a, D) {
+    try {
+      if (engine === 'SALE' && a && a.Product && !S_find(D.tabs.PRODUCTS || [], 'Product', a.Product) && S_num(a.NewProdPrice) > 0) {
+        var byKg = a.NewProdKind === 'Birds by weight (per kg)', k = a.NewProdKind === 'Eggs' ? 'Egg' : /^Birds/.test(String(a.NewProdKind || '')) ? 'Bird' : 'Other', per = S_num(a.NewProdPer) || 1;
+        D = Object.assign({}, D, { tabs: Object.assign({}, D.tabs, {
+          PRODUCTS: (D.tabs.PRODUCTS || []).concat([{ Product: a.Product, SaleUnit: byKg ? 'Kg' : a.Product, Kind: k, EggsPerUnit: k === 'Egg' ? per : '', BirdsPerUnit: k === 'Bird' && !byKg ? per : '', Active: 'Yes' }]),
+          SALE_PRICES: (D.tabs.SALE_PRICES || []).concat([{ Product: a.Product, Price: S_num(a.NewProdPrice), EffectiveFrom: a.Date || D.today }]) }) });
+      }
+      if (engine === 'STOCK_BUY' && a && a.Item && a.Unit && !S_find(D.tabs.ITEMS || [], 'Item', a.Item)) {
+        var u = S_find(D.tabs.UNITS || [], 'Unit', a.Unit);
+        if (u) D = Object.assign({}, D, { tabs: Object.assign({}, D.tabs, { ITEMS: (D.tabs.ITEMS || []).concat([{ Item: a.Item, Category: a.NewItemKind || 'Other', BaseUnit: u.BaseUnit, DefaultUnit: u.Unit, TrackStock: 'Yes', Active: 'Yes' }]) }) });
+      }
+    } catch (e) { }
+    return _sc(engine, a, D);
+  };
+})();
+</script>
+
+<script>
+// =====================================================================================================
+// RECIPES BY THE BATCH, BROILERS IN FULL, MONEY SPENT, THE GUIDE · added 22 Dec 2026 (later), page side.
+// The server side is at the bottom of Code.gs. Everything earlier stays.
+// · Make feed lists every ingredient in kg AND in bags (with the loose kg), what the store has and the cost.
+// · More › Recipes: each feed recipe as kg per batch, its cost per batch, per kg and per 50 kg bag, and
+//   "Making ... bags takes": the same rows as RECIPES and RECIPE_LINES in the Sheet.
+// · Broilers: Home, Batches and the batch page show weight against the guide, FCR, feed per bird, cost per kg
+//   and the expected result. The daily record asks for a weekly weigh-in instead of eggs.
+// · Record › Money spent: one row, two equal choices (Stock for the store, A cost or bill).
+// · More › Guide: how feed money flows, recipes, broiler figures, where prices and costs live.
+// =====================================================================================================
+TITLES.recipes = 'Recipes'; TITLES.recipe = 'Recipe'; TITLES.guide = 'Guide';
+
+// ---------- the same sums as the server (see the bottom of Code.gs) ----------
+function gfMixD_(D) {
+  var L = D && D.tabs && D.tabs.RECIPE_LINES; if (!L || !L.length) return D;
+  if (!L.some(function (l) { return l['Kg in batch'] !== undefined && l['Kg in batch'] !== '' && l['Kg in batch'] !== null; })) return D;
+  var tot = {}; L.forEach(function (l) { var k = S_low(l.RecipeVersion); tot[k] = (tot[k] || 0) + (S_num(l['Kg in batch']) || 0); });
+  var L2 = L.map(function (l) { var o = {}; Object.keys(l).forEach(function (k) { o[k] = l[k]; }); var t = tot[S_low(l.RecipeVersion)]; if (S_num(l['Kg in batch']) != null && t > 0) o.KgPerKgOutput = S_num(l['Kg in batch']) / t; return o; });
+  return Object.assign({}, D, { tabs: Object.assign({}, D.tabs, { RECIPE_LINES: L2 }) });
+}
+function gfBirdType_(D, batchId) {
+  var b = S_find((D.tabs && D.tabs.BATCHES) || [], 'BatchID', batchId); if (!b) return '';
+  var br = S_find((D.tabs && D.tabs.BREEDS) || [], 'Breed', b.Breed) || {}, t = String(br.Type || '');
+  if (/broiler|meat/i.test(t) || (!t && /broiler|cobb|ross|arbor/i.test(String(b.Breed || '')))) return 'Broiler';
+  return t || 'Layer';
+}
+(function () {
+  var _sc = S_calc;
+  S_calc = function (engine, a, D) {
+    if (engine === 'STOCK_MIX') D = gfMixD_(D);
+    var c = _sc(engine, a, D);
+    if (engine === 'PRODUCTION' && a) c.BirdType = gfBirdType_(D, a.BatchID);
+    if (engine === 'SALE' && a) c.NewProdUnit = a.NewProdKind === 'Birds by weight (per kg)' ? 'one kg' : 'one';
+    if (engine === 'STOCK_MIX' && c.Recipe) { c.BatchKg = 0; (D.tabs.RECIPE_LINES || []).forEach(function (l) { if (S_eq(l.RecipeVersion, c.Recipe.RecipeVersion)) c.BatchKg += S_num(l['Kg in batch']) || 0; }); }
+    return c;
+  };
+})();
+// kg as bags of a given size: 137.5 kg → "2 bags + 37.5 kg"
+function gfBags(kg, size) {
+  size = size || 50; if (kg == null) return '—';
+  var b = Math.floor((kg + 1e-6) / size), rest = Math.round((kg - b * size) * 10) / 10;
+  if (rest >= size - 0.05) { b++; rest = 0; }
+  if (!b) return qty(rest) + ' kg';
+  return b + (b === 1 ? ' bag' : ' bags') + (rest > 0 ? ' + ' + qty(rest) + ' kg' : '');
+}
+function gfBagSize(D, item) { var it = S_item(D, item), u = it ? S_unit(D, it.DefaultUnit) : null; return u && S_eq(u.BaseUnit, 'Kg') && S_num(u.Factor) > 1 ? S_num(u.Factor) : 50; }
+
+// ---------- Make feed: every ingredient in kg and bags ----------
+(function () {
+  var _ch = calcHtml;
+  calcHtml = function (F, R) {
+    if (!F || F.engine !== 'STOCK_MIX') return _ch(F, R);
+    var c = R.calc, D = ST.boot.D;
+    if (!c.Recipe) return '';
+    if (c.OutputKg == null) return '<div class="calc"><span class="muted">Type how much feed you are making. It works out every ingredient.</span></div>';
+    var outBag = gfBagSize(D, c.OutputItem), cost = can('money') || isAdmin();
+    var h = '<div class="calc gf-mix"><div class="gf-mixh"><b>' + esc(c.OutputItem) + '</b><span>' + esc(gfBags(c.OutputKg, outBag)) + ' · ' + qty(c.OutputKg) + ' kg</span></div>' +
+      '<div class="small muted" style="margin:6px 0 4px">Take these out of the store</div>';
+    c.Lines.forEach(function (l) {
+      if (!l.ok) { h += '<div class="t-bad small">' + esc(l.err) + '</div>'; return; }
+      var bs = gfBagSize(D, l.Item);
+      h += '<div class="gf-mixr' + (l.Short ? ' short' : '') + '"><span class="n"><b>' + esc(l.Item) + '</b><small>' + Math.round(l.KgPerKg * 1000) / 10 + '% of the feed · store has ' + esc(gfBags(l.OnHand, bs)) + '</small></span>' +
+        '<span class="q"><b>' + esc(gfBags(l.BaseQty, bs)) + '</b><small>' + qty(l.BaseQty) + ' kg' + (cost && l.Value != null ? ' · ' + money(l.Value) : '') + '</small></span></div>';
+    });
+    if (Math.abs(c.RatioTotal - 1) > 0.01) h += '<div class="t-bad small" style="margin-top:6px">The shares in RECIPE_LINES add up to ' + Math.round(c.RatioTotal * 1000) / 10 + '%, not 100%. Check the recipe (More › Recipes).</div>';
+    if (c.Short.length) h += '<div class="t-bad small" style="margin-top:6px">Not enough in the store: ' + esc(c.Short.map(function (l) { return l.Item; }).join(', ')) + '. Record the purchase first, or check the store count.</div>';
+    if (cost) {
+      if (c.TotalCost != null) h += '<hr><div class="row"><span>Cost of this feed</span><b>' + money(c.TotalCost) + '</b></div><div class="row small"><span class="muted">Per ' + outBag + ' kg bag</span><span>' + money(c.CostPerKg * outBag) + '</span></div>';
+      else if (c.MissingCost.length) h += '<div class="small muted" style="margin-top:6px">No cost yet for ' + esc(c.MissingCost.join(', ')) + ', so the feed has no cost. Add it in ITEM_COSTS or buy it once in the app.</div>';
+    }
+    return h + '<div class="small muted" style="margin-top:8px">Sending takes exactly these amounts out of the store and puts ' + qty(c.OutputKg) + ' kg of ' + esc(c.OutputItem) + ' in. The money was counted when the ingredients were bought, so nothing is counted twice.</div></div>';
+  };
+  var _pin = pinHtml;
+  pinHtml = function (F, R) {
+    if (F && F.engine === 'PRODUCTION' && R.calc.BirdType === 'Broiler') {
+      var g = S_num(R.a.AvgWeightG), d = S_num(R.a.Deaths) || 0;
+      if (!g && !d) return '';
+      return '<div class="pinbar"><div class="in"><span class="lbl">' + (g ? 'Weigh-in' : 'Birds lost today') + '</span><b>' + (g ? qty(Math.round(g)) + ' g' : qty(d)) + '</b>' + (g ? '<span class="sub t-ok">' + qty(Math.round(g) / 1000) + ' kg a bird</span>' : '') + '</div></div>';
+    }
+    return _pin(F, R);
+  };
+})();
+
+// ---------- broiler figures ----------
+function gfBroLoad(cb, force) {
+  if (ST.gfBro && !force) { cb(ST.gfBro); return; }
+  api('broilerInfo', ST.token).then(function (R) { ST.gfBro = R; cb(R); }).catch(function () { });
+}
+function gfBroOf(id) { return ((ST.gfBro || {}).batches || []).filter(function (b) { return b.id === id; })[0] || null; }
+function gfKg(g) { return g == null ? '—' : qty(Math.round(g) / 1000) + ' kg'; }
+function gfBroCard(b, big) {
+  var fig = function (l, v, s, tone) { return '<div><div class="gx-mini">' + l + '</div><div class="gf-big ' + (tone || '') + '">' + v + '</div><div class="gx-mini">' + s + '</div></div>'; };
+  var last = b.last, money_ = b.cost != null;
+  var h = '<div class="gx-card gf-bro"><div class="gx-nh"><b>' + esc(big ? 'Broiler figures' : b.id + (b.breed ? ' · ' + b.breed : '')) + '</b>' + (b.word ? '<span class="gx-st ' + (b.word.tone === 'w' ? 'w' : 'ok') + '">' + esc(b.word.word) + '</span>' : (b.weighDue ? '<span class="gx-st w">Weigh-in due</span>' : '')) + '</div>' +
+    '<div class="gx-mini">Week ' + (b.week || '—') + (b.sellWeek ? ' of ' + b.sellWeek : '') + ' · ' + qty(b.onFarm) + ' birds · ' + gfPct(b.deathPct, 1) + ' died</div>' +
+    '<div class="gf-figs">' +
+    fig('Weight', last ? gfKg(last.g) : '—', last ? (last.guideG ? 'guide ' + gfKg(last.guideG) + ' · ' : '') + niceDay(last.date) : 'no weigh-in yet', b.word && b.word.tone === 'w' ? 'w' : '') +
+    fig('FCR', b.fcr == null ? '—' : qty(b.fcr), 'kg feed for 1 kg of bird') +
+    fig('Feed per bird', b.feedPerBirdKg == null ? '—' : qty(b.feedPerBirdKg) + ' kg', qty(b.feedKg) + ' kg used') +
+    (money_ ? fig('Cost per kg', b.costPerKg == null ? '—' : money(b.costPerKg), 'of bird made') : '') + '</div>';
+  if (big) {
+    if (money_) h += '<div class="gf-line"><span>Spent on this batch</span><b>' + money(b.cost) + '</b></div><div class="gx-mini" style="margin:-2px 0 6px">Feed ' + money(b.feedCost) + ' · health ' + money(b.healthCost) + ' · other costs ' + money(b.otherCost) + ' (chicks, labour… recorded for this batch)</div>' +
+      '<div class="gf-line"><span>Sold so far</span><b>' + money(b.sales) + '</b></div>' +
+      (b.worthNow != null ? '<div class="gf-line"><span>Birds on farm are worth</span><b>' + money(b.worthNow) + '</b></div><div class="gx-mini" style="margin:-2px 0 6px">' + qty(b.liveKg) + ' kg live at ' + money(b.pricePerKg) + ' a kg (' + esc(b.priceProduct) + ' in SALE_PRICES)</div>' : '') +
+      (b.result != null ? '<div class="gf-line"><span>' + (b.active ? 'Expected result if sold now' : 'Result') + '</span><b class="' + (b.result < 0 ? 't-bad' : 't-ok') + '">' + (b.result < 0 ? 'loss ' : 'profit ') + money(Math.abs(b.result)) + '</b></div>' : '');
+    if (b.weighIns && b.weighIns.length) {
+      var mx = Math.max.apply(null, b.weighIns.map(function (w) { return Math.max(w.g, w.guideG || 0); }).concat([1]));
+      h += '<div class="gx-caps" style="margin-top:10px">Weigh-ins</div>' + b.weighIns.slice().reverse().map(function (w) {
+        return '<div class="gf-brow"><span>Week ' + (w.week || '—') + '</span><i><i style="width:' + Math.round(w.g / mx * 100) + '%"></i>' + (w.guideG ? '<em style="left:' + Math.min(100, Math.round(w.guideG / mx * 100)) + '%"></em>' : '') + '</i><b>' + gfKg(w.g) + '</b></div>';
+      }).join('') + '<div class="gx-mini">The thin mark is the breed guide' + (b.hasGuideWeight ? '' : ' (this breed has no weights in BREED_WEEKS yet)') + '.</div>';
+    }
+    if (b.weighDue && formDef('PROD')) h += '<button type="button" class="btn" data-gfweigh="' + esc(b.id) + '" style="margin-top:10px">Record a weigh-in</button>';
+  }
+  return h + '</div>';
+}
+function gfBindBro(m) { $$('[data-gfweigh]', m).forEach(function (el) { el.onclick = function () { var b = S_find(ST.boot.D.tabs.BATCHES || [], 'BatchID', el.getAttribute('data-gfweigh')) || {}; openForm('PROD', { BatchID: b.BatchID, HousePen: b.CurrentPen || b.StartPen || '' }); }; }); }
+(function () {
+  // Home: a Broilers card when a broiler batch is running
+  var fh = gxHomeHtml;
+  gxHomeHtml = function (H) {
+    var h = fh(H), list = ((ST.gfBro || {}).batches || []).filter(function (b) { return b.active; });
+    if (!list.length || !(isAdmin() || can('batches'))) return h;
+    var card = '<div class="gx-sect">Broilers</div>' + list.map(function (b) { return '<button type="button" class="gf-bbtn" data-gxbatch="' + esc(b.id) + '">' + gfBroCard(b, false) + '</button>'; }).join('');
+    var k = h.indexOf('<div class="gx-sect">More on the business</div>');
+    if (k < 0) k = h.indexOf('</div><div class="gx-c2">');
+    return k < 0 ? h.replace(/<\/div>$/, card + '</div>') : h.slice(0, k) + card + h.slice(k);
+  };
+  var fs = VIEWS.start;
+  VIEWS.start = function (m) {
+    fs(m);
+    if (!ST.gfBro && (isAdmin() || can('batches'))) gfBroLoad(function (R) { if (ST.view === 'start' && R.batches.some(function (b) { return b.active; }) && !$('.sheet')) render(); });
+  };
+  // Batches: a broiler card shows weight, not lay
+  var fb = VIEWS.batches;
+  VIEWS.batches = function (m) {
+    fb(m);
+    var add = function () {
+      if (ST.view !== 'batches' || !document.body.contains(m)) return;
+      ((ST.gfBro || {}).batches || []).forEach(function (b) {
+        var el = $('[data-b="' + (window.CSS && CSS.escape ? CSS.escape(b.id) : b.id) + '"]', m); if (!el || el.getAttribute('data-gfbro')) return; el.setAttribute('data-gfbro', '1');
+        var mini = $$('.gx-mini', el)[1]; if (mini) mini.innerHTML = mini.innerHTML.replace(/ · [\d.]+% lay \(7 days\)/, '');
+        el.insertAdjacentHTML('beforeend', '<div class="gf-line"><span>Broiler</span><b>' + (b.last ? gfKg(b.last.g) + (b.last.guideG ? ' (guide ' + gfKg(b.last.guideG) + ')' : '') : 'no weigh-in yet') + (b.fcr != null ? ' · FCR ' + qty(b.fcr) : '') + '</b></div>');
+      });
+    };
+    var n = 0, iv = setInterval(function () { if (++n > 20 || ST.view !== 'batches') { clearInterval(iv); return; } if (ST.gfBro && $('[data-b]', m)) { add(); clearInterval(iv); } }, 300);
+    gfBroLoad(add, true);
+  };
+  // the batch page: weight and FCR in place of lay rate, and the broiler card
+  var fv = VIEWS.batch;
+  VIEWS.batch = function (m) {
+    fv(m); if (ST.view !== 'batch') return;
+    var id = ST.batchId, put = function () {
+      var b = gfBroOf(id); if (!b || ST.view !== 'batch' || ST.batchId !== id || $('.gf-bro', m)) return;
+      $$('.kpi', m).forEach(function (k) { var s = $('small', k); if (s && /Lay rate/.test(s.textContent)) k.innerHTML = '<small>Weight (last weigh-in)</small><b>' + (b.last ? gfKg(b.last.g) : '—') + '</b>'; });
+      var at = $('.kpis', m); if (at) at.insertAdjacentHTML('afterend', gfBroCard(b, true)); else m.insertAdjacentHTML('afterbegin', gfBroCard(b, true));
+      gfBindBro(m);
+    };
+    if (gfBirdType_(ST.boot.D, id) === 'Broiler') gfBroLoad(put, !ST.gfBro);
+  };
+  // a save refreshes the broiler figures next time they are shown
+  var _af = applyFresh;
+  applyFresh = function (fr) { ST.gfBro = null; return _af(fr); };
+})();
+
+// ---------- More › Recipes ----------
+VIEWS.recipes = function (m) {
+  if (!isAdmin() && !can('setup')) { go('more'); return; }
+  m.innerHTML = '<div class="loading">Loading recipes…</div>';
+  api('recipesInfo', ST.token).then(function (R) {
+    ST.gfRec = R; if (ST.view !== 'recipes') return;
+    var h = '<div class="gx">';
+    if (!R.ready) h += '<div class="gx-card gf-warn"><b>One step first: set up recipes in the Sheet</b><div style="font-size:.88rem;margin:6px 0 10px">This adds "Kg in batch" and the cost columns to RECIPE_LINES and RECIPES, the weigh-in columns to PRODUCTION, a Finisher stage, and broiler columns in BATCH_HISTORY. Your recipes keep their amounts (each becomes a 50 kg batch). Nothing is deleted.</div><button type="button" class="btn" id="gfSetup">Set up recipes in the Sheet</button></div>';
+    h += '<div class="gx-mini" style="margin:0 4px 10px">Each recipe is the kg of each ingredient in one batch. The Sheet works out the share of each ingredient, so Make feed can work out any amount. Costs use the latest cost of each ingredient in ITEM_COSTS.</div>';
+    h += R.recipes.map(function (r, i) {
+      return '<button type="button" class="gx-card" data-gfrec="' + i + '" style="display:block;width:100%;text-align:left;color:var(--ink)"><div class="gx-nh"><b>' + esc(r.name) + '</b>' + (S_eq(r.status, 'Active') ? '' : '<span class="gx-st n">Not used</span>') + '</div>' +
+        '<div class="gx-mini">Makes ' + esc(r.output || '—') + ' · batch ' + qty(r.batchKg) + ' kg · ' + r.lines.filter(function (l) { return l.kg > 0; }).length + ' ingredients</div>' +
+        '<div class="gf-line"><span>Cost per 50 kg bag</span><b>' + (r.costBag == null ? '—' : money(r.costBag)) + (r.missing ? ' <span class="gx-st w">' + r.missing + ' without a cost</span>' : '') + '</b></div></button>';
+    }).join('');
+    h += (R.ready ? '<button type="button" class="btn" id="gfRecNew" style="margin-top:6px">Add a new recipe</button>' : '') +
+      '<div style="margin-top:12px">' + gfSheetBtn(R.links.RECIPES, 'Open RECIPES in the Sheet') + gfSheetBtn(R.links.RECIPE_LINES, 'Open RECIPE_LINES in the Sheet') + gfSheetBtn(R.links.ITEM_COSTS, 'Open ITEM_COSTS (ingredient costs)') + '</div>' +
+      '<button type="button" class="linkbtn" data-gxgo2="guide" style="margin-top:8px">How feed money flows ›</button></div>';
+    m.innerHTML = h;
+    $$('[data-gfrec]', m).forEach(function (el) { el.onclick = function () { ST.gfRecI = +el.getAttribute('data-gfrec'); go('recipe', true); }; });
+    var nw = $('#gfRecNew', m); if (nw) nw.onclick = function () { ST.gfRecI = -1; go('recipe', true); };
+    var g = $('[data-gxgo2]', m); if (g) g.onclick = function () { go('guide', true); };
+    var su = $('#gfSetup', m);
+    if (su) su.onclick = function () {
+      su.disabled = true; su.textContent = 'Setting up…';
+      api('adminSetup2212', ST.token).then(function (r) { toast('Done'); ST.gfRec = null; m.insertAdjacentHTML('afterbegin', '<div class="gx"><div class="gx-card"><b>Done. The Sheet now has:</b>' + r.did.map(function (d) { return '<div class="gx-mini" style="margin-top:6px">· ' + esc(d) + '</div>'; }).join('') + '</div></div>'); refreshBoot().then(function () { setTimeout(function () { if (ST.view === 'recipes') render(); }, 2500); }).catch(function () { }); })
+        .catch(function (e) { su.disabled = false; su.textContent = 'Set up recipes in the Sheet'; toast((e && e.message) || String(e)); });
+    };
+  }).catch(function (e) { gfErr(m, e); });
+};
+VIEWS.recipe = function (m) {
+  var R = ST.gfRec; if (!R) { go('recipes'); return; }
+  var src = ST.gfRecI >= 0 ? R.recipes[ST.gfRecI] : null;
+  var E = ST.gfRecE && ST.gfRecE.key === (src ? src.version : '_new') ? ST.gfRecE : (ST.gfRecE = { key: src ? src.version : '_new', version: src ? src.version : '', name: src ? src.name : '', output: src ? src.output : '', status: src && !S_eq(src.status, 'Active') ? 'Not used' : 'Active',
+    lines: src ? src.lines.map(function (l) { return { ingredient: l.ingredient, kg: l.kg }; }) : [{ ingredient: '', kg: '' }], make: 10 });
+  var price = function (it) { var x = (R.ingredients || []).filter(function (i) { return S_eq(i.item, it); })[0]; if (x) return x.price; var c = S_cost(ST.boot.D, it, ST.boot.D.today); return c ? c.value : null; };
+  var ingOpts = (R.ingredients || []).map(function (i) { return i.item; });
+  var sums = function () {
+    var tot = 0, cost = 0, miss = 0; E.lines.forEach(function (l) { var k = S_num(l.kg) || 0, p = price(l.ingredient); tot += k; if (k > 0 && l.ingredient) { if (p == null) miss++; else cost += k * p; } });
+    return { tot: tot, cost: cost, miss: miss };
+  };
+  var mk = function () {
+    var s = sums(), bags = S_num(E.make) || 0, outKg = bags * 50;
+    var rows = E.lines.filter(function (l) { return l.ingredient && S_num(l.kg) > 0; }).map(function (l) { var kg = s.tot ? outKg * S_num(l.kg) / s.tot : 0; return '<div class="gf-mixr"><span class="n"><b>' + esc(l.ingredient) + '</b></span><span class="q"><b>' + esc(gfBags(kg, 50)) + '</b><small>' + qty(Math.round(kg * 10) / 10) + ' kg</small></span></div>'; }).join('');
+    return '<div class="gx-mini" style="margin-bottom:6px">Batch: ' + qty(Math.round(s.tot * 1000) / 1000) + ' kg' + (s.tot ? ' · cost ' + money(s.cost) + ' · ' + money(s.cost / s.tot * 50) + ' per 50 kg bag' : '') + (s.miss ? ' · ' + s.miss + ' ingredient' + (s.miss > 1 ? 's have' : ' has') + ' no cost yet' : '') + '</div>' +
+      '<label class="gf-f">Making how many 50 kg bags?<input class="in" id="grMake" inputmode="decimal" value="' + esc(E.make) + '"></label>' + (s.tot ? '<div class="calc gf-mix">' + (rows || '<span class="muted">Add ingredients above.</span>') + '<div class="small muted" style="margin-top:6px">' + qty(outKg) + ' kg of feed. Make feed on Record works this out too, and takes it from the store.</div></div>' : '');
+  };
+  var draw = function () {
+    var feeds = (R.feeds || []).slice(); if (E.output && feeds.indexOf(E.output) < 0) feeds.unshift(E.output);
+    var h = '<div class="gx"><div class="gx-card">' +
+      '<label class="gf-f">Recipe name<input class="in" id="grName" value="' + esc(E.name) + '" placeholder="For example Layer Five"></label>' +
+      '<label class="gf-f">Feed it makes<input class="in" id="grOut" list="grFeeds" value="' + esc(E.output) + '" placeholder="Pick or type a new feed"><datalist id="grFeeds">' + feeds.map(function (f) { return '<option value="' + esc(f) + '">'; }).join('') + '</datalist></label>' +
+      (E.output && feeds.indexOf(E.output) < 0 || E.output && (R.feeds || []).indexOf(E.output) < 0 ? '<div class="help">New feed: ' + esc(E.output) + ' is added to the store items (ITEMS) when you save.</div>' : '') +
+      '<div class="chips" style="margin:6px 0 2px">' + ['Active', 'Not used'].map(function (s) { return '<button type="button" class="chip' + (E.status === s ? ' on' : '') + '" data-grst="' + s + '">' + s + '</button>'; }).join('') + '</div></div>' +
+      '<div class="gx-caps">Kg of each ingredient in one batch</div><div class="gx-card">' +
+      E.lines.map(function (l, i) {
+        return '<div class="gf-recl"><input class="in" data-gri="' + i + '" list="grIngs" value="' + esc(l.ingredient) + '" placeholder="Ingredient"><input class="in" data-grk="' + i + '" inputmode="decimal" value="' + esc(l.kg) + '" placeholder="kg"><button type="button" class="gf-x" data-grx="' + i + '" aria-label="Take out">×</button></div>' +
+          (l.ingredient && ingOpts.indexOf(l.ingredient) < 0 ? '<div class="help">New ingredient: added to ITEMS when you save. Add its cost in ITEM_COSTS or buy it once in the app.</div>' : '');
+      }).join('') + '<datalist id="grIngs">' + ingOpts.map(function (f) { return '<option value="' + esc(f) + '">'; }).join('') + '</datalist>' +
+      '<button type="button" class="linkbtn" id="grAdd">+ Add an ingredient</button></div>' +
+      '<div class="gx-caps">What it costs, and what a batch takes</div><div class="gx-card" id="grMk">' + mk() + '</div>' +
+      '<button type="button" class="btn" id="grSave">Save to RECIPES and RECIPE_LINES</button>' +
+      '<div class="gx-mini" style="margin:8px 4px">Feed already made keeps the amounts it used. A taken-out ingredient is set to 0 kg (rows are never deleted, because the plan reads them).</div></div>';
+    m.innerHTML = h;
+    var upd = function () { var b = $('#grMk', m); if (b) { var y = document.activeElement && document.activeElement.id; b.innerHTML = mk(); bindMk(); if (y === 'grMake') { var x = $('#grMake', m); x.focus(); var L = x.value.length; try { x.setSelectionRange(L, L); } catch (e) { } } } };
+    var bindMk = function () { var x = $('#grMake', m); if (x) x.oninput = function () { E.make = x.value; upd(); }; };
+    bindMk();
+    $('#grName', m).oninput = function (e) { E.name = e.target.value; };
+    $('#grOut', m).onchange = function (e) { E.output = e.target.value.trim(); draw(); };
+    $$('[data-grst]', m).forEach(function (el) { el.onclick = function () { E.status = el.getAttribute('data-grst'); draw(); }; });
+    $$('[data-gri]', m).forEach(function (el) { el.onchange = function () { E.lines[+el.getAttribute('data-gri')].ingredient = el.value.trim(); draw(); }; });
+    $$('[data-grk]', m).forEach(function (el) { el.oninput = function () { E.lines[+el.getAttribute('data-grk')].kg = el.value; upd(); }; });
+    $$('[data-grx]', m).forEach(function (el) { el.onclick = function () { E.lines.splice(+el.getAttribute('data-grx'), 1); if (!E.lines.length) E.lines.push({ ingredient: '', kg: '' }); draw(); }; });
+    $('#grAdd', m).onclick = function () { E.lines.push({ ingredient: '', kg: '' }); draw(); var all = $$('[data-gri]', m); if (all.length) all[all.length - 1].focus(); };
+    $('#grSave', m).onclick = function () {
+      var b = $('#grSave', m); b.disabled = true; b.textContent = 'Saving…';
+      api('saveRecipe', ST.token, { version: E.version, name: E.name, output: E.output, status: E.status, lines: E.lines.map(function (l) { return { ingredient: l.ingredient, kg: S_num(l.kg) }; }) })
+        .then(function (r) { toast(r.message); ST.gfRec = r.info; ST.gfRecE = null; if (r.fresh) try { applyFresh(r.fresh); } catch (e) { } refreshBoot().catch(function () { }); back(); })
+        .catch(function (e) { b.disabled = false; b.textContent = 'Save to RECIPES and RECIPE_LINES'; toast((e && e.message) || String(e)); });
+    };
+  };
+  draw();
+};
+
+// ---------- More › Guide ----------
+VIEWS.guide = function (m) {
+  var sec = function (t, body) { return '<div class="gx-card gf-guide"><b>' + t + '</b>' + body + '</div>'; }, p = function (t) { return '<p>' + t + '</p>'; };
+  m.innerHTML = '<div class="gx">' +
+    sec('How feed money flows', p('Money is counted once, at the moment it leaves the store for the birds. Buying only fills the store.') +
+      '<ol><li><b>Buy</b> (Money spent › Stock for the store): 1 bag of maize for GH₵ 200 goes into the store. It is in Stock bought, not yet a cost.</li>' +
+      '<li><b>Make feed</b>: the maize comes out of the store and the same value goes back in as feed. Nothing is spent, so nothing is counted.</li>' +
+      '<li><b>Feed birds</b>: the feed leaves the store for a batch. Now it is a cost, once, at what its ingredients cost.</li></ol>' +
+      p('So if you buy 1 bag at GH₵ 200 and take it for feed, the GH₵ 200 is counted once, when that feed is given. In the Sheet: STOCK_MOVES rows marked Used (feeding, use, loss) are the cost; Purchase, Mix Ingredient and Mix Output rows are not. DASHBOARD › True cost = Expenses + Stock used.')) +
+    sec('Recipes and Make feed', p('A recipe is the kg of each ingredient in one batch, for example 50 kg of layer feed = 27.5 kg maize + 10 kg concentrate + … It lives in the Sheet: RECIPES (one row per feed) and RECIPE_LINES (one row per ingredient, the "Kg in batch" column). More › Recipes changes the same rows.') +
+      p('Make feed: say how much you are making, for example 10 bags. It works out each ingredient in kg and in bags from the recipe, shows what the store has, and takes exactly that out when you send.') +
+      p('Cost of a recipe: each ingredient\'s latest cost per kg in ITEM_COSTS (a purchase adds a new cost by itself) × its kg.')) +
+    sec('Broiler figures', p('<b>Weigh-in</b>: once a week, weigh about 10 birds from different corners and type the average in grams on the daily record. The guide weight comes from BREED_WEEKS › Body weight for that week.') +
+      p('<b>FCR</b> (feed conversion): kg of feed eaten for each kg of live bird made. Feed used ÷ (birds on farm × last average weight + kg already sold). Lower is better; broilers are often near 1.6 to 1.8 at sale.') +
+      p('<b>Cost per kg</b>: feed, health and the costs recorded for the batch (chicks, labour…) ÷ kg of bird made. Shared costs recorded for All batches are not in it.') +
+      p('<b>Expected result</b>: sold so far + birds on farm × their weight × the per-kg price in SALE_PRICES − the costs.')) +
+    sec('Where prices and costs live', p('<b>Selling prices</b>: SALE_PRICES (one row per price change, with the date it starts). They never change by themselves.') +
+      p('<b>Costs of what you buy</b>: ITEM_COSTS. Each purchase in the app adds a row ("From purchase"), so the latest cost is always the last price you paid. Feed you make gets its cost from its ingredients ("From mixing").') +
+      p('<b>The plan\'s prices</b>: PLAN_PRICES and PLAN_FEED. They are your estimates for the plan only.')) +
+    '</div>';
+};
+(function () {
+  var fm = VIEWS.more;
+  VIEWS.more = function (m) {
+    fm(m);
+    if ($('[data-go5]', m)) return;
+    var rows = [['guide', 'note', 'Guide', 'How feed money flows, recipes, broiler figures']];
+    if (isAdmin() || can('setup')) rows.unshift(['recipes', 'boxes', 'Recipes', 'Kg per batch, cost per bag, open them in the Sheet']);
+    var at = $('[data-go3="breeds"]', m) || $('[data-go3="calendar"]', m) || $('[data-go3="plan"]', m);
+    var html = rows.map(function (r) { return '<button class="li" data-go5="' + r[0] + '"><span class="lic">' + icon(r[1]) + '</span><div class="t"><b>' + r[2] + '</b><div class="small muted">' + r[3] + '</div></div><span class="chev">›</span></button>'; }).join('');
+    if (at) at.insertAdjacentHTML('beforebegin', html); else m.insertAdjacentHTML('beforeend', '<div class="card list" style="margin-top:12px">' + html + '</div>');
+    $$('[data-go5]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go5'), true); }; });
+  };
+  NEED.recipes = 'setup'; NEED.recipe = 'setup';
+  // staff have no More screen: the Guide is on their You page
+  var fy = VIEWS.account;
+  VIEWS.account = function (m) {
+    fy(m);
+    if (isAdmin() || $('[data-go5]', m)) return;
+    m.insertAdjacentHTML('beforeend', '<div class="card list" style="margin-top:12px"><button class="li" data-go5="guide"><span class="lic">' + icon('note') + '</span><div class="t"><b>Guide</b><div class="small muted">How feed money flows, recipes, broiler figures</div></div><span class="chev">›</span></button></div>');
+    $$('[data-go5]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go5'), true); }; });
+  };
 })();
 </script>
 
