@@ -7,7 +7,7 @@
 /* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
    connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
    on its own even when GitHub is down. On GitHub, everything runs as before. */
-window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-22 RECIPES BROILERS';
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-24 SHEET';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 if (window.__IN_GAS) document.write('<base target="_top">');
 </script>
@@ -2582,7 +2582,7 @@ VIEWS.settings = function (m) {
     sw('pm', 'Maximum privacy', S_eq(s.PrivateMode, 'Yes'), 'Anyone who finds the app link sees only a sign-in box: no farm name and no staff names.', 'Turn it ON', 'Turn it OFF') +
     '<div class="sec">The workbook</div>' +
     (ST.boot.sheetUrl ? '<a class="btn ghost" style="text-align:center;text-decoration:none" href="' + esc(ST.boot.sheetUrl) + '" target="_blank" rel="noopener">Open the Google Sheet ↗</a>' : '') +
-    sw('tf', 'Workbook formulas', on, 'OFF while you work in the app makes the app faster; the app does its own sums. ON when you want to use the Google Sheet on its own, and for the plans.', 'Turn formulas ON', 'Turn formulas OFF') +
+    sw('tf', 'Sheet reports (the tick box on DASHBOARD › F1)', on, 'OFF keeps the app at its fastest; the app does its own sums and the plans always work. ON makes every report tab in the Google Sheet work on its own, counting the app, the Google Form and rows typed in the Sheet.', 'Turn reports ON', 'Turn reports OFF') +
     '<div class="sec">Careful</div><div class="card stack" style="border-color:var(--comb)"><b>Start fresh</b><div class="small muted">Clears every record and every batch (for example demo data). A backup copy of the whole workbook is saved in your Google Drive first. Keeps your budget and plans, breeds with their feeding and vaccine figures, items, prices, recipes, customers, staff and forms.</div><button class="btn danger" id="sf">Start fresh…</button></div>' +
     '<div class="brandline">' + logoSvg(22) + '<span>' + BRAND + ' · version ' + esc(ST.boot.version) + '</span></div></div>';
   $('#ss').onclick = function () {
@@ -2596,7 +2596,7 @@ VIEWS.settings = function (m) {
     sheet('<h3>Start fresh?</h3><div class="msg warn">Every sale, production record, stock move, expense, payment, note and batch will be removed. Budget, plans, breeds, feeding and vaccine figures stay. A backup copy is saved first.</div><div><label class="q" for="sfT">Type START FRESH to confirm</label><input class="in" id="sfT" autocomplete="off"></div><div class="btns"><button class="btn danger" id="sfok">Delete all records</button></div><button class="btn ghost" data-close>Cancel</button>');
     $('#sfok').onclick = function () { var b = this; b.disabled = true; api('adminStartFresh', ST.token, $('#sfT').value).then(function (r) { closeSheet(); toast('Done. Backup saved in Drive: ' + r.backup.name); ST.books = null; refreshBoot().then(function () { loadNotices(); go('dash'); }); }).catch(function (e) { toast(e.message || e); b.disabled = false; }); };
   };
-  $('#tf').onclick = function () { var b = this; b.disabled = true; b.textContent = 'Working… (this can take a minute)'; api('setFormulas', ST.token, !on).then(function (r) { ST.boot.D.settings.FormulasOn = r.on ? 'Yes' : 'No'; toast('Formulas are ' + (r.on ? 'ON' : 'OFF')); render(); }).catch(function (e) { toast(e.message); render(); }); };
+  $('#tf').onclick = function () { var b = this; b.disabled = true; b.textContent = 'Working… (this can take a minute)'; api('setFormulas', ST.token, !on).then(function (r) { ST.boot.D.settings.FormulasOn = r.on ? 'Yes' : 'No'; toast('Sheet reports are ' + (r.on ? 'ON' : 'OFF')); render(); }).catch(function (e) { toast(e.message); render(); }); };
 };
 
 // ---------------- generic setup-table editor ----------------
