@@ -7,7 +7,7 @@
 /* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
    connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
    on its own even when GitHub is down. On GitHub, everything runs as before. */
-window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-24 SHEET';
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-26 PRICES';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 if (window.__IN_GAS) document.write('<base target="_top">');
 </script>
@@ -1199,7 +1199,7 @@ function navItems() {
   var extra = mid.slice(5); mid = mid.slice(0, 5);
   return { bar: mid.concat([['alerts', 'Alerts', 'bell'], [isAdmin() ? 'more' : 'account', isAdmin() ? 'More' : 'You', 'me']]), extra: extra };
 }
-var NEED = { dash: 'dash', money: 'money', batches: 'batches', batch: 'batches', plan: 'plan', planbatch: 'plan', planten: 'plan', stock: 'stock', lists: 'lists', table: 'setup', look: 'look', checks: '!', forms: '!', formedit: '!', settings: '!', staff: '!', more: '!' };
+var NEED = { dash: 'dash', money: 'money', batches: 'batches', batch: 'batches', prices: '!', plan: 'plan', planbatch: 'plan', planten: 'plan', stock: 'stock', lists: 'lists', table: 'setup', look: 'look', checks: '!', forms: '!', formedit: '!', settings: '!', staff: '!', more: '!' };
 function allowedView(v) { var k = NEED[v]; if (!k) return true; if (k === '!') return isAdmin(); return can(k); }
 function navHtml() {
   var N = navItems().bar, v = ST.view, nb = visibleNotes().length;
@@ -1212,7 +1212,7 @@ function navHtml() {
 function go(view, keep) { if (keep) ST.stack.push(ST.view); else ST.stack = []; ST.view = view; window.scrollTo(0, 0); render(); }
 function back() { ST.view = ST.stack.pop() || (ST.quick ? 'home' : 'start'); if (ST.view === 'form' && ST.form) ST.form.who = null; render(); }
 
-var TITLES = { alerts: 'Needs attention', staff: 'Staff & access', look: 'How the app looks', plan: 'Plan', planbatch: 'Plan a batch', planten: '10-year plan', account: 'You', dash: 'Farm today', home: 'Record', batches: 'Batches', money: 'Money', more: 'More', entries: 'Entries', stock: 'Stock', checks: 'Checks', forms: 'Forms', formedit: 'Edit form', lists: 'Lists', table: 'Setup', settings: 'Settings', batch: 'Batch', pending: 'Waiting to send' };
+var TITLES = { prices: 'Prices to check', alerts: 'Needs attention', staff: 'Staff & access', look: 'How the app looks', plan: 'Plan', planbatch: 'Plan a batch', planten: '10-year plan', account: 'You', dash: 'Farm today', home: 'Record', batches: 'Batches', money: 'Money', more: 'More', entries: 'Entries', stock: 'Stock', checks: 'Checks', forms: 'Forms', formedit: 'Edit form', lists: 'Lists', table: 'Setup', settings: 'Settings', batch: 'Batch', pending: 'Waiting to send' };
 function niceDate(ymd) { var d = new Date(ymd + 'T12:00:00'); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
 function headCtx(v, first, title) { // title and the small text on the right of the green band
   var hr = new Date().getHours(), hi = (hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening') + ', ' + (ST.boot.user.name.length <= 12 ? ST.boot.user.name : ST.boot.user.name.split(/\s+/)[0]);
@@ -1614,19 +1614,20 @@ function saveForm(confirm) {
   }
   var payload = {}; Object.keys(R.a).forEach(function (k) { payload[k] = R.a[k]; });
   if (ST.quick && !F.who) { pickName(function (n) { F.who = n; saveForm(confirm); }); return; }
-  var job = { id: 'j' + Date.now().toString(36), formId: F.id, title: F.title, a: payload, confirm: !!confirm, replaces: F.replaces || null, who: F.who || null, quick: !!ST.quick };
+  var job = { id: 'j' + Date.now().toString(36), formId: F.id, title: F.title, a: payload, confirm: !!confirm, replaces: F.replaces || null, closes: F.closes || null, who: F.who || null, quick: !!ST.quick };
   F.job = job.id; F.result = { status: 'ok', message: 'Saved ✓', sending: true };
   reRender(); window.scrollTo(0, 0);
   sendJob(job);
 }
 // Sends one save in the background. Shows a message only if it fails or needs a decision.
 function sendJob(job) {
-  var call = job.quick ? api('submitQuick', job.who, job.formId, job.a, { confirm: job.confirm }) : api('submit', ST.token, job.formId, job.a, { confirm: job.confirm, replaces: job.replaces });
+  var call = job.quick ? api('submitQuick', job.who, job.formId, job.a, { confirm: job.confirm, v: 2, closes: job.closes || null }) : api('submit', ST.token, job.formId, job.a, { confirm: job.confirm, replaces: job.replaces, v: 2, price: job.price || null, closes: job.closes || null });
   call.then(function (res) {
     if (res.status === 'ok') {
       var msg = res.message + (job.quick ? ' · filed by ' + job.who : '');
       var F = ST.form; if (F && F.job === job.id && ST.view === 'form') { F.result = { status: 'ok', message: '✓ ' + msg }; var n = $('#savedNote'); if (n) n.textContent = '✓ ' + msg; var sb = $('#savedSub'); if (sb) sb.remove(); }
       if (!job.quick) { applyFresh(res.fresh); loadNotices(); }
+      if (res.price) pcGentle(job, res);   // 26 Dec: sent already; only says how it differs
       return;
     }
     jobProblem(job, res);
@@ -1640,6 +1641,7 @@ function sendJob(job) {
 }
 // A save that did not go through: say so plainly, wherever the person is now.
 function jobProblem(job, res) {
+  if (res.price) { pcAsk(job, res); return; }   // 26 Dec: PRICE CHECK
   var warn = res.status === 'warn', list = (warn ? res.warnings : res.errors) || [];
   var F = ST.form, here = F && F.job === job.id && ST.view === 'form';
   if (here) { F.result = res; F.job = null; F.tried = true; reRender(); window.scrollTo(0, 0); }   // still on that form: put it back, with the problem shown
@@ -1661,7 +1663,7 @@ function flushPending() {
   if (!ST.pending.length || !ST.token || flushPending.busy) return;
   flushPending.busy = true;
   var p = ST.pending[0];
-  api('submit', ST.token, p.formId, p.a, { confirm: false }).then(function (res) {
+  api('submit', ST.token, p.formId, p.a, { confirm: false, v: 2 }).then(function (res) {
     if (res.status === 'ok') { ST.pending.shift(); store('pending', JSON.stringify(ST.pending)); toast('Sent: ' + p.title); flushPending.busy = false; applyFresh(res.fresh); flushPending(); }
     else { p.problem = res; store('pending', JSON.stringify(ST.pending)); flushPending.busy = false; if (ST.view === 'home') render(); }
   }).catch(function () { flushPending.busy = false; });
@@ -4779,6 +4781,81 @@ VIEWS.guide = function (m) {
     if (isAdmin() || $('[data-go5]', m)) return;
     m.insertAdjacentHTML('beforeend', '<div class="card list" style="margin-top:12px"><button class="li" data-go5="guide"><span class="lic">' + icon('note') + '</span><div class="t"><b>Guide</b><div class="small muted">How feed money flows, recipes, broiler figures</div></div><span class="chev">›</span></button></div>');
     $$('[data-go5]', m).forEach(function (el) { el.onclick = function () { go(el.getAttribute('data-go5'), true); }; });
+  };
+})();
+</script>
+
+<script>
+// =====================================================================================================
+// PRICE CHECK · added 26 Dec 2026 (page side; the server side is at the bottom of Code.gs).
+// · Staff: the report goes in as always. If the price is not the usual one, a small note says the usual
+//   price, and "I typed it wrong" opens the form again. Nothing stops them.
+// · Admin: your own entry asks what the difference means. Reports from staff wait in Prices to check.
+// =====================================================================================================
+function pcRows(p) {
+  var each = p.unit ? ' a ' + p.unit : '';
+  return '<div class="card list" style="margin:0"><div class="li"><div class="t small muted">Usual price<div>' + esc(p.from || '') + '</div></div><b class="num">' + money(p.usual) + esc(each) + '</b></div>' +
+    '<div class="li"><div class="t small muted">Price typed</div><b class="num">' + money(p.typed) + esc(each) + '</b></div>' +
+    '<div class="li"><div class="t small muted">Difference' + (Number(p.qty) > 1 ? ' on ' + qty(p.qty) + ' ' + esc(p.unit || '') : '') + '</div><b class="num ' + (p.diff > 0 ? 't-bad' : 't-warn') + '">' + money(Math.abs(p.diff)) + (p.diff > 0 ? ' more' : ' less') + '</b></div></div>';
+}
+function pcGentle(job, res) {
+  var p = res.price; $$('.rc-sent .small').forEach(function (e) { if (/tab of the Sheet/.test(e.textContent)) e.textContent = 'It waits in the PRICE_CHECKS tab until the manager passes it.'; });
+  sheet('<h3>Sent ✓</h3><p>The price of <b>' + esc(p.what) + '</b> is not the usual one. The manager will check it, so you can carry on.</p>' + pcRows(p) +
+    '<button class="btn" data-close>It is right</button><button class="btn ghost" id="pcBad">I typed it wrong</button>');
+  $('#pcBad').onclick = function () { closeSheet(); openForm(job.formId, job.a, { replaces: job.replaces }); ST.form.who = job.who; ST.form.closes = p.id || null; if (!p.id && res.entryId && !job.quick) ST.form.replaces = res.entryId; reRender(); };
+}
+function pcAsk(job, res) {
+  var p = res.price, F = ST.form, here = F && F.job === job.id && ST.view === 'form', others = (res.warnings || []).filter(function (w) { return w !== p.text; });
+  if (here) { F.result = null; F.job = null; F.tried = true; reRender(); }
+  sheet('<h3>Has the price changed?</h3><p><b>' + esc(p.what) + '</b> does not match the usual price.</p>' + pcRows(p) +
+    (others.length ? '<div class="msg warn"><ul>' + others.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>' : '') +
+    '<button class="btn" id="pcNew">The price has changed</button><button class="btn ghost" id="pcOnce">Only this time</button><button class="btn ghost" id="pcFix">I typed it wrong</button>' +
+    '<div class="small muted">"The price has changed" makes ' + money(p.typed) + ' the usual price from that day.</div>');
+  var again = function (price) {
+    closeSheet(); job.confirm = true; job.price = price;
+    if (here && ST.form === F && ST.view === 'form') { F.job = job.id; F.result = { status: 'ok', message: 'Saved ✓', sending: true }; reRender(); window.scrollTo(0, 0); } else toast('Saving…');
+    sendJob(job);
+  };
+  $('#pcNew').onclick = function () { again('new'); };
+  $('#pcOnce').onclick = function () { again('once'); };
+  $('#pcFix').onclick = function () { closeSheet(); if (here && ST.form === F && ST.view === 'form') return; openForm(job.formId, job.a, { replaces: job.replaces }); ST.form.who = job.who; ST.form.closes = job.closes || null; reRender(); };
+}
+VIEWS.prices = function (m) {
+  m.innerHTML = '<div class="gx"><div class="loading">Loading…</div></div>';
+  api('priceChecks', ST.token).then(function (R) {
+    if (ST.view !== 'prices' || !document.body.contains(m)) return;
+    var card = function (r) {
+      return '<div class="card stack" data-pc="' + esc(r.id) + '"><div class="row"><b>' + esc(r.what) + '</b><span class="pill ' + (r.diff > 0 ? 'p-bad' : 'p-warn') + '">' + money(Math.abs(r.diff)) + (r.diff > 0 ? ' more' : ' less') + '</span></div>' +
+        '<div class="small muted">' + esc(r.kind) + ' · ' + nameYou(r.by) + ' · ' + esc(niceDate(r.date)) + (r.vendor ? ' · ' + esc(r.vendor) : '') + ' · ' + money(r.total) + ' in all</div>' + pcRows(r) +
+        '<button class="btn" data-pd="new">The price has changed</button><div class="btns"><button class="btn ghost" data-pd="once">Only this time</button><button class="btn ghost" data-pd="fix">Correct it</button></div><button class="linkbtn" data-pd="no">Do not accept it</button></div>';
+    };
+    var done = function (r) { return '<div class="li"><div class="t"><b>' + esc(r.what) + '</b><div class="small muted">' + esc(r.date) + ' · ' + nameYou(r.by) + ' · usual ' + money(r.usual) + ', typed ' + money(r.typed) + (r.note ? ' · ' + esc(r.note) : '') + '</div></div><span class="pill p-mute">' + esc(r.status) + '</span></div>'; };
+    m.innerHTML = '<div class="gx stack">' + (R.waiting.length ? '<div class="small muted">' + (R.hold ? 'These are not in your figures yet. They go in when you pass them.' : 'These are already in your figures. Check them all the same.') + '</div>' + R.waiting.map(card).join('') : '<div class="card stack" style="text-align:center"><b>No prices to check.</b><span class="small muted">When a purchase or expense is not at its usual price, it comes here.</span></div>') +
+      (R.done.length ? '<div class="sec">Checked before</div><div class="card list">' + R.done.map(done).join('') + '</div>' : '') + '</div>';
+    $$('[data-pd]', m).forEach(function (b) { b.onclick = function () {
+      var id = b.closest('[data-pc]').getAttribute('data-pc'), c = b.getAttribute('data-pd');
+      if (c === 'fix') { api('priceOpen', ST.token, id).then(function (e) { openForm(e.formId, e.answers, { replaces: e.replaces }); ST.form.closes = e.closes; }).catch(function (e) { toast(e.message || e); }); return; }
+      var send = function (note) {
+        $$('button', b.closest('[data-pc]')).forEach(function (x) { x.disabled = true; });
+        api('priceDecide', ST.token, id, c, note || '').then(function (res) {
+          if (res.status !== 'ok') { toast((res.errors || []).join(' ')); render(); return; }
+          toast(res.message); applyFresh(res.fresh); loadNotices(); if (ST.view === 'prices') render();
+        }).catch(function (e) { toast(e.message || e); render(); });
+      };
+      if (c !== 'no') { send(''); return; }
+      sheet('<h3>Do not accept it</h3><p class="small muted">It stays out of your figures. The report is kept in PRICE_CHECKS with your reason.</p><label class="q" for="pcWhy">Why? (you can leave it empty)</label><input class="in" id="pcWhy" placeholder="For example: the receipt says 150"><button class="btn danger" id="pcNo">Do not accept it</button><button class="btn ghost" data-close>Go back</button>');
+      $('#pcNo').onclick = function () { var w = $('#pcWhy').value; closeSheet(); send(w); };
+    }; });
+  }).catch(function (e) { m.innerHTML = '<div class="msg bad">' + esc(e.message || e) + '</div>'; });
+};
+(function () {
+  var fm = VIEWS.more;
+  VIEWS.more = function (m) {
+    fm(m);
+    if (!isAdmin() || $('[data-go6]', m)) return;
+    var at = $('[data-go3="reports"]', m) || $('[data-go5]', m) || $('[data-go3]', m); if (!at) return;
+    at.insertAdjacentHTML('beforebegin', '<button class="li" data-go6="prices"><span class="lic">' + icon('coins') + '</span><div class="t"><b>Prices to check</b><div class="small muted">Purchases and expenses that are not at the usual price</div></div><span class="chev">›</span></button>');
+    $('[data-go6]', m).onclick = function () { go('prices', true); };
   };
 })();
 </script>
