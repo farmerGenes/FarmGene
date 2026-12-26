@@ -7,7 +7,7 @@
 /* WHERE AM I. Opened from the Apps Script /exec link, the page lives on a googleusercontent.com address and Google's own
    connection (google.script.run) is already there. Then every GitHub-only part below steps aside, so this backup works
    on its own even when GitHub is down. On GitHub, everything runs as before. */
-window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-26 PRICES';
+window.__ONE_FILE = 'GENET FARMS ONE FILE 2026-12-26 EXCEL';
 window.__IN_GAS = /\.googleusercontent\.com$/.test(location.hostname);
 if (window.__IN_GAS) document.write('<base target="_top">');
 </script>
@@ -1847,10 +1847,10 @@ VIEWS.batches = function (m) {
         '<small>' + esc(b.breed || '') + (b.stage ? ' · ' + esc(b.stage) : '') + ' · ' + esc(b.pen || '') + (b.ageWeeks != null ? ' · week ' + b.ageWeeks : '') + '</small>' +
         '<div class="row small"><span>Birds on farm</span><b class="num">' + qty(b.onFarm) + '</b></div><div class="row small"><span>Lay rate (7 days)</span><b class="num">' + (b.layRate7 == null ? '—' : b.layRate7 + '%') + '</b></div></button>';
     };
-    m.innerHTML = '<div class="sec" style="margin-top:4px">Running now · ' + act.length + '</div>' + (act.length ? '' : '<div class="card small muted">No batch is running. Start one with Record a batch event below.</div>') + '<div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">' + act.map(card).join('') + '</div>' + (old.length ? '<div class="sec">Closed · ' + old.length + '</div><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">' + old.map(card).join('') + '</div>' : '') +
-      '<div style="margin-top:14px"><button class="btn ghost" id="bev">Record a batch event</button></div>';
+    m.innerHTML = '<div class="sec" style="margin-top:4px">Running now · ' + act.length + '</div>' + (act.length ? '' : '<div class="card small muted">No batch is running. Start one with Add a new batch below.</div>') + '<div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">' + act.map(card).join('') + '</div>' + (old.length ? '<div class="sec">Closed · ' + old.length + '</div><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">' + old.map(card).join('') + '</div>' : '') +
+      '<div style="margin-top:14px"><button class="btn" id="bnew">Add a new batch</button><button class="btn ghost" id="bev" style="margin-top:8px">Move, change stage or close a batch</button></div>';
     $$('[data-b]', m).forEach(function (el) { el.onclick = function () { ST.batchId = el.getAttribute('data-b'); go('batch', true); }; });
-    $('#bev').onclick = function () { openForm('BATCH'); };
+    $('#bev').onclick = function () { openForm('BATCH'); }; if ($('#bnew')) $('#bnew').onclick = function () { openForm('BATCH', { Action: 'Open' }); };
   });
 };
 VIEWS.batch = function (m) {
@@ -2704,7 +2704,7 @@ VIEWS.lists = function (m) {
 
 // ---------------- forms editor ----------------
 var TYPES = [['choice', 'Tap one answer'], ['dropdown', 'Pick from a long list'], ['number', 'Number'], ['money', 'Money'], ['percent', 'Percent'], ['text', 'Short text'], ['longtext', 'Long text'], ['date', 'Date'], ['unit', 'Unit (follows an item)'], ['section', 'Section heading']];
-var ENGINE_NAMES = { PRODUCTION: 'Daily production', STOCK_FEED: 'Feed birds (stock out)', STOCK_HEALTH: 'Health (stock out)', STOCK_MIX: 'Mix feed', SALE: 'Sale', STOCK_BUY: 'Buy stock (stock in)', EXPENSE: 'Expense', PAYMENT: 'Debt payment', STOCK_MOVE: 'Other stock move', BATCH: 'Batch event', CASH: 'Cash movement', NOTE: 'Note', QUOTE: 'Calculator (saves nothing)' };
+var ENGINE_NAMES = { PRODUCTION: 'Daily production', STOCK_FEED: 'Feed birds (stock out)', STOCK_HEALTH: 'Health (stock out)', STOCK_MIX: 'Mix feed', SALE: 'Sale', STOCK_BUY: 'Buy stock (stock in)', EXPENSE: 'Expense', PAYMENT: 'Debt payment', STOCK_MOVE: 'Stock loss or transfer', BATCH: 'New batch or batch change', CASH: 'Cash in or out', NOTE: 'Note', QUOTE: 'Calculator (saves nothing)' };
 VIEWS.forms = function (m) {
   m.innerHTML = '<div class="loading">Loading forms…</div>';
   api('adminFormDefs', ST.token).then(function (d) {
@@ -2980,14 +2980,14 @@ function pushBoxHtml() {
   var c = PUSHC, t = '<b>🔔 Phone alerts</b>';
   if (window.__IN_GAS) return '<div class="card small muted">🔔 Phone alerts work in the app on your home screen (the GitHub link), not in this backup link.</div>';
   if (pushIOS() && !pushHome()) return '<div class="card">' + t + '<div class="small">On iPhone, alerts work once the app is on your Home Screen: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open it from there.</div></div>';
-  if (!pushCan()) return '<div class="card">' + t + '<div class="small">This browser cannot show alerts. Use Chrome on Android, or the Home Screen app on iPhone.</div></div>';
+  if (!pushCan()) return '<div class="card">' + t + '<div class="small">This browser cannot show alerts. Use Chrome on a laptop or on an Android phone that has Google Play, or the Home Screen app on iPhone.</div></div>';
   if (!c) return '<div class="card">' + t + '<div class="small muted">Checking…</div></div>';
   if (!c.ready) return '<div class="card">' + t + '<div class="small">' + (isAdmin() ? 'Not set up yet. Run setupPhoneAlerts in the Apps Script editor, as in the steps.' : 'Not set up yet. Ask the admin.') + '</div></div>';
   if (!c.on) return '<div class="card">' + t + '<div class="small">Switched off for the farm (SETTINGS › PhoneAlerts = No).</div></div>';
   if (Notification.permission === 'denied') return '<div class="card">' + t + '<div class="small">Alerts are blocked for this app in the phone’s settings. Allow notifications for it there, then come back here.</div></div>';
-  if (pushOnHere()) return '<div class="card"><b>🔔 Phone alerts are on for this phone</b>' + pushKindsHtml(c) +
+  if (pushOnHere()) return '<div class="card"><b>🔔 Alerts are on for this device</b>' + pushKindsHtml(c) +
     '<div class="acts" style="margin-top:10px"><button class="btn small" id="pushTest">Send a test</button><button class="linkbtn" id="pushOff">Turn off</button></div></div>';
-  return '<div class="card"><b>🔔 Turn on phone alerts</b><div class="small">Free, and only when something needs doing. You would get:</div>' + pushKindsHtml(c) +
+  return '<div class="card"><b>🔔 Turn on alerts for this device</b><div class="small">Free, and only when something needs doing. You would get:</div>' + pushKindsHtml(c) +
     '<div class="acts" style="margin-top:10px"><button class="btn small" id="pushOn">Turn on</button></div></div>';
 }
 function pushBind(el) {
@@ -3013,7 +3013,7 @@ function pushRedraw() {
 })();
 // A one-time invite on the first screen (GitHub app, alerts set up, this phone not on yet). "Not now" waits 14 days.
 function pushInviteHtml() {
-  return '<div class="card" id="pushInvite" style="margin-bottom:12px"><b>🔔 Turn on phone alerts</b><div class="small">A reminder when a vaccine is due or today’s eggs are not recorded' +
+  return '<div class="card" id="pushInvite" style="margin-bottom:12px"><b>🔔 Turn on alerts for this device</b><div class="small">A reminder when a vaccine is due or today’s eggs are not recorded' +
     (PUSHC && PUSHC.kinds && PUSHC.kinds.length > 2 ? ', and more' : '') + '. Free, and you can switch it off any time.</div>' +
     '<div class="acts" style="margin-top:10px"><button class="btn small" id="pushOn">Turn on</button><button class="linkbtn" id="pushLater">Not now</button></div></div>';
 }
@@ -3634,13 +3634,14 @@ VIEWS.batches = function (m) {
     };
     var revId = ST.reviewId && act.some(function (b) { return b.id === ST.reviewId; }) ? ST.reviewId : (act[0] || {}).id;
     m.innerHTML = '<div class="gx">' + gxIsg(['Running now · ' + act.length, 'Finished · ' + old.length], tab, 'gxbt') +
-      (list.length ? '<div class="gx-lc2">' + list.map(card).join('') + '</div>' : '<div class="gx-card gx-mini">' + (tab === 0 ? 'No batch is running. Start one with Record a batch event below.' : 'No finished batches yet.') + '</div>') +
+      (list.length ? '<div class="gx-lc2">' + list.map(card).join('') + '</div>' : '<div class="gx-card gx-mini">' + (tab === 0 ? 'No batch is running. Start one with Add a new batch below.' : 'No finished batches yet.') + '</div>') +
       (tab === 0 && revId && can('batches') ? '<div class="gx-caps">' + esc(revId) + ' · review</div><button type="button" class="gx-card" data-gxrev="' + esc(revId) + '" style="display:block;width:100%;text-align:left;color:var(--ink)"><b>Are we following the plan?</b><div class="gx-mini">Quarters are 13-week blocks from each batch’s start, with a check each month.</div></button>' : '') +
-      (formDef('BATCH') ? '<button class="btn ghost" id="bev" style="margin-top:6px">Record a batch event</button>' : '') + '</div>';
+      (formDef('BATCH') ? '<button class="btn" id="bnew" style="margin-top:6px">Add a new batch</button>' + (act.length || old.length ? '<button class="btn ghost" id="bev" style="margin-top:8px">Move, change stage or close a batch</button>' : '') : '') + '</div>';
     $$('[data-gxbt]', m).forEach(function (el) { el.onclick = function () { ST.gxBTab = +el.getAttribute('data-gxbt'); render(); }; });
     $$('[data-b]', m).forEach(function (el) { el.onclick = function () { ST.batchId = el.getAttribute('data-b'); go('batch', true); }; });
     $$('[data-gxrev]', m).forEach(function (el) { el.onclick = function () { ST.reviewId = el.getAttribute('data-gxrev'); go('review', true); }; });
     var bev = $('#bev', m); if (bev) bev.onclick = function () { openForm('BATCH'); };
+    var bnew = $('#bnew', m); if (bnew) bnew.onclick = function () { openForm('BATCH', { Action: 'Open' }); };
   });
   if (!ST.home && can('batches')) gxLoadHome(function () { if (ST.view === 'batches' && !$('.sheet')) { var mm = $('#vbody'); if (mm && mm === m) VIEWS.batches(mm); } });
 };
@@ -3759,7 +3760,7 @@ VIEWS.reports = function (m) {
       : '<label class="small muted" for="gxRy">Which year?</label><select class="gx-in" id="gxRy">' + years.map(function (x) { return '<option' + (x === yr ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select>') +
     '<button class="btn" id="gxRgo" style="margin-top:12px">Make the PDF</button></div>' +
     '<div class="gx-card"><div class="gx-nh"><b>What is in it</b></div><div class="gx-mini" style="line-height:1.55">Everything recorded in that ' + (kind === 0 ? 'month' : 'year') + ', summed up: money in and out, true cost and profit, sales by product and the top customers, ' +
-    'eggs, deaths and feed by batch, health and vaccines, batch events, notes, who owes now, and who filed how many entries.' + (kind === 1 ? ' The year also has month by month, and each batch’s review against its plan.' : '') + '</div></div></div>';
+    'eggs, deaths and feed by batch, health and vaccines, batch changes, notes, who owes now, and who filed how many entries.' + (kind === 1 ? ' The year also has month by month, and each batch’s review against its plan.' : '') + '</div></div></div>';
   $$('[data-gxrk]', m).forEach(function (el) { el.onclick = function () { ST.gxRepKind = +el.getAttribute('data-gxrk'); render(); }; });
   var rm = $('#gxRm', m); if (rm) rm.onchange = function () { ST.gxRepMonth = this.value; };
   var ry = $('#gxRy', m); if (ry) ry.onchange = function () { ST.gxRepYear = this.value; };
@@ -3815,7 +3816,7 @@ function gxReportPdf(R) {
   }
   C = C.concat(pdfHead('Health and vaccines', gxCount(R.health.events, 'health record') + ', ' + gxCount(R.health.vaccinations, 'vaccination') + '.'));
   if (R.health.byType.length) C.push(pdfTable(['What was done', 'Times'], R.health.byType.map(function (x) { return [x.name, pdfQty(x.value)]; })));
-  if (R.batchEvents.length) { C = C.concat(pdfHead('Batch events')); C.push(pdfTable(['Date', 'What', 'Batch', 'Details'], R.batchEvents.map(function (e) { return [pdfDate(e.date), e.action, e.batch, e.detail]; }), ['auto', 'auto', 'auto', '*'], { leftAll: true })); }
+  if (R.batchEvents.length) { C = C.concat(pdfHead('Batch changes')); C.push(pdfTable(['Date', 'What', 'Batch', 'Details'], R.batchEvents.map(function (e) { return [pdfDate(e.date), e.action, e.batch, e.detail]; }), ['auto', 'auto', 'auto', '*'], { leftAll: true })); }
   if (R.notes.length) { C = C.concat(pdfHead('Notes', 'What people noticed and decided.')); C.push(pdfTable(['Date', 'Topic', 'What was seen', 'By'], R.notes.map(function (n) { return [pdfDate(n.date), n.topic, n.text + (n.decision ? ' · Decision: ' + n.decision : '') + (n.action ? ' · Next: ' + n.action : ''), n.by]; }), ['auto', 'auto', '*', 'auto'], { leftAll: true, size: 8.5 })); }
   if (R.owedNow) { C = C.concat(pdfHead('Who owes the farm today', 'Total ' + pdfMoney(R.owedNow.total) + (R.weOweNow > 0 ? '. The farm owes suppliers ' + pdfMoney(R.weOweNow) + '.' : '.'))); if (R.owedNow.top.length) C.push(pdfTable(['Customer', 'Owes', 'Days'], R.owedNow.top.map(function (d) { return [d.name, pdfMoney(d.value), d.days == null ? '-' : pdfQty(d.days)]; }))); }
   C = C.concat(pdfHead('Who filed the records', gxCount(R.entries.total, 'entry', 'entries') + ' in all.'));
@@ -3889,7 +3890,7 @@ VIEWS.breeds = function (m) {
       (L.BREEDS ? '' : '<div class="gx-mini">The Sheet links show for the owner when the app is opened while signed in as the owner.</div>') + '</div>' +
       '<button type="button" class="gx-cta" id="gfPlanNew">' + gxSvg('plus', 20) + 'Plan a new batch</button>' +
       '<div class="gx-caps">Your breeds · ' + R.breeds.length + '</div>' +
-      (R.breeds.length ? '<div class="gx-lc2">' + R.breeds.map(card).join('') + '</div>' : '<div class="gx-card gx-mini">No breeds yet. Add one in the BREEDS tab, or type a new one when you open a batch.</div>') +
+      (R.breeds.length ? '<div class="gx-lc2">' + R.breeds.map(card).join('') + '</div>' : '<div class="gx-card gx-mini">No breeds yet. Add one in the BREEDS tab, or type a new one when you add a new batch.</div>') +
       '<div class="gx-card" style="margin-top:6px"><b>Batch history in the Sheet</b><div class="gx-mini" style="margin:2px 0 10px">The BATCH_HISTORY tab lists every batch with the supplier’s figures against what happened. It is all formulas, so it works without the app. Refresh it after you add a column to BREED_WEEKS.</div>' +
       '<button type="button" class="btn ghost" id="gfHist">' + (R.hasHistoryTab ? 'Refresh the BATCH_HISTORY tab' : 'Make the BATCH_HISTORY tab') + '</button>' + (L.BATCH_HISTORY ? gfSheetBtn(L.BATCH_HISTORY, 'Open BATCH_HISTORY') : '') + '</div></div>';
     $$('[data-gfbreed]', m).forEach(function (el) { el.onclick = function () { ST.gfBreed = el.getAttribute('data-gfbreed'); go('breed', true); }; });
@@ -3971,7 +3972,7 @@ VIEWS.planbatch = function (m) {
       if (R.firstEggs || R.peak) h += '<div class="gx-card"><div class="gf-2">' + (R.firstEggs ? '<div><div class="gx-mini">First eggs</div><div class="gf-big">About ' + esc(new Date(R.firstEggs.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</div><div class="gx-mini">week ' + R.firstEggs.week + '</div></div>' : '') +
         (R.peak ? '<div><div class="gx-mini">Eggs a day at peak</div><div class="gf-big">About ' + qty(R.peak.eggsDay) + '</div><div class="gx-mini">weeks ' + R.peak.from + (R.peak.to !== R.peak.from ? ' to ' + R.peak.to : '') + '</div></div>' : '') + '</div></div>';
     }
-    h += '<button type="button" class="gx-cta" id="gpSave">Save this plan</button><div class="gx-mini" style="text-align:center;margin:-2px 0 10px">It goes on the farm calendar. When the chicks arrive, open the batch with the same code' + (R.breed ? '' : '') + ' and its plan is saved for the batch review.</div>';
+    h += '<button type="button" class="gx-cta" id="gpSave">Save this plan</button><div class="gx-mini" style="text-align:center;margin:-2px 0 10px">It goes on the farm calendar. When the chicks arrive, add the new batch with the same code' + (R.breed ? '' : '') + ' and its plan is saved for the batch review.</div>';
     if (R.planned && R.planned.length) h += '<div class="gx-caps">Planned batches · ' + R.planned.length + '</div><div class="gx-card">' + R.planned.map(function (p) {
       return '<div class="gx-prow"><span class="t"><b>' + esc(p.batch) + ' · ' + esc(p.breed) + '</b><small>' + qty(p.birds) + ' birds · arrive ' + esc(gfShort(p.arrive)) + '</small></span><button type="button" class="linkbtn" data-gpcan="' + esc(p.planId) + '">Cancel</button></div>';
     }).join('') + '</div>';
@@ -4185,8 +4186,8 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
 // How the app looks › Filling in a form: "Short steps" is this; "Whole form on one page" is the old look.
 // =====================================================================================================
 (function () {
-  var REC_ORDER = ['PROD', 'FEED', 'MIX', 'SALE', 'HEALTH', 'SPEND', 'PAY', 'NOTE'];   // 22 Dec: Make feed (MIX) joins the main list; later: Buy stock + Expense are one row, Money spent
-  var REC_HINT = { PRODUCTION: 'Eggs, deaths, culls', STOCK_FEED: 'Feed given to a batch', SALE: 'Eggs or birds sold', STOCK_HEALTH: 'Vaccine, drug or a check', EXPENSE: 'Money spent', STOCK_BUY: 'Feed, drugs, trays', PAYMENT: 'Someone paid, or you paid', NOTE: 'Something you noticed', BATCH: 'Open, move or close a batch', STOCK_MIX: 'Feed you made', STOCK_MOVE: 'Count, loss or use of stock', CASH: 'Money moved between accounts', QUOTE: 'A price for a customer' };
+  var REC_ORDER = ['PROD', 'FEED', 'MIX', 'SALE', 'HEALTH', 'SPEND', 'PAY', 'NOTE'];   // 22 Dec: Make feed (MIX) joins the main list; later: Buy stock + Expense are one row, Expenses
+  var REC_HINT = { PRODUCTION: 'Eggs, deaths, culls', STOCK_FEED: 'Feed given to a batch', SALE: 'Eggs or birds sold', STOCK_HEALTH: 'Vaccine, drug or a check', EXPENSE: 'Labour, transport, bills', STOCK_BUY: 'Feed, drugs, trays', PAYMENT: 'Someone paid, or you paid', NOTE: 'Something you noticed', BATCH: 'Add, move or close a batch', STOCK_MIX: 'Feed you made', STOCK_MOVE: 'Count, loss or use of stock', CASH: 'Money moved between accounts', QUOTE: 'A price for a customer' };
   // Forms with no section rows are split here: [page name, the question that starts the page]
   var SPLIT = { SALE: [['What was sold', ''], ['Who paid', 'Customer']], STOCK_BUY: [['What you bought', ''], ['Payment', 'PaidHow|AmountPaid']], EXPENSE: [['What it was', ''], ['Payment', 'PaidHow|AmountPaid']], PAYMENT: [['Who paid', ''], ['How much', 'Amount']] };
   var ICK = '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -4198,9 +4199,9 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     var fs = (ST.boot.forms || []).slice(), main = [];
     var find = function (id) { return fs.filter(function (x) { return x.FormID === id; })[0]; }, pair = [];
     REC_ORDER.forEach(function (id) {
-      if (id === 'SPEND') {   // Money spent: one row, two equal choices, so neither hides the other
+      if (id === 'SPEND') {   // Expenses: one row, two equal choices, so neither hides the other
         var b = find('BUY'), e = find('EXP');
-        if (b && e) { pair = [b, e]; main.push({ FormID: '__SPEND', Title: 'Money spent', Subtitle: 'Stock for the store, or a cost or bill', Icon: 'receipt', Engine: '__SPEND' }); }
+        if (b && e) { pair = [b, e]; main.push({ FormID: '__SPEND', Title: 'Expenses', Subtitle: 'Stock you buy, or any other expense', Icon: 'receipt', Engine: '__SPEND' }); }
         else if (b || e) main.push(b || e);
         return;
       }
@@ -4228,8 +4229,8 @@ function prAddMonthsC(ym, n) { var y = +ym.slice(0, 4), mo = +ym.slice(5, 7) - 1
     h += '<div class="rc-list">' + L.main.map(function (f) {
       if (f.FormID !== '__SPEND') return recRow(f, cur === f.FormID);
       var on = cur === 'BUY' || cur === 'EXP', open = on || ST.rcSpend;
-      return recRow(f, on) + (open ? '<div class="rc-spend"><button type="button" class="rc-sp' + (cur === 'BUY' ? ' on' : '') + '" data-rcform="BUY"><b>Stock for the store</b><span>Feed, ingredients, drugs, trays. It goes into the store and counts as a cost when it is used.</span></button>' +
-        '<button type="button" class="rc-sp' + (cur === 'EXP' ? ' on' : '') + '" data-rcform="EXP"><b>A cost or bill</b><span>Labour, transport, chicks, rent, bills. It counts as a cost at once.</span></button></div>' : '');
+      return recRow(f, on) + (open ? '<div class="rc-spend"><button type="button" class="rc-sp' + (cur === 'BUY' ? ' on' : '') + '" data-rcform="BUY"><b>Stock for the store</b><span>Feed, ingredients, drugs, trays. It goes into the store and counts as an expense when it is used.</span></button>' +
+        '<button type="button" class="rc-sp' + (cur === 'EXP' ? ' on' : '') + '" data-rcform="EXP"><b>Any other expense</b><span>Labour, transport, chicks, rent, bills. It counts as an expense at once.</span></button></div>' : '');
     }).join('') + '</div>';
     if (L.rest.length) {
       var open = ST.rcMore || L.rest.some(function (f) { return f.FormID === cur; });
@@ -4500,7 +4501,7 @@ function gfNewHelp(x, v) {
 //   "Making ... bags takes": the same rows as RECIPES and RECIPE_LINES in the Sheet.
 // · Broilers: Home, Batches and the batch page show weight against the guide, FCR, feed per bird, cost per kg
 //   and the expected result. The daily record asks for a weekly weigh-in instead of eggs.
-// · Record › Money spent: one row, two equal choices (Stock for the store, A cost or bill).
+// · Record › Expenses: one row, two equal choices (Stock for the store, Any other expense).
 // · More › Guide: how feed money flows, recipes, broiler figures, where prices and costs live.
 // =====================================================================================================
 TITLES.recipes = 'Recipes'; TITLES.recipe = 'Recipe'; TITLES.guide = 'Guide';
@@ -4745,7 +4746,7 @@ VIEWS.guide = function (m) {
   var sec = function (t, body) { return '<div class="gx-card gf-guide"><b>' + t + '</b>' + body + '</div>'; }, p = function (t) { return '<p>' + t + '</p>'; };
   m.innerHTML = '<div class="gx">' +
     sec('How feed money flows', p('Money is counted once, at the moment it leaves the store for the birds. Buying only fills the store.') +
-      '<ol><li><b>Buy</b> (Money spent › Stock for the store): 1 bag of maize for GH₵ 200 goes into the store. It is in Stock bought, not yet a cost.</li>' +
+      '<ol><li><b>Buy</b> (Expenses › Stock for the store): 1 bag of maize for GH₵ 200 goes into the store. It is in Stock bought, not yet a cost.</li>' +
       '<li><b>Make feed</b>: the maize comes out of the store and the same value goes back in as feed. Nothing is spent, so nothing is counted.</li>' +
       '<li><b>Feed birds</b>: the feed leaves the store for a batch. Now it is a cost, once, at what its ingredients cost.</li></ol>' +
       p('So if you buy 1 bag at GH₵ 200 and take it for feed, the GH₵ 200 is counted once, when that feed is given. In the Sheet: STOCK_MOVES rows marked Used (feeding, use, loss) are the cost; Purchase, Mix Ingredient and Mix Output rows are not. DASHBOARD › True cost = Expenses + Stock used.')) +
@@ -4862,6 +4863,208 @@ VIEWS.prices = function (m) {
 
 <script>
 start();
+</script>
+<style>
+.bp-e{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center;margin:0 0 8px}
+.bp-v{border-top:1px solid var(--line);padding:12px 0}.bp-v:first-child{border-top:0;padding-top:0}
+.bp-v .gf-2{margin-top:8px}.bp-v label,.bp-e label{font-size:.78rem;color:var(--muted);display:block}.bp-v .in,.bp-e .in{color:var(--ink);font-size:1rem}
+</style>
+<script>
+// =====================================================================================================
+// NEW BATCH: WHAT IT WILL FOLLOW, AND CHANGING IT · added 26 Dec 2026 (server: end of Code.gs)
+// · Adding a batch shows the breed's feed and vaccine plan, with the days worked out, and a button to change it.
+// · Breed guide has the same button. A change is for the breed, so every batch of it follows.
+// · A batch added by mistake can be taken off from its own page.
+// =====================================================================================================
+TITLES.breedplan = 'Feed and vaccines';
+var BP_ACT = { 'Open': 'Add a new batch', 'Stage Change': 'Change its stage', 'Transfer House/Pen': 'Move it to another pen', 'Close': 'Close it', 'Reopen Batch': 'Open it again', 'Record Correction / Note': 'Write a note' };
+function bpDue(day, week) { var m = String(day || '').match(/^\s*day\s*(\d+)/i); return m ? Math.max(0, +m[1] - 1) : ((+week || 1) - 1) * 7; }
+(function () {
+  // plain words for the choices; what is saved stays the same
+  var _so = S_options; S_options = function (f, D, a) { var o = _so(f, D, a); if (/LIST:BatchActions/i.test(String(f.Options || ''))) o.opts.forEach(function (p) { if (BP_ACT[p.value]) p.label = BP_ACT[p.value]; }); return o; };
+  var _at = autoText; autoText = function (x, v) { return x.Key === 'Action' && BP_ACT[v] ? BP_ACT[v] : _at(x, v); };
+  var _of = openForm; openForm = function (id, pre, opts) {
+    _of(id, pre, opts); var F = ST.form;
+    if (id === 'BATCH' && F && pre && BP_ACT[pre.Action]) {
+      F.title = pre.Action === 'Open' ? 'Add a new batch' : pre.Action === 'Close' ? 'Close a batch' : F.title;
+      F.fields = F.fields.map(function (x) { return x.Key === 'Action' ? Object.assign({}, x, { Compact: 'Y' }) : x; }); render();
+    }
+  };
+  var _ch = calcHtml; calcHtml = function (F, R) {
+    var a = F.a;
+    if (F.engine !== 'BATCH' || a.Action !== 'Open' || !a.Breed || !isAdmin()) return _ch(F, R);
+    var G = (ST.bpG = ST.bpG || {})[a.Breed];
+    if (!G) {
+      if (!ST.bpWait) { ST.bpWait = 1; api('breedGuide', ST.token, a.Breed).then(function (r) { ST.bpWait = 0; ST.bpG[a.Breed] = r; bpFill(); }).catch(function () { ST.bpWait = 0; ST.bpG[a.Breed] = { weeks: [], vaccines: [] }; bpFill(); }); }
+      return '<div class="gx-card gx-mini">Reading the ' + esc(a.Breed) + ' plan…</div>';
+    }
+    if (!G.weeks.length && !G.vaccines.length) return '<div class="gx-card gf-warn"><b>' + esc(a.Breed) + ' has no feed or vaccine plan yet</b><div class="gx-mini" style="margin:4px 0 8px">You can still add the batch. Its feed targets and vaccine days show once the plan is in.</div><button type="button" class="btn ghost" data-bpedit="' + esc(a.Breed) + '">Add the plan</button></div>';
+    var birds = S_num(a.StartBirds) || 0, start = a.Date || ST.boot.D.today, wk = G.weeks.filter(function (w) { return w.week <= 3 && w.g != null; });
+    var vac = G.vaccines.map(function (v) { return Object.assign({ due: bpDue(v.day || v.how, v.week) }, v); }).sort(function (x, y) { return x.due - y.due; }).slice(0, 4);
+    return '<div class="gx-card"><b>This batch will follow the ' + esc(a.Breed) + ' plan</b>' +
+      wk.map(function (w) { return '<div class="gx-prow"><span class="gx-st n" style="min-width:74px;text-align:center">Week ' + w.week + '</span><span class="t"><b>' + qty(w.g) + ' g a bird each day</b><small>' + esc(w.type || 'Feed') + (birds ? ' · ' + qty(Math.round(w.g * birds / 100) / 10) + ' kg a day for ' + qty(birds) + ' birds' : '') + '</small></span></div>'; }).join('') +
+      vac.map(function (v) { return '<div class="gx-prow"><span class="gx-st ok" style="min-width:74px;text-align:center">' + esc(new Date(addDays(start, v.due) + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</span><span class="t"><b>' + esc(v.vaccine) + '</b><small>' + esc(v.day || v.how || 'Week ' + v.week) + '</small></span></div>'; }).join('') +
+      '<div class="gx-mini" style="margin:8px 0">' + G.weeks.length + ' weeks of feed and ' + gxCount(G.vaccines.length, 'vaccine') + ' in the plan.</div><button type="button" class="btn ghost" data-bpedit="' + esc(a.Breed) + '">See or change the plan</button></div>';
+  };
+  function bpFill() { var c = $('#calcbox'); if (c && ST.view === 'form' && ST.form) { c.innerHTML = calcHtml(ST.form, resolveForm()); } }
+  document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-bpedit]'); if (!b) return; ST.bpBreed = b.getAttribute('data-bpedit'); ST.bpD = null; go('breedplan', true); });
+  // the breed guide gets the same button
+  var _br = VIEWS.breed; VIEWS.breed = function (m) {
+    _br(m); if (!isAdmin() || !ST.gfBreed) return;
+    var n = 0, t = setInterval(function () {
+      if (ST.view !== 'breed' || ++n > 60) { clearInterval(t); return; }
+      var g = $('.gx', m); if (!g || $('[data-bpedit]', g)) return;
+      clearInterval(t); g.insertAdjacentHTML('afterbegin', '<button type="button" class="btn" data-bpedit="' + esc(ST.gfBreed) + '" style="margin-bottom:12px">Change the feed or vaccines</button>');
+    }, 250);
+  };
+  VIEWS.breedplan = function (m) {
+    var name = ST.bpBreed; if (!name || !isAdmin()) { go('breeds'); return; }
+    if (!ST.bpD) {
+      m.innerHTML = '<div class="loading">Reading the ' + esc(name) + ' plan…</div>';
+      api('breedPlanForEdit', ST.token, name).then(function (r) { ST.bpD = r; if (ST.view === 'breedplan') VIEWS.breedplan(m); }).catch(function (e) { m.innerHTML = '<div class="gx"><div class="gx-card">' + esc((e && e.message) || String(e)) + '</div></div>'; });
+      return;
+    }
+    var D = ST.bpD, types = D.types;
+    var wrow = function (w, i) { return '<div class="bp-e"><label>Week ' + w.week + '<select class="in" data-bpt="' + i + '" aria-label="Feed for week ' + w.week + '">' + types.map(function (t) { return '<option' + (S_eq(t, w.type) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label><label>Grams a bird<input class="in num" inputmode="decimal" data-bpg="' + i + '" value="' + esc(w.g == null ? '' : w.g) + '" aria-label="Grams a bird each day, week ' + w.week + '"></label></div>'; };
+    var vrow = function (v, i) { return '<div class="bp-v"><label>Vaccine or product<input class="in" data-bpv="' + i + '" data-k="name" value="' + esc(v.name) + '"></label><div class="gf-2"><label>When (Day 14 or Week 8)<input class="in" data-bpv="' + i + '" data-k="when" value="' + esc(v.when) + '"></label><label>For 1,000 birds<input class="in num" inputmode="decimal" data-bpv="' + i + '" data-k="per" value="' + esc(v.per == null ? '' : v.per) + '"></label><label>Unit<input class="in" data-bpv="' + i + '" data-k="unit" value="' + esc(v.unit) + '"></label><label>Price for one<input class="in num" inputmode="decimal" data-bpv="' + i + '" data-k="price" value="' + esc(v.price == null ? '' : v.price) + '"></label></div><button type="button" class="linkbtn" data-bpdel="' + i + '" style="margin-top:6px">Take it off</button></div>'; };
+    var more = D.weeks.length > 12 && !ST.bpAll;
+    m.innerHTML = '<div class="gx"><div class="gx-card"><b>This is the plan for every ' + esc(name) + ' batch</b><div class="gx-mini">Your budget uses the same feed and vaccine figures, so its costs move too.</div></div>' +
+      '<div class="gx-caps">Vaccines · ' + D.vac.length + '</div><div class="gx-card">' + (D.vac.map(vrow).join('') || '<div class="gx-mini">No vaccines yet.</div>') + '<button type="button" class="btn ghost" id="bpAdd" style="margin-top:8px">Add a vaccine</button></div>' +
+      '<div class="gx-caps">Feed, week by week</div><div class="gx-card">' + (D.weeks.length ? D.weeks.slice(0, more ? 12 : 999).map(wrow).join('') + (more ? '<button type="button" class="gx-more" id="bpAll">Show all ' + D.weeks.length + ' weeks</button>' : '') : '<div class="gx-mini">No weeks for this breed yet. Add them in the BREED_WEEKS tab of the Sheet.</div>') + '</div>' +
+      '<button type="button" class="btn" id="bpSave">Save the plan</button></div>';
+    $$('[data-bpt]', m).forEach(function (el) { el.onchange = function () { D.weeks[+el.getAttribute('data-bpt')].type = el.value; }; });
+    $$('[data-bpg]', m).forEach(function (el) { el.oninput = function () { D.weeks[+el.getAttribute('data-bpg')].g = el.value; }; });
+    $$('[data-bpv]', m).forEach(function (el) { el.oninput = function () { D.vac[+el.getAttribute('data-bpv')][el.getAttribute('data-k')] = el.value; }; });
+    $$('[data-bpdel]', m).forEach(function (el) { el.onclick = function () { var y = window.scrollY; D.vac.splice(+el.getAttribute('data-bpdel'), 1); VIEWS.breedplan(m); window.scrollTo(0, y); }; });
+    $('#bpAdd', m).onclick = function () { D.vac.push({ when: '', name: '', per: '', unit: '', price: '', notes: '' }); VIEWS.breedplan(m); var n = $$('[data-k="name"]', m); if (n.length) n[n.length - 1].focus(); };
+    var al = $('#bpAll', m); if (al) al.onclick = function () { ST.bpAll = 1; VIEWS.breedplan(m); };
+    $('#bpSave', m).onclick = function () {
+      var b = this; b.disabled = true; b.textContent = 'Saving…';
+      api('saveBreedPlan', ST.token, name, { weeks: D.weeks, vac: D.vac }).then(function (r) {
+        toast(r.message); if (ST.bpG) delete ST.bpG[name]; ST.bpD = null; ST.gfBreeds = null; ST.gfCal = null; ST.home = null; back();
+      }).catch(function (e) { b.disabled = false; b.textContent = 'Save the plan'; toast((e && e.message) || String(e)); });
+    };
+  };
+  // a batch added by mistake
+  var _vb = VIEWS.batch; VIEWS.batch = function (m) {
+    _vb(m); if (ST.view !== 'batch' || !isAdmin() || !formDef('BATCH')) return;
+    var id = ST.batchId;
+    m.insertAdjacentHTML('beforeend', '<div style="margin-top:18px;text-align:center"><button type="button" class="linkbtn" id="bpOff">Added by mistake? Remove this batch</button><div id="bpSure"></div></div>');
+    $('#bpOff', m).onclick = function () {
+      $('#bpSure', m).innerHTML = '<div class="gx-card" style="margin-top:10px;text-align:left"><b>Remove ' + esc(id) + '?</b><div class="gx-mini" style="margin:4px 0 10px">Only for a test or a mistake. If the birds were real and are now sold or gone, close the batch instead.</div><button type="button" class="btn danger" id="bpYes">Yes, remove it</button></div>';
+      $('#bpYes', m).onclick = function () {
+        var b = this; b.disabled = true; b.textContent = 'Removing…';
+        api('removeBatch', ST.token, id, 'Test or mistake').then(function (r) {
+          if (r.status !== 'ok') { b.disabled = false; b.textContent = 'Yes, remove it'; toast(r.errors[0]); return; }
+          toast(r.message); ST.booksBy = {}; ST.home = null; ST.gfCal = null; refreshBoot().catch(function () { }).then(function () { go('batches'); });
+        }).catch(function (e) { b.disabled = false; b.textContent = 'Yes, remove it'; toast((e && e.message) || String(e)); });
+      };
+    };
+  };
+})();
+</script>
+<style>
+#xc{position:fixed;inset:0;z-index:99990;overflow:auto;background:var(--xcb,#fff);color:var(--xct,#1b1b1b);font:16px/1.45 inherit;font-family:inherit;padding:calc(env(safe-area-inset-top) + 14px) 16px 40px}
+#xc .w{max-width:520px;margin:0 auto}#xc h2{font-size:1.35rem;margin:0;font-weight:700}#xc .hd{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+#xc button,#xc .b{font:inherit;font-weight:600;min-height:46px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;padding:10px 16px;cursor:pointer;display:block;width:100%;text-align:center;text-decoration:none;box-sizing:border-box}
+#xc .hd button{width:46px;padding:0;flex:none}#xc .p{background:var(--xca,#0b6b4f);color:var(--xco,#fff);border-color:transparent}#xc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#xc small{display:block;opacity:.72;font-size:.86rem;margin:6px 0 0}#xc .st{border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);padding:16px 0}#xc .st>b{display:block;margin-bottom:8px}
+#xc [hidden]{display:none!important}
+#xc .m{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--xca,#0b6b4f) 14%,transparent);margin-top:10px;white-space:pre-line}#xc input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<script>
+// =====================================================================================================
+// COPY WITH EXCEL · 26 Dec 2026 (server: end of Code.gs). Reads and writes the .xlsx here in the page:
+// only the record tabs inside the file are touched, so formulas, dashboards and the Microsoft Form link stay as they are.
+// The main copy is set here, in the Sheet's "Copy with Excel" tab, or on GitHub in main-copy.txt (google, excel, or app = follow the app).
+// =====================================================================================================
+var XC=(function(){
+  var CFG={call:function(f){var a=[].slice.call(arguments,1);return api.apply(null,[f,ST.token].concat(a))},after:function(){ST.home=null;ST.booksBy={};refreshBoot().then(function(){go('start')})},url:"https://onedrive.live.com/personal/97bc7e8ffe65638c/_layouts/15/doc.aspx?resid=7df9ed28-b847-41e3-b9ec-582c83d15b4a&cid=97bc7e8ffe65638c&action=edit",file:"Genet Farms records.xlsx",ac:"#96600f"}, st={}, NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var U=function(b,o){return b[o]|b[o+1]<<8}, L=function(b,o){return (b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0};
+  var pipe=function(u8,s){return new Response(new Blob([u8]).stream().pipeThrough(s)).arrayBuffer().then(function(a){return new Uint8Array(a)})};
+  var T=null; function crc(b){if(!T){T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}}var r=~0;for(var i=0;i<b.length;i++)r=T[(r^b[i])&255]^(r>>>8);return (~r)>>>0}
+  function unzip(b){var e=b.length-22;while(e>=0&&L(b,e)!==0x06054b50)e--;if(e<0)throw new Error('That is not an Excel file.');var n=U(b,e+10),o=L(b,e+16),F=[];for(var i=0;i<n;i++){var nl=U(b,o+28),x=U(b,o+30),c=U(b,o+32),h=L(b,o+42),nm=new TextDecoder().decode(b.subarray(o+46,o+46+nl)),d=h+30+U(b,h+26)+U(b,h+28),cs=L(b,o+20);F.push({n:nm,m:U(b,o+10),crc:L(b,o+16),cs:cs,us:L(b,o+24),d:b.subarray(d,d+cs)});o+=46+nl+x+c}return F}
+  function text(f){return f.t!=null?Promise.resolve(f.t):(f.m?pipe(f.d,new DecompressionStream('deflate-raw')):Promise.resolve(f.d)).then(function(u){return new TextDecoder().decode(u)})}
+  function put(f,s){var u=new TextEncoder().encode(s);f.t=s;f.crc=crc(u);f.us=u.length;f.m=8;return pipe(u,new CompressionStream('deflate-raw')).then(function(z){f.d=z;f.cs=z.length})}
+  function zip(F){var P=[],C=[],o=0,w=function(a){var u=new Uint8Array(a.reduce(function(s,x){return s+x[1]},0)),p=0;a.forEach(function(x){for(var i=0;i<x[1];i++)u[p++]=Math.floor(x[0]/Math.pow(256,i))&255});return u};
+    F.forEach(function(f){var n=new TextEncoder().encode(f.n),h=w([[0x04034b50,4],[20,2],[2048,2],[f.m,2],[0,2],[33,2],[f.crc,4],[f.cs,4],[f.us,4],[n.length,2],[0,2]]);P.push(h,n,f.d);C.push(w([[0x02014b50,4],[20,2],[20,2],[2048,2],[f.m,2],[0,2],[33,2],[f.crc,4],[f.cs,4],[f.us,4],[n.length,2],[0,2],[0,2],[0,2],[0,2],[0,4],[o,4]]),n);o+=h.length+n.length+f.d.length});
+    var cl=C.reduce(function(s,x){return s+x.length},0);return new Blob(P.concat(C,[w([[0x06054b50,4],[0,2],[0,2],[F.length,2],[F.length,2],[cl,4],[o,4],[0,2]])]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+  var cn=function(r){var n=0;for(var i=0;i<r.length;i++){var c=r.charCodeAt(i);if(c<65)break;n=n*26+c-64}return n-1}, cl=function(n){var s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+  var N=function(x){return '#'+(Math.floor(x*86400+0.05)/86400).toFixed(5)};   // whole seconds, so a time matches on both sides
+  function norm(v){if(v==null||v==='')return '';if(typeof v==='object')return v.f?'\u0001':N(v.d);if(v===true||v===false)return String(v).toUpperCase();var s=String(v).trim().replace(/\r\n/g,'\n'),m;
+    if((m=s.match(/^(\d{4})-(\d\d)-(\d\d)(?:[ T](\d\d):(\d\d)(?::(\d\d))?)?/))&&s.length<25)return N(Date.UTC(+m[1],m[2]-1,+m[3],+m[4]||0,+m[5]||0,+m[6]||0)/864e5+25569);
+    if(/^-?\d+(\.\d+)?(e-?\d+)?$/i.test(s)&&!/^0\d/.test(s))return N(+s);return s.toUpperCase()==='TRUE'||s.toUpperCase()==='FALSE'?s.toUpperCase():s}
+  function book(b){   // the parts of the workbook we need
+    var F=unzip(b),by={};F.forEach(function(f){by[f.n]=f});if(!by['xl/workbook.xml'])throw new Error('That is not an Excel workbook.');
+    return Promise.all([text(by['xl/workbook.xml']),text(by['xl/_rels/workbook.xml.rels']),by['xl/sharedStrings.xml']?text(by['xl/sharedStrings.xml']):'']).then(function(t){
+      var X=function(s){return new DOMParser().parseFromString(s,'application/xml')},rel={},sh={},ss=[];
+      [].forEach.call(X(t[1]).getElementsByTagName('*'),function(r){if(r.localName==='Relationship')rel[r.getAttribute('Id')]=r.getAttribute('Target').replace(/^\/?(xl\/)?/,'xl/')});
+      [].forEach.call(X(t[0]).getElementsByTagNameNS(NS,'sheet'),function(s){sh[s.getAttribute('name')]=by[rel[s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')]]});
+      if(t[2])[].forEach.call(X(t[2]).getElementsByTagNameNS(NS,'si'),function(s){ss.push([].map.call(s.getElementsByTagNameNS(NS,'t'),function(x){return x.parentNode.localName==='rPh'?'':x.textContent}).join(''))});
+      return {F:F,by:by,sh:sh,ss:ss,wb:t[0],X:X}})}
+  function sheet(B,name,hr){var f=B.sh[name];if(!f)return Promise.resolve(null);return text(f).then(function(t){var D=B.X(t),G={f:f,D:D,sd:D.getElementsByTagNameNS(NS,'sheetData')[0],rows:{},head:[],data:[]};
+    [].forEach.call(G.sd.children,function(r){var R={el:r,c:{}};[].forEach.call(r.children,function(c){var i=cn(c.getAttribute('r')||''),ty=c.getAttribute('t'),v=null,q=c.getElementsByTagNameNS(NS,'v')[0],hasF=!!c.getElementsByTagNameNS(NS,'f')[0];
+        if(ty==='inlineStr')v=[].map.call(c.getElementsByTagNameNS(NS,'t'),function(x){return x.textContent}).join('');else if(q&&q.textContent!==''){v=q.textContent;v=ty==='s'?B.ss[+v]:ty==='b'?v==='1':ty==='str'||ty==='e'?v:+v}
+        R.c[i]={el:c,v:v,f:hasF}});G.rows[+r.getAttribute('r')]=R});
+    var H=G.rows[hr]||{c:{}};Object.keys(H.c).forEach(function(i){G.head[i]=String(H.c[i].v==null?'':H.c[i].v).trim()});G.hr=hr;return G})}
+  function hrOf(B,name,h){return typeof h==='number'?Promise.resolve(h):sheet(B,name,1).then(function(G){return G?+(Object.keys(G.rows).filter(function(r){var c=G.rows[r].c;return Object.keys(c).some(function(i){return c[i].v===h})})[0]||1):1})}
+  function cell(G,r,c,v){var R=G.rows[r];if(!R){var el=G.D.createElementNS(NS,'row');el.setAttribute('r',r);var nx=null;Object.keys(G.rows).map(Number).sort(function(a,b){return a-b}).some(function(k){if(k>r){nx=G.rows[k].el;return true}});G.sd.insertBefore(el,nx);R=G.rows[r]={el:el,c:{}}}
+    var C=R.c[c];if(!C){var e=G.D.createElementNS(NS,'c');e.setAttribute('r',cl(c)+r);var a=null;Object.keys(R.c).map(Number).sort(function(x,y){return x-y}).some(function(k){if(k>c){a=R.c[k].el;return true}});R.el.insertBefore(e,a);C=R.c[c]={el:e}}
+    var E=C.el,up=(G.rows[G.hr+1]||{c:{}}).c[c];while(E.firstChild)E.removeChild(E.firstChild);E.removeAttribute('t');if(!E.getAttribute('s')&&up&&up.el.getAttribute('s'))E.setAttribute('s',up.el.getAttribute('s'));
+    if(v===''||v==null)return;var mk=function(n,x){var q=G.D.createElementNS(NS,n);if(x!=null)q.textContent=x;return q};
+    if(typeof v==='object')E.appendChild(mk('v',v.d));else if(typeof v==='number')E.appendChild(mk('v',v));else if(typeof v==='boolean'){E.setAttribute('t','b');E.appendChild(mk('v',v?1:0))}
+    else{E.setAttribute('t','inlineStr');var is=mk('is'),t=mk('t',String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,''));t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');is.appendChild(t);E.appendChild(is)}}
+  // what goes where
+  function plan(B,g){var P={add:{},set:{},ms:[],xadd:[],xset:[],G:{}},n={fromExcel:0,fromGoogle:0,differ:0,answers:0},S=g.spec,seq=Promise.resolve(),msT={};
+    if(S.ms)seq=seq.then(function(){return sheet(B,S.ms,1)}).then(function(G){if(!G)return;var iT=G.head.indexOf('Completion time'),iN=G.head.indexOf('Name');Object.keys(G.rows).map(Number).sort(function(a,b){return a-b}).forEach(function(r){if(r<2)return;var R=G.rows[r].c,when=R[iT]&&R[iT].v;if(!(when>1))return;var tag=norm({d:when});msT[tag]=1;
+        var pairs=[];for(var c=iN+1;c<G.head.length;c++){var h=G.head[c];if(h)pairs.push([h,R[c]&&R[c].v!=null?R[c].v:''])}var key='ms '+tag.slice(1)+' '+crc(new TextEncoder().encode(JSON.stringify(pairs))).toString(36);if(g.done[key]!==undefined)return;P.ms.push({key:key,when:when,pairs:pairs});n.answers++})});
+    var made={};Object.keys(g.done).forEach(function(k){String(g.done[k]).split(',').forEach(function(x){made[x.trim()]=1})});
+    S.tabs.forEach(function(s){seq=seq.then(function(){return g.tabs[s.t]?hrOf(B,s.t,s.r||1).then(function(h){return sheet(B,s.t,h)}):null}).then(function(G){if(!G)return;P.G[s.t]=G;var t=g.tabs[s.t],K=function(h){return String(h||'').toLowerCase().replace(/\s+/g,' ').trim()},cols=[];
+      t.head.forEach(function(h,i){if(!h||/worked out/i.test(h)||(s.no||[]).indexOf(h)>=0)return;var j=-1;G.head.some(function(x,q){if(K(x)===K(h)&&!cols.some(function(c){return c.x===q})){j=q;return true}});if(j>=0)cols.push({g:i,x:j,h:h})});
+      if(!cols.length)return;var kc=s.k?cols.filter(function(c){return s.k.indexOf(c.h)>=0}):cols;if(s.k&&kc.length!==s.k.length)return;
+      var gk=function(r){return kc.map(function(c){return norm(r[c.g]).replace('\u0001','')}).join('|')},xk=function(R){return kc.map(function(c){return R[c.x]&&!(R[c.x].f&&!s.k)?norm(R[c.x].v):''}).join('|')},bare=function(k){return !k.replace(/[|\u0001]/g,'')};
+      var gi={},gl=[],xi={},xl=[],last=G.hr;t.rows.forEach(function(r,i){var k=gk(r),any=cols.some(function(c){return norm(r[c.g])!==''});if(!any)return;if(s.need&&norm(r[t.head.indexOf(s.need)])==='')return;var o={i:i,r:r,k:k};if(bare(k)||(s.k&&norm(r[kc[0].g])===''))gl.push(o);else{(gi[k]=gi[k]||[]).push(o)}});
+      Object.keys(G.rows).map(Number).sort(function(a,b){return a-b}).forEach(function(r){if(r<=G.hr)return;var R=G.rows[r].c,any=cols.some(function(c){return R[c.x]&&!R[c.x].f&&norm(R[c.x].v)!==''});if(!any)return;last=r;if(s.need&&norm((R[G.head.indexOf(s.need)]||{}).v)==='')return;var k=xk(R),o={i:r,R:R,k:k};if(bare(k)||(s.k&&norm((R[kc[0].x]||{}).v)===''))xl.push(o);else{(xi[k]=xi[k]||[]).push(o)}});
+      var toG=[],setG=[],nx=last+1,row=function(R){var a=t.head.map(function(){return ''});cols.forEach(function(c){var q=R[c.x];if(q&&!q.f&&q.v!=null){var gv=t.rows.length&&t.rows.some(function(z){return z[c.g]&&z[c.g].d!=null}),d=typeof q.v==='number'&&(gv||/date|enteredat|voidedat|savedat|timestamp|time$|^born$|^died$/i.test(c.h))&&q.v>20000&&q.v<80000;a[c.g]=d?{d:q.v}:q.v}});return a};
+      var addX=function(r){cols.forEach(function(c){var v=r[c.g];if(v===''||v==null||(typeof v==='object'&&v.f))return;P.xadd.push([s.t,nx,c.x,v])});nx++;n.fromGoogle++};
+      var same=function(r,R){return cols.every(function(c){var q=R[c.x],a=norm(r[c.g]),b=q&&!q.f?norm(q.v):'';return b===''||a===b})};   // a typed line that the other side already holds, perhaps with more filled in
+      Object.keys(xi).forEach(function(k){var a=xi[k],b=gi[k]||[];if(!s.k){for(var i=b.length;i<a.length;i++){toG.push(row(a[i].R));n.fromExcel++}return}
+        a.forEach(function(A,q){if(!b[q]){toG.push(row(A.R));n.fromExcel++;return}
+        var ch={},xc=[],R=A.R,r=b[q].r;cols.forEach(function(c){var q=R[c.x];if(q&&q.f)return;var x=q?norm(q.v):'',y=norm(r[c.g]);if(x===y||y==='\u0001')return;if(g.main==='excel'){var rr=row(R);ch[c.g]=rr[c.g]}else xc.push([s.t,A.i,c.x,r[c.g]])});
+        if(Object.keys(ch).length){setG.push({r:b[q].i,v:ch});n.differ++}if(xc.length){P.xset=P.xset.concat(xc);n.differ++}})});
+      Object.keys(gi).forEach(function(k){var b=gi[k],a=xi[k]||[];if(!s.k){for(var i=a.length;i<b.length;i++)if(!(s.time&&msT[norm(b[i].r[t.head.indexOf(s.time)])]))addX(b[i].r);return}
+        b.slice(a.length).forEach(function(q){if(made[String(q.r[kc[0].g])]||(s.time&&msT[norm(q.r[t.head.indexOf(s.time)])]))return;addX(q.r)})});
+      if(s.k){xl.forEach(function(o){if(t.rows.some(function(r){return same(r,o.R)}))return;toG.push(row(o.R));n.fromExcel++});
+        var used={};gl.forEach(function(o){var hit=Object.keys(G.rows).some(function(q){if(q<=G.hr||used[q])return false;var ok=cols.every(function(c){var x=G.rows[q].c[c.x],b=norm(o.r[c.g]);return b===''||b==='\u0001'||(x&&norm(x.v)===b)});if(ok)used[q]=1;return ok});if(!hit)addX(o.r)})}
+      if(toG.length)P.add[s.t]=toG;if(setG.length)P.set[s.t]=setG})});
+    return seq.then(function(){P.n=n;return P})}
+  function build(B,P){P.xset.concat(P.xadd).forEach(function(e){cell(P.G[e[0]],e[1],e[2],e[3])});var hit={},w=[];P.xset.concat(P.xadd).forEach(function(e){hit[e[0]]=1});
+    Object.keys(hit).forEach(function(k){w.push(put(P.G[k].f,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'+new XMLSerializer().serializeToString(P.G[k].D.documentElement)))});
+    var wb=B.wb.replace(/<calcPr[^>]*\/>|<calcPr[^>]*>[\s\S]*?<\/calcPr>/,'<calcPr calcId="191029" fullCalcOnLoad="1"/>');w.push(put(B.by['xl/workbook.xml'],wb));
+    if(B.by['xl/calcChain.xml']){B.F=B.F.filter(function(f){return f.n!=='xl/calcChain.xml'});[['[Content_Types].xml',/<Override[^>]*calcChain[^>]*\/>/],['xl/_rels/workbook.xml.rels',/<Relationship [^>]*calcChain[^>]*\/>/]].forEach(function(q){w.push(text(B.by[q[0]]).then(function(t){return put(B.by[q[0]],t.replace(q[1],''))}))})}
+    return Promise.all(w).then(function(){return zip(B.F)})}
+  // the screen
+  var srv=function(){return CFG.call.apply(null,arguments)}, $=function(q){return document.querySelector('#xc '+q)}, say=function(t){var e=$('#xcm');if(e){e.textContent=t;e.hidden=!t}};
+  function gh(){return window.__IN_GAS||/google/.test(location.hostname)?Promise.resolve('app'):fetch('main-copy.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'app'}).then(function(t){t=(t.match(/^\s*(google|excel|app)\b/im)||[])[1];return (t||'app').toLowerCase()}).catch(function(){return 'app'})}
+  function draw(){var e=document.getElementById('xc');if(!e){e=document.createElement('div');e.id='xc';e.setAttribute('role','dialog');e.setAttribute('aria-label','Copy with Excel');document.body.appendChild(e);var c=getComputedStyle(document.body);e.style.setProperty('--xcb',CFG.bg||(/rgba\(.*, 0\)|transparent/.test(c.backgroundColor)?'#fff':c.backgroundColor));e.style.setProperty('--xct',c.color);if(CFG.ac)e.style.setProperty('--xca',CFG.ac);if(CFG.on)e.style.setProperty('--xco',CFG.on)}
+    var m=st.main,x=st.gh&&st.gh!=='app';
+    e.innerHTML='<div class="w"><div class="hd"><button type="button" id="xcx" aria-label="Close">←</button><h2>Copy with Excel</h2></div><b>Which one is the main copy?</b><div class="two" style="margin-top:8px"><button type="button" data-m="google" aria-pressed="'+(m==='google')+'" class="'+(m==='google'?'p':'')+'">Google Sheet</button><button type="button" data-m="excel" aria-pressed="'+(m==='excel')+'" class="'+(m==='excel'?'p':'')+'">Excel</button></div><small>'+(m?(x?'Set on GitHub (main-copy.txt). Put the word app there to choose here.':'If the two disagree, '+(m==='excel'?'Excel':'Google')+' wins.'):'Reading…')+'</small>'+
+      '<div class="st" style="margin-top:16px"><b>1. Get the file from OneDrive</b><a class="b" target="_blank" rel="noopener" href="'+esc(CFG.url)+'">Open it in OneDrive</a><small>'+esc(CFG.file)+'. In Excel: File, Create a copy, Download a copy. Then close it.</small></div>'+
+      '<div class="st"><b>2. Choose it here</b><label class="b p" for="xcf">Choose the Excel file</label><input type="file" id="xcf" accept=".xlsx"><div class="m" id="xcm" hidden aria-live="polite"></div></div>'+
+      '<div class="st"><b>3. Put it back in OneDrive</b><button type="button" id="xcs"'+(st.blob?' class="p"':' hidden')+'>Save the copied file</button><small>Upload it to the same folder with the same name, and press Replace. Do the three steps in one go.</small></div></div>';
+    $('#xcx').onclick=function(){e.remove();if(st.dirty&&CFG.after)CFG.after()};$('#xcf').onchange=function(){if(this.files[0])go(this.files[0])};$('#xcs').onclick=save;
+    [].forEach.call(e.querySelectorAll('[data-m]'),function(b){b.onclick=function(){if(x){say('This is set on GitHub right now.');return}var v=b.getAttribute('data-m'),old=st.main;st.main=v;draw();srv('xcMainSet',v).catch(function(er){st.main=old;draw();say(er.message||String(er))})}})}
+  function save(){var a=document.createElement('a');a.href=URL.createObjectURL(st.blob);a.download=CFG.file;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000)}
+  function run(buf){var B,P,g;return Promise.all([book(new Uint8Array(buf)),srv('xcRead'),gh()]).then(function(r){B=r[0];g=r[1];st.gh=r[2];if(r[2]!=='app')g.main=r[2];st.main=g.main;var miss=g.spec.tabs.filter(function(s){return !B.sh[s.t]});if(miss.length>g.spec.tabs.length/2)throw new Error('This is not the '+CFG.file+' workbook. Nothing was changed.');return plan(B,g)})
+      .then(function(p){P=p;var o={add:P.add,set:P.set,ms:P.ms,note:P.n.fromGoogle+' rows into Excel, main copy '+g.main};if(!P.ms.length&&!Object.keys(P.add).length&&!Object.keys(P.set).length&&!P.n.fromGoogle&&!P.n.differ)return {bad:[]};return srv('xcWrite',o)}).then(function(w){return build(B,P).then(function(b){return {n:P.n,w:w,blob:b,P:P}})})}
+  function go(f){st.blob=null;say('Reading both copies…');f.arrayBuffer().then(run).then(function(r){st.blob=r.blob;st.dirty=1;draw();var n=r.n;say((n.fromExcel+n.fromGoogle+n.differ+n.answers?'Copied.\n'+n.fromExcel+' new from Excel, '+n.fromGoogle+' new from Google, '+n.differ+' different'+(n.answers?', '+n.answers+' Microsoft Form answers':''):'Both copies already match.')+(r.w.bad&&r.w.bad.length?'\nNeeds a look: '+r.w.bad.slice(0,2).join(' '):'')+'\nNow do step 3.')}).catch(function(e){say((e&&e.message)||String(e))})}
+  function open(){st={};draw();Promise.all([srv('xcMainGet'),gh()]).then(function(r){st.gh=r[1];st.main=r[1]==='app'?r[0]:r[1];draw()}).catch(function(e){say((e&&e.message)||String(e))})}
+  return {open:open,run:run,cfg:CFG}
+})();
+</script>
+<script>
+(function(){var f=VIEWS.more;VIEWS.more=function(m){f(m);if(!isAdmin())return;m.insertAdjacentHTML('beforeend','<button type="button" class="li card" onclick="XC.open()" style="display:flex;width:100%;margin-top:12px"><div class="t"><b>Copy with Excel</b><div class="small muted">Copy both ways, and choose the main copy</div></div></button>')}})();
 </script>
 </body>
 </html>

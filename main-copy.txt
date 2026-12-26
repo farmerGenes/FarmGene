@@ -1,0 +1,6 @@
+app
+
+The first word decides which copy wins when the Google Sheet and the Excel file disagree:
+app    = follow the switch inside the app
+google = the Google Sheet wins
+excel  = the Excel file wins
